@@ -4,26 +4,29 @@ version: "v0.4"
 project:
   name: "Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube"
   description: >-
+    Companion paper, verification archive, and prior-work search logs:
+    https://mathdiscoveries.org/results/hypercube-edge-bounds.
     Unconditional Lean 4 + Mathlib formalization for Graham and Harary's
     hypercube diameter-preserving spanning subgraph problem: proves the
     universal lower bound 2^n + ceil((2^n - 2n)/(n - 1)) <= f(n) for all n >=
-    2, raises the asymptotic second-term coefficient to 3/2 on the scale
-    2^n/(n - 1), and certifies 39 <= f(5) <= 40, f(6) >= 76, f(7) >= 150, f(8)
-    >= 294, and lower bounds for every dimension 17 <= n <= 32. Coverage by
-    this package's Palomar comparison: of the companion paper's 14 main
-    results, 5 are compared in Lean in full (36%; Theorems 1, 3, 9 and 11 and
-    Proposition 13) and 1 in part (Proposition 12: its instances f(6) >= 76
-    and f(8) >= 294, not its general certificate bridge); 7 more (Corollary 2,
-    Proposition 4, Lemma 5, Theorem 6 and Propositions 7, 8 and 10) are proved
-    in this package's Lean library but not compared; Proposition 14 is outside
-    this comparison (the Lean library rules out valid 19-edge subgraphs of
-    Q_4; its count of 8,320 labelled 20-edge graphs in 30 classes is by
-    external enumeration only); Conjecture 15 is open and not counted.
-    Companion write-up and prior-work search log (including Google Scholar
-    sweep on 2026-11-22) are published at
-    https://mathdiscoveries.org/results/hypercube-edge-bounds; no priority is
-    claimed over unread sources (the full body of Bouabdallah-Delorme-Djelloul
-    1995 and Djelloul's 1993 thesis could not be accessed).
+    2, strict improvement over the 1995 bound for all n >= 4, the asymptotic
+    3/2 second-term lower bound on the scale 2^n/(n - 1), the symmetric-chain
+    upper bound f(n) <= 2^n + C(n, floor(n/2)) - 2, the global
+    vertex-potential and antipodal pair conservation laws, the blocking-vertex
+    lower bound, f(4) = 20, 39 <= f(5) <= 40, f(6) <= 81, the general
+    antipodal-cap certificate bridge, f(6) >= 76, f(7) >= 150, f(8) >= 294,
+    certified lower bounds for every dimension 17 <= n <= 32, and the
+    impossibility of a 19-edge valid subgraph of Q_4. Main results: 13 of 14
+    in pure-kernel Lean 4 (93%, all 13 compared in Palomar: Theorems 1, 3, 6,
+    9, 11, Corollary 2, Lemma 5, Propositions 4, 7, 8, 10, 12, 13;
+    Proposition 14 split: 19-edge Q_4 impossibility proved and compared in
+    Lean, 8,320 labelled 20-edge graphs in 30 classes by external
+    enumeration; 0 written-only; Conjecture 15 open and not counted).
+    Abstract claims: 12 of 12 in pure-kernel Lean 4 (100%, all 12 compared in
+    Palomar, including Propositions 12 and 13 which are discharged in the
+    Lean kernel here). No priority is claimed over unread sources (the full
+    body of Bouabdallah-Delorme-Djelloul 1995, its 1990 Orsay report, and
+    Djelloul's 1993 thesis could not be accessed).
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -45,18 +48,20 @@ sources:
     author_endorsement: participated
     note: >-
       The companion paper. It states and proves in writing every compared
-      statement of this package (Theorems 1, 3, 9 and 11, Propositions 12 and
-      13), and the Lean work formalizes them; the formalization presents no
-      result that the paper does not. The finite certificates behind
-      f(6) >= 76 and f(8) >= 294 (Proposition 12) and the bounds for
-      17 <= n <= 32 (Theorem 11) are stated and explained in the paper and are
-      evaluated in the Lean kernel here. Logged searches across the 1992-2024
-      literature and a 5-query Google Scholar sweep (2026-11-22) did not turn
-      up a stronger lower bound on f(n); the full body of Bouabdallah, Delorme
-      and Djelloul (1995), its 1990 Orsay report and Djelloul's 1993 thesis
-      remain unread [to check], so no priority is claimed over them. AI
-      research agents built and directed by Tyler B. Hughes generated and
-      checked this work. No human mathematician has yet refereed the proof.
+      statement of this package (Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5,
+      Propositions 4, 7, 8, 10, 12, 13, and the 19-edge impossibility half of
+      Proposition 14), and the Lean work formalizes them; the formalization
+      presents no result that the paper does not. The finite certificates
+      behind f(6) >= 76 and f(8) >= 294 (Proposition 12), the three-radius
+      bound f(7) >= 150 (Proposition 13), and the bounds for 17 <= n <= 32
+      (Theorem 11) are stated and explained in the paper and are evaluated in
+      the Lean kernel here. Logged searches across the 1992-2024 literature
+      and a 5-query Google Scholar sweep (2026-11-22) did not turn up a
+      stronger lower bound on f(n); the full body of Bouabdallah, Delorme and
+      Djelloul (1995), its 1990 Orsay report and Djelloul's 1993 thesis remain
+      unread [to check], so no priority is claimed over them. AI research
+      agents built and directed by Tyler B. Hughes generated and checked this
+      work. No human mathematician has yet refereed the proof.
   - title: "Changing and unchanging the diameter of a hypercube"
     authors:
       - "Niall Graham"
@@ -64,7 +69,9 @@ sources:
     type: paper
     location: "Discrete Applied Mathematics 37/38 (1992), 265-274"
     relationship: background
-    note: "Introduces the diameter-preserving edge-deletion problem on Q_n."
+    note: >-
+      Introduces the diameter-preserving edge-deletion problem on Q_n
+      (cross-checked via Wang et al. 2008; full text unread [to check]).
   - title: "Edge deletion preserving the diameter of the hypercube"
     authors:
       - "A. Bouabdallah"
@@ -77,11 +84,12 @@ sources:
     note: >-
       Credited, through the full text of Wang, Ho, Ferrero and Sung (2008,
       Section 1.2) that the companion paper cites, with the classical upper
-      bound 2^n + C(n, floor(n/2)) - 2; at n = 5 this is the upper half
-      f(5) <= 40 of the compared theorem f_five_bounds, which this package
-      proves by specializing that construction. It also gives the
-      classical lower bound that the compared lower bounds improve. The full
-      body of the 1995 paper was paywalled and is unread [to check].
+      bound 2^n + C(n, floor(n/2)) - 2 (compared here as f_le_construction,
+      and at n = 5 giving the upper half f(5) <= 40 of f_five_bounds). It also
+      gives the classical lower bound 2^n - 1 + ceil((2^n - 1)/(2n - 1)) that
+      not_attained_1995 proves is strictly below f(n) for all n >= 4 and that
+      theorem1_f_lower_bound_nat and theorem5_asymptotic_three_halves improve.
+      The full body of the 1995 paper was paywalled and is unread [to check].
   - title: "Hypercube subgraphs with minimal detours"
     authors:
       - "Pál Erdős"
@@ -94,9 +102,9 @@ sources:
     note: >-
       Nenadov, Sawhney, Sudakov and Wagner (2019, Section 4) attribute the
       edge-minimization question and the construction with
-      2^n + C(n, floor(n/2)) - 2 edges to this paper; at n = 5 that
-      construction gives the upper half f(5) <= 40 of the compared theorem
-      f_five_bounds. Credited through that secondary source; this paper
+      2^n + C(n, floor(n/2)) - 2 edges to this paper (compared here as
+      f_le_construction, and at n = 5 giving the upper half f(5) <= 40 of
+      f_five_bounds). Credited through that secondary source; this paper
       itself is unread [to check].
   - title: "Bounded Degree Spanners of the Hypercube"
     authors:
@@ -113,17 +121,78 @@ sources:
       full). The compared theorems independently give a bound of this order:
       theorem1_f_lower_bound_nat for every n >= 2, and
       theorem5_asymptotic_three_halves, which raises the coefficient to a lim
-      inf of at least 3/2 on the scale 2^n / (n - 1). Also consulted in the
-      prior-work check, with PatternBoost (arXiv:2411.00566, Section 3.3).
+      inf of at least 3/2 on the scale 2^n / (n - 1).
+  - title: "PatternBoost: Constructions in Mathematics with a Little Help from AI"
+    authors:
+      - "François Charton"
+      - "Jordan S. Ellenberg"
+      - "Adam Zsolt Wagner"
+      - "Geordie Williamson"
+    id: "https://arxiv.org/abs/2411.00566"
+    type: paper
+    location: "arXiv:2411.00566 (2024)"
+    relationship: formalizes
+    note: >-
+      Section 3.3 and Appendix F (read directly) construct an explicit 81-edge
+      diameter-6 spanning subgraph of Q_6 beating g(6) = 82; this package
+      formalizes and kernel-verifies that 81-edge witness to prove the
+      compared theorem f_six_le_81 (Proposition 10).
+  - title: "On the set of divisors of a number"
+    authors:
+      - "N. G. de Bruijn"
+      - "C. van Ebbenhorst Tengbergen"
+      - "D. Kruyswijk"
+    type: paper
+    location: "Nieuw Archief voor Wiskunde (2) 23 (1951), 191-193"
+    relationship: background
+    note: >-
+      Theorem 2 (read in full) supplies the symmetric-chain decomposition
+      underlying the classical upper bound f_le_construction (Proposition 4).
+  - title: "Hamilton decompositions and (n/2)-factorizations of hypercubes"
+    authors:
+      - "D. W. Bass"
+      - "I. H. Sudborough"
+    id: "https://doi.org/10.7155/jgaa.00061"
+    type: paper
+    location: "Journal of Graph Algorithms and Applications 7 (2003), 79-98"
+    relationship: background
+    note: >-
+      Section 1.4 and Table 1 (p. 82, read in full; repeating Bass and
+      Sudborough 2000, Telecommunication Systems 13, 135-146) print
+      surviving-edge counts 18, 35, 69, 137, 272 for Q_4 through Q_8 that
+      equal bound1995 and are refuted by Corollary 2 (not_attained_1995).
+  - title: "Diameter variability of cycles and tori"
+    authors:
+      - "J.-J. Wang"
+      - "T.-Y. Ho"
+      - "D. Ferrero"
+      - "T.-Y. Sung"
+    id: "https://doi.org/10.1016/j.ins.2008.03.008"
+    type: paper
+    location: "Information Sciences 178 (2008), 2960-2967"
+    relationship: background
+    note: >-
+      Section 1.2 (p. 2961, read in full) gives secondary full-text
+      verification of Graham and Harary (1992) and the two-sided bounds of
+      Bouabdallah, Delorme and Djelloul (1995).
 
 related_formalizations: []
 
 status:
   scope: >-
     Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
-    sorry, zero native_decide): universal lower bound for all n >= 2, asymptotic
-    3/2 excess bound, 39 <= f(5) <= 40, f(6) >= 76, f(7) >= 150,
-    f(8) >= 294, and certified lower bounds for dimensions 17 through 32.
+    sorry, zero native_decide) and compared in Palomar across 16 theorems
+    covering 13 of 14 main results of the companion paper plus the 19-edge
+    impossibility half of Proposition 14: universal lower bound for all
+    n >= 2, strict improvement over the 1995 bound for all n >= 4, asymptotic
+    3/2 excess bound, symmetric-chain upper bound for all n >= 1, global
+    vertex-potential conservation, antipodal pair conservation, blocking-vertex
+    lower bound, f(4) = 20, 39 <= f(5) <= 40, f(6) <= 81, certified lower
+    bounds for 17 <= n <= 32, the general antipodal-cap certificate bridge,
+    f(6) >= 76, f(8) >= 294, f(7) >= 150, and impossibility of a 19-edge valid
+    subgraph of Q_4. Only the second half of Proposition 14 (the 8,320
+    labelled 20-edge graphs in 30 classes on Q_4) stays by external
+    enumeration; Conjecture 15 is open and not counted.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -134,10 +203,12 @@ automation:
       models: []
       framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
-        Autonomous builder, adversarial falsifier, and reviewer agents
-        found and proved the lower bounds and formalized them in Lean 4 +
-        Mathlib, together with the classical upper-bound construction behind
-        f(5) <= 40.
+        Autonomous builder, adversarial falsifier, and reviewer agents found
+        and proved the conservation laws, blocking converse, and lower bounds,
+        formalized the classical symmetric-chain upper-bound construction
+        behind f_le_construction and f(5) <= 40, and kernel-verified the
+        81-edge Q_6 witness of Charton et al. (2024) behind f_six_le_81 in
+        Lean 4 + Mathlib.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -150,7 +221,17 @@ automation:
     the proof.
 
 fidelity:
-  divergences: ""
+  divergences: >-
+    Of the companion paper's 14 proved main results, 13 are compared in Lean
+    in full (Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5, and Propositions
+    4, 7, 8, 10, 12, 13; in this package Propositions 12 and 13 are discharged
+    in the Lean kernel via Hypercube/SmallCertificates.lean and
+    Hypercube/Seven.lean, whereas the companion paper's trust-boundary table
+    classifies them relative to lean/Hypercube/ alone as Lean + Cert and Cert
+    Only). Proposition 14 is split: its 19-edge Q_4 impossibility half is
+    proved and compared in Lean (no_valid_q4_nineteen_edges), while its count
+    of 8,320 labelled 20-edge graphs in 30 automorphism classes is by external
+    enumeration only. Conjecture 15 is explicitly open and not counted.
 
 review:
   status: agent-reviewed
@@ -161,47 +242,92 @@ review:
     audit Hypercube/Verify.lean prints the axioms of the Defs, Theorem1,
     Construction, SmallDims and StrongerBounds modules (standard axioms only);
     the three compared bounds proved in the Seven and SmallCertificates
-    modules are outside that file, and comparator.json restricts all seven
+    modules are outside that file, and comparator.json restricts all sixteen
     compared theorems to the standard axioms. No human mathematician has yet
     refereed the proof.
 
 alignment:
   namespace: "HypercubeChallenge"
   statements:
-    - source: "Universal lower bound for all n >= 2"
+    - source: "Theorem 1: Universal lower bound for all n >= 2"
       lean: "HypercubeChallenge.theorem1_f_lower_bound_nat"
       module: "Challenge"
       status: proved
       note: "Proves 2^n + ceil((2^n - 2n)/(n - 1)) <= f(n)."
-    - source: "Asymptotic 3/2 excess bound"
+    - source: "Corollary 2: Strict improvement over the 1995 bound for all n >= 4"
+      lean: "HypercubeChallenge.not_attained_1995"
+      module: "Challenge"
+      status: proved
+      note: "Proves bound1995 n < f(n) for every n >= 4."
+    - source: "Theorem 3: Asymptotic 3/2 second-term lower bound"
       lean: "HypercubeChallenge.theorem5_asymptotic_three_halves"
       module: "Challenge"
       status: proved
       note: "Lim inf of (f(n) - 2^n)*(n - 1)/2^n >= 3/2."
-    - source: "Dimension 5 bounds 39 <= f(5) <= 40"
+    - source: "Proposition 4: Symmetric-chain upper bound for all n >= 1"
+      lean: "HypercubeChallenge.f_le_construction"
+      module: "Challenge"
+      status: proved
+      note: "Proves f(n) <= 2^n + C(n, floor(n/2)) - 2."
+    - source: "Lemma 5: Global vertex-potential conservation"
+      lean: "HypercubeChallenge.sum_psi"
+      module: "Challenge"
+      status: proved
+      note: "Proves sum_w psi(w) = 2^n * ((n - 1) * t - (2^n - 2n))."
+    - source: "Theorem 6: Antipodal pair conservation"
+      lean: "HypercubeChallenge.lemma20_antipodal_identity_div2"
+      module: "Challenge"
+      status: proved
+      note: "Proves M(w) + M(w-bar) + sum_v x_v * (eta_w(v)/2) = mu."
+    - source: "Proposition 7: Blocking-vertex lower bound"
+      lean: "HypercubeChallenge.blocking_lower_bound_valid"
+      module: "Challenge"
+      status: proved
+      note: "Proves 2^n + C(n, floor(n/2)) - 2 <= edgeCount G + blockingCount G r."
+    - source: "Proposition 8: Exact fourth-cube minimum f(4) = 20"
+      lean: "HypercubeChallenge.f_four_eq_twenty"
+      module: "Challenge"
+      status: proved
+      note: "Proves f(4) = 20."
+    - source: "Theorem 9: Dimension 5 bounds 39 <= f(5) <= 40"
       lean: "HypercubeChallenge.f_five_bounds"
       module: "Challenge"
       status: proved
-      note: "Rules out 38 edges in Q_5."
-    - source: "Dimension 6 lower bound f(6) >= 76"
-      lean: "HypercubeChallenge.f_six_ge_76"
+      note: "Rules out 38 edges in Q_5 and instantiates the classical upper bound."
+    - source: "Proposition 10: Explicit 81-edge Q_6 witness f(6) <= 81"
+      lean: "HypercubeChallenge.f_six_le_81"
       module: "Challenge"
       status: proved
-      note: "Kernel-checked integer certificate."
-    - source: "Dimension 7 lower bound f(7) >= 150"
-      lean: "HypercubeChallenge.f_seven_ge_150"
-      module: "Challenge"
-      status: proved
-      note: "Kernel-checked three-radius certificate."
-    - source: "Dimension 8 lower bound f(8) >= 294"
-      lean: "HypercubeChallenge.f_eight_ge_294"
-      module: "Challenge"
-      status: proved
-      note: "Kernel-checked integer certificate."
-    - source: "Certified lower bounds for dimensions 17 through 32"
+      note: "Kernel-verifies Charton et al.'s 81-edge witness beating g(6) = 82."
+    - source: "Theorem 11: Certified lower bounds for dimensions 17 through 32"
       lean: "HypercubeChallenge.theorem14_bounds_17_to_32"
       module: "Challenge"
       status: proved
       note: "Kernel-checked certificates for 17 <= n <= 32."
+    - source: "Proposition 12 (bridge): Antipodal-cap certificate soundness"
+      lean: "HypercubeChallenge.theorem14_from_cert"
+      module: "Challenge"
+      status: proved
+      note: "Proves capCertOk n t3 P = true -> 2^n + t3 + 1 <= f(n)."
+    - source: "Proposition 12 (instance): Dimension 6 lower bound f(6) >= 76"
+      lean: "HypercubeChallenge.f_six_ge_76"
+      module: "Challenge"
+      status: proved
+      note: "Kernel-checked integer certificate at (6, 11, 54)."
+    - source: "Proposition 12 (instance): Dimension 8 lower bound f(8) >= 294"
+      lean: "HypercubeChallenge.f_eight_ge_294"
+      module: "Challenge"
+      status: proved
+      note: "Kernel-checked integer certificate at (8, 37, 554)."
+    - source: "Proposition 13: Dimension 7 lower bound f(7) >= 150"
+      lean: "HypercubeChallenge.f_seven_ge_150"
+      module: "Challenge"
+      status: proved
+      note: "Kernel-checked three-radius certificate."
+    - source: "Proposition 14 (Lean half): No valid 19-edge subgraph of Q_4"
+      lean: "HypercubeChallenge.no_valid_q4_nineteen_edges"
+      module: "Challenge"
+      status: proved
+      note: "Rules out 19-edge valid spanning subgraphs of Q_4; 20-edge 30-class census is external."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

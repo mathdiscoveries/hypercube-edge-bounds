@@ -3,12 +3,21 @@
   "solution_module": "Solution",
   "theorem_names": [
     "HypercubeChallenge.theorem1_f_lower_bound_nat",
+    "HypercubeChallenge.not_attained_1995",
     "HypercubeChallenge.theorem5_asymptotic_three_halves",
+    "HypercubeChallenge.f_le_construction",
+    "HypercubeChallenge.sum_psi",
+    "HypercubeChallenge.lemma20_antipodal_identity_div2",
+    "HypercubeChallenge.blocking_lower_bound_valid",
+    "HypercubeChallenge.f_four_eq_twenty",
     "HypercubeChallenge.f_five_bounds",
+    "HypercubeChallenge.f_six_le_81",
+    "HypercubeChallenge.theorem14_bounds_17_to_32",
+    "HypercubeChallenge.theorem14_from_cert",
     "HypercubeChallenge.f_six_ge_76",
-    "HypercubeChallenge.f_seven_ge_150",
     "HypercubeChallenge.f_eight_ge_294",
-    "HypercubeChallenge.theorem14_bounds_17_to_32"
+    "HypercubeChallenge.f_seven_ge_150",
+    "HypercubeChallenge.no_valid_q4_nineteen_edges"
   ],
   "definition_names": [],
   "permitted_axioms": [
