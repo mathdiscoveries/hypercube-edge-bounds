@@ -81,7 +81,9 @@ sources:
       gives the classical lower bound 2^n - 1 + ceil((2^n - 1)/(2n - 1)) that
       not_attained_1995 proves is strictly below f(n) for all n >= 4 and that
       theorem1_f_lower_bound_nat and theorem5_asymptotic_three_halves improve.
-      The full body of the 1995 paper was paywalled and is unread [to check].
+      The 1995 article is in Elsevier's open archive on ScienceDirect (no open
+      repository copy; automated fetchers receive a ScienceDirect anti-bot
+      challenge), so its full body is not yet read [to check].
   - title: "Hypercube subgraphs with minimal detours"
     authors:
       - "Pál Erdős"
