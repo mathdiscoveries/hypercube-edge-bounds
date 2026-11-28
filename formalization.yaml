@@ -4,29 +4,21 @@ version: "v0.4"
 project:
   name: "Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube"
   description: >-
-    Companion paper, verification archive, and prior-work search logs:
-    https://mathdiscoveries.org/results/hypercube-edge-bounds.
     Unconditional Lean 4 + Mathlib formalization for Graham and Harary's
     hypercube diameter-preserving spanning subgraph problem: proves the
-    universal lower bound 2^n + ceil((2^n - 2n)/(n - 1)) <= f(n) for all n >=
-    2, strict improvement over the 1995 bound for all n >= 4, the asymptotic
-    3/2 second-term lower bound on the scale 2^n/(n - 1), the symmetric-chain
-    upper bound f(n) <= 2^n + C(n, floor(n/2)) - 2, the global
-    vertex-potential and antipodal pair conservation laws, the blocking-vertex
-    lower bound, f(4) = 20, 39 <= f(5) <= 40, f(6) <= 81, the general
-    antipodal-cap certificate bridge, f(6) >= 76, f(7) >= 150, f(8) >= 294,
-    certified lower bounds for every dimension 17 <= n <= 32, and the
-    impossibility of a 19-edge valid subgraph of Q_4. Main results: 13 of 14
-    in pure-kernel Lean 4 (93%, all 13 compared in Palomar: Theorems 1, 3, 6,
-    9, 11, Corollary 2, Lemma 5, Propositions 4, 7, 8, 10, 12, 13;
-    Proposition 14 split: 19-edge Q_4 impossibility proved and compared in
-    Lean, 8,320 labelled 20-edge graphs in 30 classes by external
-    enumeration; 0 written-only; Conjecture 15 open and not counted).
-    Abstract claims: 12 of 12 in pure-kernel Lean 4 (100%, all 12 compared in
-    Palomar, including Propositions 12 and 13 which are discharged in the
-    Lean kernel here). No priority is claimed over unread sources (the full
-    body of Bouabdallah-Delorme-Djelloul 1995, its 1990 Orsay report, and
-    Djelloul's 1993 thesis could not be accessed).
+    universal lower bound f(n) >= 2^n + ceil((2^n - 2n)/(n - 1)) for all n >=
+    2, strict improvement over the 1995 bound for n >= 4, the asymptotic 3/2
+    second-term lower bound on 2^n/(n - 1), the symmetric-chain upper bound
+    f(n) <= 2^n + C(n, floor(n/2)) - 2, vertex-potential and antipodal
+    conservation laws, f(4) = 20, 39 <= f(5) <= 40, f(6) <= 81, f(6) >= 76,
+    f(7) >= 150, f(8) >= 294, certified bounds for 17 <= n <= 32, and Q_4
+    19-edge impossibility. Main results: 13 of 14 in pure-kernel Lean 4 (93%,
+    all 13 compared in Palomar; Proposition 14 split: 19-edge impossibility in
+    Lean, 20-edge census external; Conjecture 15 open). Abstract claims: 12 of
+    12 in Lean 4 (100%). Generated and checked by AI research agents built and
+    directed by Tyler B. Hughes. No human mathematician has yet refereed the
+    proof. The companion paper and verification archive are available at
+    https://mathdiscoveries.org/results/hypercube-edge-bounds.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
