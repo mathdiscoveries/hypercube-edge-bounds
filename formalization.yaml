@@ -4,20 +4,20 @@ version: "v0.4"
 project:
   name: "Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube"
   description: >-
-    Unconditional Lean 4 + Mathlib formalization for Graham and Harary's
-    hypercube diameter-preserving spanning subgraph problem: proves the
-    universal lower bound f(n) >= 2^n + ceil((2^n - 2n)/(n - 1)) for all n >=
-    2, strict improvement over the 1995 bound for n >= 4, the asymptotic 3/2
-    second-term lower bound on 2^n/(n - 1), the symmetric-chain upper bound
-    f(n) <= 2^n + C(n, floor(n/2)) - 2, vertex-potential and antipodal
-    conservation laws, f(4) = 20, 39 <= f(5) <= 40, f(6) <= 81, f(6) >= 76,
-    f(7) >= 150, f(8) >= 294, certified bounds for 17 <= n <= 32, and Q_4
-    19-edge impossibility. Main results: 13 of 14 in pure-kernel Lean 4 (93%,
-    all 13 compared in Palomar; Proposition 14 split: 19-edge impossibility in
-    Lean, 20-edge census external; Conjecture 15 open). Abstract claims: 12 of
-    12 in Lean 4 (100%). Generated and checked by AI research agents built and
-    directed by Tyler B. Hughes. No human mathematician has yet refereed the
-    proof. The companion paper and verification archive are available at
+    For the n-cube Q_n, let f(n) be the minimum edges of a diameter-n spanning
+    subgraph. This unconditional Lean 4 + Mathlib formalization proves
+    f(n) >= 2^n + ceil((2^n - 2n)/(n - 1)) (n >= 2), strict improvement over
+    the 1995 lower bound (n >= 4), asymptotic 3/2 coefficient on 2^n/(n - 1),
+    upper bound f(n) <= 2^n + C(n, floor(n/2)) - 2, vertex-potential and
+    antipodal conservation laws, blocking-vertex lower bound, f(4) = 20,
+    39 <= f(5) <= 40, 76 <= f(6) <= 81, f(7) >= 150, f(8) >= 294, certified
+    bounds for 17 <= n <= 32, and Q_4 19-edge impossibility. Main results:
+    13 of 14 in pure-kernel Lean 4 (93%, all 13 compared in Palomar;
+    Proposition 14 split: 19-edge impossibility in Lean, 20-edge census
+    external; Conjecture 15 open). Abstract claims: 12 of 12 in Lean 4
+    (100%). Generated and checked by AI research agents built and directed by
+    Tyler B. Hughes. No human mathematician has yet refereed the proof.
+    Companion paper and archive:
     https://mathdiscoveries.org/results/hypercube-edge-bounds.
   authors:
     - "Tyler B. Hughes"
@@ -47,23 +47,42 @@ sources:
       behind f(6) >= 76 and f(8) >= 294 (Proposition 12), the three-radius
       bound f(7) >= 150 (Proposition 13), and the bounds for 17 <= n <= 32
       (Theorem 11) are stated and explained in the paper and are evaluated in
-      the Lean kernel here. Logged searches across the 1992-2024 literature
-      and a 5-query Google Scholar sweep (2026-11-22) did not turn up a
-      stronger lower bound on f(n); the full body of Bouabdallah, Delorme and
-      Djelloul (1995), its 1990 Orsay report and Djelloul's 1993 thesis remain
-      unread [to check], so no priority is claimed over them. AI research
-      agents built and directed by Tyler B. Hughes generated and checked this
-      work. No human mathematician has yet refereed the proof.
+      the Lean kernel. Logged searches across the 1992-2024 literature and a
+      5-query Google Scholar sweep (2026-11-22) did not turn up a stronger
+      lower bound on f(n). Graham and Harary (1992, PR-0033) and Bouabdallah,
+      Delorme and Djelloul (1995, PR-0034) have been read in full; the 1990
+      LRI Orsay report (No. 538), Djelloul's 1993 thesis, and the paywalled
+      full text of Erdős, Hamburger, Pippert and Weakley (1996) remain unread,
+      so no priority is claimed over them. AI research agents built and
+      directed by Tyler B. Hughes generated and checked this work. No human
+      mathematician has yet refereed the proof.
   - title: "Changing and unchanging the diameter of a hypercube"
     authors:
       - "Niall Graham"
       - "Frank Harary"
+    id: "https://doi.org/10.1016/0166-218X(92)90137-Y"
     type: paper
     location: "Discrete Applied Mathematics 37/38 (1992), 265-274"
-    relationship: background
+    relationship: independently-proves
     note: >-
-      Introduces the diameter-preserving edge-deletion problem on Q_n
-      (cross-checked via Wang et al. 2008; full text unread [to check]).
+      Read in full (pp. 265-274; cached as PR-0033). Introduces the
+      diameter-preserving edge-deletion problem un^-(Q_n) and defines q_n as
+      the minimum size of a diameter-n spanning subgraph of Q_n (our f(n)).
+      Section 4 constructs double broadcast graphs R_n of size 3*2^(n-1) - 2
+      and diameter n (Theorem 1, eqs. (7)-(8)). Section 5 (Theorem 2, eq. (10),
+      pp. 272-273) combines Dilworth's and Sperner's theorems (Theorems A and
+      B, eq. (9)) to decompose Q_n into C(n, floor(n/2)) chains and prove
+      q_n <= 2^n + C(n, floor(n/2)) - 2, independently proving the upper bound
+      compared here as f_le_construction (Proposition 4) and its instances
+      f(4) <= 20 (upper half of f_four_eq_twenty) and f(5) <= 40 (upper half
+      of f_five_bounds). Section 5 (p. 273) also derives the minimum-degree
+      lower bound from delta(H) >= 2 (eq. (12), printed as q(H) > 2^n),
+      Corollary 3 (lim q_n / (n*2^(n-1)) = 0), and Niall Graham's conjecture
+      that (10) is exact, which f_six_le_81 refutes at n = 6. Full-text
+      inspection confirms that (unlike Charton et al. 2024 Section 3.3's joint
+      summary) Graham-Harary (1992) do not state or prove the beta_r(G) = 0
+      case of blocking_lower_bound_valid or exact small values such as
+      f(4) = 20.
   - title: "Edge deletion preserving the diameter of the hypercube"
     authors:
       - "A. Bouabdallah"
@@ -74,32 +93,55 @@ sources:
     location: "Discrete Applied Mathematics 63 (1995), 91-95"
     relationship: independently-proves
     note: >-
-      Credited, through the full text of Wang, Ho, Ferrero and Sung (2008,
-      Section 1.2) that the companion paper cites, with the classical upper
-      bound 2^n + C(n, floor(n/2)) - 2 (compared here as f_le_construction,
-      and at n = 5 giving the upper half f(5) <= 40 of f_five_bounds). It also
-      gives the classical lower bound 2^n - 1 + ceil((2^n - 1)/(2n - 1)) that
-      not_attained_1995 proves is strictly below f(n) for all n >= 4 and that
-      theorem1_f_lower_bound_nat and theorem5_asymptotic_three_halves improve.
-      The 1995 article is in Elsevier's open archive on ScienceDirect (no open
-      repository copy; automated fetchers receive a ScienceDirect anti-bot
-      challenge), so its full body is not yet read [to check].
+      Read in full (pp. 91-95; cached as PR-0034). Section 1 (p. 92) notes
+      that the surviving-edge upper bound was found independently by
+      Graham-Harary (1992) and their own 1990 LRI Orsay Research Report No.
+      538. Section 2 constructs a diameter-n spanning subgraph of Q_n of size
+      2^n + C(n, floor(n/2)) - 2 from two depth-floor(n/2) trees rooted at
+      0^n and 1^n via level-by-level König-Hall matchings (Lemmas 2.1 and 2.2,
+      pp. 92-93) and deduces un^-(Q_n) >= (n - 2)*2^(n-1) - C(n, floor(n/2))
+      + 2 (Theorem 2.3, p. 93), independently proving the upper bound compared
+      here as f_le_construction (Proposition 4) and its instances f(4) <= 20
+      (upper half of f_four_eq_twenty) and f(5) <= 40 (upper half of
+      f_five_bounds). Section 3 proves every edge of a diameter-n spanning
+      subgraph of Q_n lies in a cycle of length at most 2n (Lemma 3.1,
+      pp. 93-94), proves the general connected-multigraph lower bound |E(G)|
+      >= |V(G)| - 1 + ceil((|V(G)| - 1)/(l - 1)) when every edge lies in a
+      cycle of length at most l (Lemma 3.2, p. 94), and deduces |E(G)| >=
+      2^n - 1 + ceil((2^n - 1)/(2n - 1)) and un^-(Q_n) <= (n - 2)*2^(n-1) + 1
+      - ceil((2^n - 1)/(2n - 1)) (Theorem 3.3, p. 94); this is the classical
+      lower bound bound1995 that not_attained_1995 (Corollary 2) proves is
+      strictly below f(n) for all n >= 4 and that theorem1_f_lower_bound_nat
+      and theorem5_asymptotic_three_halves improve. The concluding table
+      (p. 95) gives un^-(Q_n) intervals for 2 <= n <= 8 (exact only at n = 2,
+      3; at n = 4 it gives 12 <= un^-(Q_4) <= 14, i.e. 18 <= f(4) <= 20).
+      Full-text inspection confirms that BDD (1995) do not prove exact
+      f(4) = 20 or the beta_r(G) = 0 case of blocking_lower_bound_valid.
   - title: "Hypercube subgraphs with minimal detours"
     authors:
       - "Pál Erdős"
       - "Peter Hamburger"
       - "Raymond E. Pippert"
       - "William D. Weakley"
+    id: "https://doi.org/10.1002/(SICI)1097-0118(199610)23:2<119::AID-JGT3>3.0.CO;2-W"
     type: paper
     location: "Journal of Graph Theory 23(2) (1996), 119-128"
     relationship: independently-proves
     note: >-
-      Nenadov, Sawhney, Sudakov and Wagner (2019, Section 4) attribute the
-      edge-minimization question and the construction with
-      2^n + C(n, floor(n/2)) - 2 edges to this paper (compared here as
-      f_le_construction, and at n = 5 giving the upper half f(5) <= 40 of
-      f_five_bounds). Credited through that secondary source; this paper
-      itself is unread [to check].
+      Nenadov, Sawhney, Sudakov and Wagner (2019, Section 4) and Charton,
+      Ellenberg, Wagner and Williamson (2024, Section 3.3) attribute the
+      edge-minimization question and the construction with 2^n + C(n,
+      floor(n/2)) - 2 edges to this paper (compared here as f_le_construction,
+      giving the upper halves f(4) <= 20 of f_four_eq_twenty and f(5) <= 40 of
+      f_five_bounds). Charton et al. (Section 3.3) also credit this trio of
+      papers with the observation that any valid subgraph with no blocking
+      vertices has at least 2^n + C(n, floor(n/2)) - 2 edges (the beta_r(G) =
+      0 case of blocking_lower_bound_valid); full-text inspection of
+      Graham-Harary (1992, PR-0033) and BDD (1995, PR-0034) shows neither
+      proves that lower bound, so any prior proof of it among the three lies
+      here if anywhere. Paywalled (Wiley) with no open-access copy; credited
+      through those two read secondary sources, and this paper itself remains
+      unread [to check].
   - title: "Bounded Degree Spanners of the Hypercube"
     authors:
       - "Rajko Nenadov"
@@ -108,7 +150,7 @@ sources:
       - "Adam Zsolt Wagner"
     id: "https://arxiv.org/abs/1910.09868"
     type: paper
-    location: "arXiv:1910.09868 (2019)"
+    location: "Electron. J. Combin. 27(3) (2020), P3.3 (arXiv:1910.09868)"
     relationship: independently-proves
     note: >-
       Section 4 proves an Omega(2^n / n) lower bound on f(n) - 2^n (read in
@@ -130,7 +172,9 @@ sources:
       Section 3.3 and Appendix F (read directly) construct an explicit 81-edge
       diameter-6 spanning subgraph of Q_6 beating g(6) = 82; this package
       formalizes and kernel-verifies that 81-edge witness to prove the
-      compared theorem f_six_le_81 (Proposition 10).
+      compared theorem f_six_le_81 (Proposition 10). Section 3.3 also
+      introduces the "blocking vertex" terminology used in Proposition 7
+      (blocking_lower_bound_valid).
   - title: "On the set of divisors of a number"
     authors:
       - "N. G. de Bruijn"
@@ -140,8 +184,9 @@ sources:
     location: "Nieuw Archief voor Wiskunde (2) 23 (1951), 191-193"
     relationship: background
     note: >-
-      Theorem 2 (read in full) supplies the symmetric-chain decomposition
-      underlying the classical upper bound f_le_construction (Proposition 4).
+      Theorem 2 (read in full) gives an alternative (symmetric-chain) route to
+      the layer matchings behind f_le_construction (Proposition 4); the Lean
+      proof uses an explicit prefix-sum matching.
   - title: "Hamilton decompositions and (n/2)-factorizations of hypercubes"
     authors:
       - "D. W. Bass"
@@ -166,9 +211,9 @@ sources:
     location: "Information Sciences 178 (2008), 2960-2967"
     relationship: background
     note: >-
-      Section 1.2 (p. 2961, read in full) gives secondary full-text
-      verification of Graham and Harary (1992) and the two-sided bounds of
-      Bouabdallah, Delorme and Djelloul (1995).
+      Section 1.2 (p. 2961, read in full) surveys Graham and Harary (1992) and
+      the two-sided bounds of Bouabdallah, Delorme and Djelloul (1995), both
+      now verified directly from their full texts (PR-0033, PR-0034).
 
 related_formalizations: []
 
