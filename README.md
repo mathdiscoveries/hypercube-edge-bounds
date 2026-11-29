@@ -12,7 +12,7 @@ Unconditional Lean 4 (`v4.35.0`) + Mathlib formalization for Graham and Harary's
 - Small-dimension bounds $f(4) = 20$ (Proposition 8), $39 \le f(5) \le 40$ (Theorem 9), and $f(6) \le 81$ via Charton et al.'s explicit witness (Proposition 10)
 - General antipodal-cap certificate bridge and kernel-checked bounds $f(6) \ge 76$, $f(7) \ge 150$, $f(8) \ge 294$, and every dimension $17 \le n \le 32$ (Theorem 11, Propositions 12 and 13), plus impossibility of a 19-edge valid subgraph of $Q_4$ (Lean half of Proposition 14)
 
-Main results: 13 of 14 in pure-kernel Lean 4 (93%, all 13 compared in Palomar: Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5, Propositions 4, 7, 8, 10, 12, 13; Proposition 14 split: 19-edge Q_4 impossibility proved and compared in Lean, 8,320 labelled 20-edge graphs in 30 classes by external enumeration; 0 written-only; Conjecture 15 open and not counted). Abstract claims: 12 of 12 in pure-kernel Lean 4 (100%, all 12 compared in Palomar, including Propositions 12 and 13 which are discharged in the Lean kernel here).
+Main results: 13 of 14 in pure-kernel Lean 4 (93%, all 13 compared in Palomar: Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5, Propositions 4, 7, 8, 10, 12, 13; Proposition 14 split: 19-edge Q_4 impossibility proved and compared in Lean, 8,320 labelled 20-edge graphs in 30 classes by external enumeration; 0 written-only; Conjecture 15 open and not counted). Abstract claims: 12 of 12 in pure-kernel Lean 4 (100%, all 12 compared in Palomar, including Propositions 12 and 13, discharged in the Lean kernel).
 
 AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.
 
