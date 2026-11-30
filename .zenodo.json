@@ -6,7 +6,7 @@
     }
   ],
   "title": "Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube",
-  "description": "Companion paper, verification archive, and prior-work search logs: https://mathdiscoveries.org/results/hypercube-edge-bounds. Unconditional Lean 4 + Mathlib formalization for Graham and Harary's hypercube diameter-preserving spanning subgraph problem: proves the universal lower bound 2^n + ceil((2^n - 2n)/(n - 1)) <= f(n) for all n >= 2, strict improvement over the 1995 bound for all n >= 4, the asymptotic 3/2 second-term lower bound on the scale 2^n/(n - 1), the symmetric-chain upper bound f(n) <= 2^n + C(n, floor(n/2)) - 2, the global vertex-potential and antipodal pair conservation laws, the blocking-vertex lower bound, f(4) = 20, 39 <= f(5) <= 40, f(6) <= 81, the general antipodal-cap certificate bridge, f(6) >= 76, f(7) >= 150, f(8) >= 294, certified lower bounds for every dimension 17 <= n <= 32, and the impossibility of a 19-edge valid subgraph of Q_4. Main results: 13 of 14 in pure-kernel Lean 4 (93%, all 13 compared in Palomar: Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5, Propositions 4, 7, 8, 10, 12, 13; Proposition 14 split: 19-edge Q_4 impossibility proved and compared in Lean, 8,320 labelled 20-edge graphs in 30 classes by external enumeration; 0 written-only; Conjecture 15 open and not counted). Abstract claims: 12 of 12 in pure-kernel Lean 4 (100%, all 12 compared in Palomar, including Propositions 12 and 13, discharged in the Lean kernel). No priority is claimed over unread sources (the 1990 LRI Orsay report, Djelloul's 1993 thesis, and the paywalled full text of Erdős-Hamburger-Pippert-Weakley 1996 remain unread). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "description": "Companion paper, verification archive, and prior-work search logs: Unconditional Lean 4 + Mathlib formalization for Graham and Harary's hypercube diameter-preserving spanning subgraph problem: proves the universal lower bound 2^n + ceil((2^n - 2n)/(n - 1)) <= f(n) for all n >= 2, strict improvement over the 1995 bound for all n >= 4, the asymptotic 3/2 second-term lower bound on the scale 2^n/(n - 1), the symmetric-chain upper bound f(n) <= 2^n + C(n, floor(n/2)) - 2, the global vertex-potential and antipodal pair conservation laws, the blocking-vertex lower bound, f(4) = 20, 39 <= f(5) <= 40, f(6) <= 81, the general antipodal-cap certificate bridge, f(6) >= 76, f(7) >= 150, f(8) >= 294, certified lower bounds for every dimension 17 <= n <= 32, and the impossibility of a 19-edge valid subgraph of Q_4. Main results: 13 of 14 in pure-kernel Lean 4 (93%, all 13 compared in Palomar: Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5, Propositions 4, 7, 8, 10, 12, 13; Proposition 14 split: 19-edge Q_4 impossibility proved and compared in Lean, 8,320 labelled 20-edge graphs in 30 classes by external enumeration; 0 written-only; Conjecture 15 open and not counted). Abstract claims: 12 of 12 in pure-kernel Lean 4 (100%, all 12 compared in Palomar, including Propositions 12 and 13, discharged in the Lean kernel). No priority is claimed over unread sources (the 1990 LRI Orsay report, Djelloul's 1993 thesis, and the paywalled full text of Erdős-Hamburger-Pippert-Weakley 1996 remain unread). AI-assisted proof and Lean 4 formalization. No human mathematician has yet refereed the proof. Companion page and verification archive: https://mathdiscoveries.org/results/hypercube-edge-bounds",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -21,6 +21,11 @@
     "MSC 2020: 05C12"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24673299",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
     {
       "identifier": "https://mathdiscoveries.org/results/hypercube-edge-bounds",
       "relation": "isSupplementTo",
@@ -62,5 +67,5 @@
       "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
 }
