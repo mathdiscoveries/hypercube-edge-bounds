@@ -15,8 +15,7 @@ project:
     13 of 14 in pure-kernel Lean 4 (93%, all 13 compared in Palomar;
     Proposition 14 split: 19-edge impossibility in Lean, 20-edge census
     external; Conjecture 15 open). Abstract claims: 12 of 12 in Lean 4
-    (100%). Generated and checked by AI research agents built and directed by
-    Tyler B. Hughes. No human mathematician has yet refereed the proof.
+    (100%). Generated and checked by AI research agents. No human mathematician has yet refereed the proof.
     Companion paper and archive:
     https://mathdiscoveries.org/results/hypercube-edge-bounds.
   authors:
