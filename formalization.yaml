@@ -15,7 +15,7 @@ project:
     13 of 14 in pure-kernel Lean 4 (93%, all 13 compared in Palomar;
     Proposition 14 split: 19-edge impossibility in Lean, 20-edge census
     external; Conjecture 15 open). Abstract claims: 12 of 12 in Lean 4
-    (100%). Generated and checked by AI research agents. No human mathematician has yet refereed the proof.
+    (100%). Generated and checked by AI systems. No human mathematician has yet refereed the proof.
     Companion paper and archive:
     https://mathdiscoveries.org/results/hypercube-edge-bounds.
   authors:
@@ -52,7 +52,7 @@ sources:
       Delorme and Djelloul (1995, PR-0034) have been read in full; the 1990
       LRI Orsay report (No. 538), Djelloul's 1993 thesis, and the paywalled
       full text of Erdős, Hamburger, Pippert and Weakley (1996) remain unread,
-      so no priority is claimed over them. AI research agents built and
+      so no priority is claimed over them. AI systems built and
       directed by Tyler B. Hughes generated and checked this work. No human
       mathematician has yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/hypercube-edge-bounds.
@@ -240,7 +240,7 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
+      framework: "AI system pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
         Autonomous builder, adversarial falsifier, and reviewer agents found
         and proved the conservation laws, blocking converse, and lower bounds,
@@ -255,7 +255,7 @@ automation:
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    All proofs and Lean 4 formalizations were produced by AI research agents
+    All proofs and Lean 4 formalizations were produced by AI systems
     built and directed by Tyler B. Hughes. No human mathematician has yet refereed
     the proof.
 
