@@ -150,7 +150,7 @@ sources:
       - "Adam Zsolt Wagner"
     id: "https://arxiv.org/abs/1910.09868"
     type: paper
-    location: "Electron. J. Combin. 27(3) (2020), P3.3 (arXiv:1910.09868)"
+    location: "Electron. J. Combin. 27(3) (2020), P3.3; https://doi.org/10.37236/9074; arXiv:1910.09868"
     relationship: independently-proves
     note: >-
       Section 4 proves an Omega(2^n / n) lower bound on f(n) - 2^n (read in
@@ -187,6 +187,17 @@ sources:
       Theorem 2 (read in full) gives an alternative (symmetric-chain) route to
       the layer matchings behind f_le_construction (Proposition 4); the Lean
       proof uses an explicit prefix-sum matching.
+  - title: "Removing edges from hypercubes to obtain vertex-symmetric networks with small diameter"
+    authors:
+      - "D. W. Bass"
+      - "I. H. Sudborough"
+    id: "https://doi.org/10.1023/A:1019135804943"
+    type: paper
+    location: "Telecommunication Systems 13 (2000), 135-146"
+    relationship: background
+    note: >-
+      Partial full text read (publisher preview pp. 135-136 and Table 1; pp. 137-146 not read).
+      Removable-edge values for Q_4-Q_8 cited as background in the companion paper.
   - title: "Hamilton decompositions and (n/2)-factorizations of hypercubes"
     authors:
       - "D. W. Bass"
