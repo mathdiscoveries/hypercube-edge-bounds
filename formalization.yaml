@@ -128,14 +128,14 @@ sources:
     location: "Journal of Graph Theory 23(2) (1996), 119-128"
     relationship: background
     note: >-
-      Full text paywalled (Wiley) and not read; known here from its published
-      review (F. Plastria, Zbl 0857.05027) and from Nenadov, Sawhney, Sudakov
-      and Wagner (2019, Sections 1 and 4) and Charton, Ellenberg, Wagner and
-      Williamson (2024, Section 3.3), which were read there. The review
-      reports bounds for a different quantity, the fewest edges of a subgraph
-      that keeps every distance within 2 of its value in Q_n; it does not
-      mention subgraphs of diameter n. Nenadov et al. credit this paper with
-      the question of the fewest edges at diameter n and with the construction
+      Paywalled (Wiley) and not read; known here from its published review (F.
+      Plastria, Zbl 0857.05027) and from Nenadov, Sawhney, Sudakov and Wagner
+      (2019, Sections 1 and 4) and Charton, Ellenberg, Wagner and Williamson
+      (2024, Section 3.3), which were read there. The review reports bounds
+      for a different quantity, the fewest edges of a subgraph that keeps
+      every distance within 2 of its value in Q_n; it does not mention
+      subgraphs of diameter n. Nenadov et al. credit this paper with the
+      question of the fewest edges at diameter n and with the construction
       with 2^n + C(n, floor(n/2)) - 2 edges. Charton et al. credit both to
       this paper, Graham-Harary (1992) and BDD (1995) together, along with the
       observation that subgraphs built that way have at least that many edges.
@@ -143,8 +143,8 @@ sources:
       halves f(4) <= 20 of f_four_eq_twenty and f(5) <= 40 of f_five_bounds,
       and the observation is the beta_r(G) = 0 case of
       blocking_lower_bound_valid. That case is not proved in Graham-Harary
-      (1992) or BDD (1995), both read in full, so an earlier proof may be in
-      this paper. No priority is claimed over it.
+      (1992) or BDD (1995), both of which were read from start to finish, so
+      an earlier proof may be in this paper. No priority is claimed over it.
   - title: "Bounded Degree Spanners of the Hypercube"
     authors:
       - "Rajko Nenadov"
