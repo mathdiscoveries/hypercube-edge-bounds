@@ -126,22 +126,25 @@ sources:
     id: "https://doi.org/10.1002/(SICI)1097-0118(199610)23:2<119::AID-JGT3>3.0.CO;2-W"
     type: paper
     location: "Journal of Graph Theory 23(2) (1996), 119-128"
-    relationship: independently-proves
+    relationship: background
     note: >-
-      Nenadov, Sawhney, Sudakov and Wagner (2019, Section 4) and Charton,
-      Ellenberg, Wagner and Williamson (2024, Section 3.3) attribute the
-      edge-minimization question and the construction with 2^n + C(n,
-      floor(n/2)) - 2 edges to this paper (compared here as f_le_construction,
-      giving the upper halves f(4) <= 20 of f_four_eq_twenty and f(5) <= 40 of
-      f_five_bounds). Charton et al. (Section 3.3) also credit this trio of
-      papers with the observation that any valid subgraph with no blocking
-      vertices has at least 2^n + C(n, floor(n/2)) - 2 edges (the beta_r(G) =
-      0 case of blocking_lower_bound_valid); full-text inspection of
-      Graham-Harary (1992) and BDD (1995) shows neither
-      proves that lower bound, so any prior proof of it among the three lies
-      here if anywhere. Paywalled (Wiley) with no open-access copy; credited
-      through those two read secondary sources, and this paper itself remains
-      unread [to check].
+      Full text paywalled (Wiley) and not read; known here from its published
+      review (F. Plastria, Zbl 0857.05027) and from Nenadov, Sawhney, Sudakov
+      and Wagner (2019, Sections 1 and 4) and Charton, Ellenberg, Wagner and
+      Williamson (2024, Section 3.3), which were read there. The review
+      reports bounds for a different quantity, the fewest edges of a subgraph
+      that keeps every distance within 2 of its value in Q_n; it does not
+      mention subgraphs of diameter n. Nenadov et al. credit this paper with
+      the question of the fewest edges at diameter n and with the construction
+      with 2^n + C(n, floor(n/2)) - 2 edges. Charton et al. credit both to
+      this paper, Graham-Harary (1992) and BDD (1995) together, along with the
+      observation that subgraphs built that way have at least that many edges.
+      The construction is compared here as f_le_construction, giving the upper
+      halves f(4) <= 20 of f_four_eq_twenty and f(5) <= 40 of f_five_bounds,
+      and the observation is the beta_r(G) = 0 case of
+      blocking_lower_bound_valid. That case is not proved in Graham-Harary
+      (1992) or BDD (1995), both read in full, so an earlier proof may be in
+      this paper. No priority is claimed over it.
   - title: "Bounded Degree Spanners of the Hypercube"
     authors:
       - "Rajko Nenadov"
