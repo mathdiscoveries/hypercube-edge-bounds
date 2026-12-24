@@ -5,10 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Hypercube.Defs
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
-# Theorem 1: General Lower Bound, Refutation of 1995 Bound & Bass–Sudborough 2003 Table 1
+# Theorem 1: General Lower Bound, Strict Improvement over the 1995 Lower Bound & Refutation of Bass–Sudborough Table 1
 
 Proves:
 - `level_growth_bound`: `|S_k(v)| ≤ 2 + Y_{k-1}(v)` for `k ≥ 1`.
@@ -310,7 +313,7 @@ theorem bass_sudborough_table_refuted :
   obtain ⟨h4, h5, h6, h7, h8⟩ := theorem1_concrete_values
   omega
 
-/-- Corollary 3.1 (`fn-bound/bound-2.md`): when `n ≥ 4` and `(n - 1) ∣ (2^n - 2n)`,
+/-- Corollary 3.1: when `n ≥ 4` and `(n - 1) ∣ (2^n - 2n)`,
 the lower bound improves by `+1`: `2^n + (2^n - 2n) / (n - 1) + 1 ≤ |E(G)|`. -/
 theorem corollary31 {n : ℕ} (hn : 4 ≤ n) (hdvd : ((n : ℤ) - 1) ∣ ((2 : ℤ) ^ n - 2 * (n : ℤ)))
     {G : SimpleGraph (CubeVertex n)} (hV : IsValidSpanningSubgraph n G) :

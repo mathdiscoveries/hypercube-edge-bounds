@@ -4,20 +4,20 @@ version: "v0.4"
 project:
   name: "Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube"
   description: >-
-    For the n-cube Q_n, let f(n) be the minimum edges of a diameter-n spanning
-    subgraph. This unconditional Lean 4 + Mathlib formalization proves
-    f(n) >= 2^n + ceil((2^n - 2n)/(n - 1)) (n >= 2), strict improvement over
-    the 1995 lower bound (n >= 4), asymptotic 3/2 coefficient on 2^n/(n - 1),
-    upper bound f(n) <= 2^n + C(n, floor(n/2)) - 2, vertex-potential and
-    antipodal conservation laws, blocking-vertex lower bound, f(4) = 20,
-    39 <= f(5) <= 40, 76 <= f(6) <= 81, f(7) >= 150, f(8) >= 294, certified
-    bounds for 17 <= n <= 32, and Q_4 19-edge impossibility. Main results:
-    13 of 14 in pure-kernel Lean 4 (93%, all 13 compared in Palomar;
-    Proposition 14 split: 19-edge impossibility in Lean, 20-edge census
-    external; Conjecture 15 open). Abstract claims: 12 of 12 in Lean 4
-    (100%). Generated and checked by AI systems. No human mathematician has yet refereed the proof.
-    Companion paper and archive:
-    https://mathdiscoveries.org/results/hypercube-edge-bounds.
+    For the n-cube Q_n, let f(n) be the minimum number of edges of a spanning
+    subgraph of diameter n. This Lean 4 + Mathlib formalization proves
+    f(n) >= 2^n + ceil((2^n - 2n)/(n - 1)) for n >= 2, a strict improvement
+    over the 1995 lower bound for n >= 4, an asymptotic coefficient 3/2 on the
+    scale 2^n/(n - 1), the upper bound f(n) <= 2^n + C(n, floor(n/2)) - 2,
+    vertex-potential and antipodal conservation laws, a blocking-vertex lower
+    bound, f(4) = 20, 39 <= f(5) <= 40, 76 <= f(6) <= 81, f(7) >= 150,
+    f(8) >= 294, and certified lower bounds for 17 <= n <= 32. Of the companion
+    paper's 14 main results, 13 are compared in Lean in full and 1 in part
+    (Proposition 14: no valid 19-edge subgraph of Q_4; its count of 20-edge
+    graphs is external). Generated and checked by AI systems. No human
+    mathematician has yet refereed the proof. Companion write-up and
+    prior-work search log:
+    https://mathdiscoveries.org/results/hypercube-edge-bounds
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -48,8 +48,8 @@ sources:
       (Theorem 11) are stated and explained in the paper and are evaluated in
       the Lean kernel. Logged searches across the 1992-2024 literature and a
       5-query Google Scholar sweep (2026-11-22) did not turn up a stronger
-      lower bound on f(n). Graham and Harary (1992, PR-0033) and Bouabdallah,
-      Delorme and Djelloul (1995, PR-0034) have been read in full; the 1990
+      lower bound on f(n). Graham and Harary (1992) and Bouabdallah,
+      Delorme and Djelloul (1995) have been read in full; the 1990
       LRI Orsay report (No. 538), Djelloul's 1993 thesis, and the paywalled
       full text of Erdős, Hamburger, Pippert and Weakley (1996) remain unread,
       so no priority is claimed over them. AI systems built and
@@ -65,7 +65,7 @@ sources:
     location: "Discrete Applied Mathematics 37/38 (1992), 265-274"
     relationship: independently-proves
     note: >-
-      Read in full (pp. 265-274; cached as PR-0033). Introduces the
+      Read in full (pp. 265-274). Introduces the
       diameter-preserving edge-deletion problem un^-(Q_n) and defines q_n as
       the minimum size of a diameter-n spanning subgraph of Q_n (our f(n)).
       Section 4 constructs double broadcast graphs R_n of size 3*2^(n-1) - 2
@@ -93,7 +93,7 @@ sources:
     location: "Discrete Applied Mathematics 63 (1995), 91-95"
     relationship: independently-proves
     note: >-
-      Read in full (pp. 91-95; cached as PR-0034). Section 1 (p. 92) notes
+      Read in full (pp. 91-95). Section 1 (p. 92) notes
       that the surviving-edge upper bound was found independently by
       Graham-Harary (1992) and their own 1990 LRI Orsay Research Report No.
       538. Section 2 constructs a diameter-n spanning subgraph of Q_n of size
@@ -137,7 +137,7 @@ sources:
       papers with the observation that any valid subgraph with no blocking
       vertices has at least 2^n + C(n, floor(n/2)) - 2 edges (the beta_r(G) =
       0 case of blocking_lower_bound_valid); full-text inspection of
-      Graham-Harary (1992, PR-0033) and BDD (1995, PR-0034) shows neither
+      Graham-Harary (1992) and BDD (1995) shows neither
       proves that lower bound, so any prior proof of it among the three lies
       here if anywhere. Paywalled (Wiley) with no open-access copy; credited
       through those two read secondary sources, and this paper itself remains
@@ -158,6 +158,18 @@ sources:
       theorem1_f_lower_bound_nat for every n >= 2, and
       theorem5_asymptotic_three_halves, which raises the coefficient to a lim
       inf of at least 3/2 on the scale 2^n / (n - 1).
+  - title: "Étude de certains réseaux d'interconnexion : structure et communications"
+    authors:
+      - "S. Djelloul"
+    id: "https://theses.fr/1993PA112264"
+    type: paper
+    location: "Th\\ese de doctorat, Université Paris-Sud (Paris 11), 1993; NNT 1993PA112264"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Related doctoral thesis cited by the companion paper as background. Its
+      full text was not read, no result of this package depends on it, and no
+      priority is claimed over it.
   - title: "PatternBoost: Constructions in Mathematics with a Little Help from AI"
     authors:
       - "François Charton"
@@ -224,25 +236,21 @@ sources:
     note: >-
       Section 1.2 (p. 2961, read in full) surveys Graham and Harary (1992) and
       the two-sided bounds of Bouabdallah, Delorme and Djelloul (1995), both
-      now verified directly from their full texts (PR-0033, PR-0034).
+      now verified directly from their full texts.
 
 related_formalizations: []
 
 status:
   scope: >-
-    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
-    sorry, zero native_decide) and compared in Palomar across 16 theorems
-    covering 13 of 14 main results of the companion paper plus the 19-edge
-    impossibility half of Proposition 14: universal lower bound for all
-    n >= 2, strict improvement over the 1995 bound for all n >= 4, asymptotic
-    3/2 excess bound, symmetric-chain upper bound for all n >= 1, global
-    vertex-potential conservation, antipodal pair conservation, blocking-vertex
-    lower bound, f(4) = 20, 39 <= f(5) <= 40, f(6) <= 81, certified lower
-    bounds for 17 <= n <= 32, the general antipodal-cap certificate bridge,
-    f(6) >= 76, f(8) >= 294, f(7) >= 150, and impossibility of a 19-edge valid
-    subgraph of Q_4. Only the second half of Proposition 14 (the 8,320
-    labelled 20-edge graphs in 30 classes on Q_4) stays by external
-    enumeration; Conjecture 15 is open and not counted.
+    All 16 compared statements are proved unconditionally in Lean 4 (zero
+    sorry, zero native_decide). This package's comparison covers 13 of the
+    companion paper's 14 main results in full: Theorems 1, 3, 6, 9 and 11,
+    Corollary 2, Lemma 5, and Propositions 4, 7, 8, 10, 12 and 13. Proposition
+    14 is covered in part: no valid subgraph of Q_4 has 19 edges is compared,
+    while its count of 8,320 labelled 20-edge graphs in 30 classes is by
+    external enumeration only. Conjecture 15 is open and not counted. The
+    registered Palomar entry (version 2, commit
+    ec31658) compares 7 of these 16 theorems.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -252,48 +260,28 @@ automation:
     - method: agent
       models: []
       framework: "AI system pipeline built and directed by Tyler B. Hughes"
-      tool_setup: >-
-        Autonomous builder, adversarial falsifier, and reviewer agents found
-        and proved the conservation laws, blocking converse, and lower bounds,
-        formalized the classical symmetric-chain upper-bound construction
-        behind f_le_construction and f(5) <= 40, and kernel-verified the
-        81-edge Q_6 witness of Charton et al. (2024) behind f_six_le_81 in
-        Lean 4 + Mathlib.
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+        hardware: "cloud and local machines"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks on Solution.lean and the library). The earlier Palomar release (version 2, commit ec31658) underwent Palomar Comparator verification for that revision; independent Palomar Comparator verification for any revised export runs in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: >-
-    All proofs and Lean 4 formalizations were produced by AI systems
-    built and directed by Tyler B. Hughes. No human mathematician has yet refereed
-    the proof.
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: >-
-    Of the companion paper's 14 proved main results, 13 are compared in Lean
-    in full (Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5, and Propositions
-    4, 7, 8, 10, 12, 13; Propositions 12 and 13 are discharged in the Lean
-    kernel via Hypercube/SmallCertificates.lean and Hypercube/Seven.lean,
-    matching the companion paper's Lean Kernel classification). Proposition 14
-    is split: its 19-edge Q_4 impossibility half is proved and compared in
-    Lean (no_valid_q4_nineteen_edges), while its count of 8,320 labelled
-    20-edge graphs in 30 automorphism classes is by external enumeration only.
-    Conjecture 15 is explicitly open and not counted.
+    Proposition 14 is compared in part: no_valid_q4_nineteen_edges covers its
+    19-edge impossibility half; the count of 8,320 labelled 20-edge graphs in
+    30 automorphism classes is by external enumeration only. For Proposition 12
+    the certificate bridge and its instances f(6) >= 76 and f(8) >= 294 are
+    compared; the printed per-excess floors are not separate Lean statements.
+    Conjecture 15 is open and not counted.
 
 review:
   status: agent-reviewed
   reviewers:
-    - "Internal adversarial falsifier and reviewer agents"
-  notes: >-
-    Checked by separate internal falsifier and reviewer agents. The axiom
-    audit Hypercube/Verify.lean prints the axioms of the Defs, Theorem1,
-    Construction, SmallDims and StrongerBounds modules (standard axioms only);
-    the three compared bounds proved in the Seven and SmallCertificates
-    modules are outside that file, and comparator.json restricts all sixteen
-    compared theorems to the standard axioms. No human mathematician has yet
-    refereed the proof.
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Exposes 16 compared theorems across comparator.json (Solution.lean proves all 16 against the intentional sorry specification placeholders in Challenge.lean) and the 243 public library theorems and lemmas explicitly listed in Hypercube/Verify.lean (zero sorry in Solution.lean and audited library modules, zero native_decide, standard axioms only); comparator.json restricts all 16 compared theorems to the standard axioms. The pinned standalone release (version 2, commit ec31658) compares 7 of these 16 theorems (5 of the 14 main results in full and Proposition 12's f(6) >= 76 and f(8) >= 294 instances in part); any revised export from this directory is checked by Palomar Comparator after submission. An automated statement-fidelity assessment mapped the 16 formal Lean theorem statements and the definitions behind them (the hypercube Q_n, valid spanning subgraphs, edge counts, f(n), the vertex potentials, detours, blocking counts and the certificate checker capCertOk) against their informal mathematical statements in the companion paper; the pinned Hypercube/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references (Hypercube/Sanity.lean), and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "HypercubeChallenge"

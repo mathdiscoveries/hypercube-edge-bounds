@@ -8,28 +8,37 @@ public import Hypercube.Defs
 public import Hypercube.Theorem1
 public import Hypercube.Construction
 public import Hypercube.SmallDims
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.Tauto
 
 /-!
 # Stronger Bounds on `f(n)`: `Q_6` 81-Edge Upper Bound, Blocking Vertices, Local & Antipodal Caps
 
-Formalizes the mathematical advances beyond `bound-1.md`:
+Formalizes stronger bounds on `f(n)`:
 1. **Explicit 81-Edge Spanning Subgraph of `Q_6` (`q6_81`, `f_six_le_81`, `f_six_bounds`,
    `q6_beats_grahamConstruction`)**: kernel-verified construction from PatternBoost Appendix F
    proving `f 6 ≤ 81` (`75 ≤ f 6 ∧ f 6 ≤ 81`), strictly beating `grahamConstruction 6` (`82`).
 2. **Blocking-Vertex Lower Bound (`blocking_lower_bound`, `blocking_lower_bound_valid`,
-   `q6_81_blocking_every_corner`)**: Lead 3 of `charter.md` (`known-results.md` §4), proving
+   `q6_81_blocking_every_corner`)**: proves
    `2^n + C(n, ⌊n/2⌋) - 2 ≤ |E(G)| + β_r(G)` for every corner `r` and every spanning subgraph
    `G ≤ Q n` without isolated vertices.
-3. **Global Thin-Levels Cap (`bound-2.md` Lemma 4 & Theorem 4) and Local Level Cap at `n = 8`
-   (`bound-3.md` Lemma 6 & Theorem 6: `f_eight_ge_292`)**: exact detour-gap identities,
+3. **Global Thin-Levels Cap (Lemma 4 & Theorem 4) and Local Level Cap at `n = 8`
+   (Lemma 6 & Theorem 6: `f_eight_ge_292`)**: exact detour-gap identities,
    `ψ(w) ≥ 124` at excess vertices of `Q_8`, and `292 ≤ f 8`.
 4. **Asymptotic Second-Term Progression (`bound2019_lt_f`, `bound1995_second_term_lt_half`,
    `theorem1_second_term_lower`, `theorem5_asymptotic_three_halves`)**: proves the three-rung
    asymptotic ladder for `(f(n) - 2^n)(n - 1)/2^n`, raising the limit inferior from `1/2`
-   (1995 / 2019 bounds) and `1` (Theorem 1) to **`3/2`** (`bound-2.md` Theorem 5).
-5. **Parity-Ball, Half-Step, and Antipodal Cap Theory (`bound-4`, `bound-5`, `bound-8`,
-   `bound-9`)**: Lemma 7 (parity balls), Lemma 17 (even/odd distance excess conservation `t` and
+   (1995 / 2019 bounds) and `1` (Theorem 1) to **`3/2`** (Theorem 5).
+5. **Parity-Ball, Half-Step, and Antipodal Cap Theory**: Lemma 7 (parity balls), Lemma 17
+   (even/odd distance excess conservation `t` and
    `t`), Lemma 18 & 19 (half-step `P_k - P_{k-1} ≤ t + 1` and chain `p_k`), Lemma 20 (exact
    antipodal pair conservation `M(w) + M(w̄) + (1/2) ∑_v x_v η_w(v) = μ`, yielding `0 ≤ M(w) ≤ μ`),
    Theorem 13 (antipodal-capped recipe floors), and Theorem 14 (`f(9) ≥ 580`, `f(10) ≥ 1147`, ...,
@@ -96,7 +105,7 @@ private def idxB6 (b : B6) : ℕ :=
     (if b.2.2.2.2.2 then 1 else 0)
 
 /-- Per-direction 64-bit incidence masks for PatternBoost's 81-edge subgraph of `Q_6`
-(`arXiv:2411.00566`, Appendix F; `charter_facts.py` `PATTERNBOOST_81`). -/
+(`arXiv:2411.00566`, Appendix F). -/
 def q6DirMask : Fin 6 → ℕ
   | ⟨0, _⟩ => 15374603813555900597
   | ⟨1, _⟩ => 16897763638938656115
@@ -479,7 +488,7 @@ theorem q6_beats_grahamConstruction : f 6 < edgeCount (grahamConstruction 6) := 
   exact Nat.lt_of_le_of_lt f_six_le_81 (by norm_num)
 
 
-/-! ## Section 2: Lead 3 — Blocking-Vertex Lower Bound (`charter.md`, `known-results.md` §4) -/
+/-! ## Section 2: Blocking-Vertex Lower Bound -/
 
 /-- `u` has an edge in `G` stepping one Hamming layer farther from corner `r`. -/
 def hasUpNeighbor {n : ℕ} (G : SimpleGraph (CubeVertex n)) (r u : CubeVertex n) : Prop :=
@@ -489,7 +498,7 @@ def hasUpNeighbor {n : ℕ} (G : SimpleGraph (CubeVertex n)) (r u : CubeVertex n
 def hasDownNeighbor {n : ℕ} (G : SimpleGraph (CubeVertex n)) (r u : CubeVertex n) : Prop :=
   ∃ w, G.Adj u w ∧ hammingDist r w + 1 = hammingDist r u
 
-/-- `u` is a **blocking vertex** of `G` relative to corner `r` (`charter.md` Lead 3) iff
+/-- `u` is a **blocking vertex** of `G` relative to corner `r` iff
 `u ∉ {r, antipode r}` and `u` lacks either an up-edge or a down-edge relative to `r`. -/
 def isBlockingVertex {n : ℕ} (G : SimpleGraph (CubeVertex n)) (r u : CubeVertex n) : Prop :=
   u ≠ r ∧ u ≠ antipode r ∧ ¬(hasUpNeighbor G r u ∧ hasDownNeighbor G r u)
@@ -524,7 +533,7 @@ private theorem interior_layer_iff {n : ℕ} (r u : CubeVertex n) :
     have hn' : hammingDist r u ≠ n := fun h => hnea ((hammingDist_eq_n_iff_antipode r u).1 h)
     omega
 
-/-- **Lead 3 (Blocking-Vertex Lower Bound, `charter.md` / `known-results.md` §4)**:
+/-- **Blocking-Vertex Lower Bound**:
 For every `n ≥ 1`, every spanning subgraph `G ≤ Q n` with no isolated vertex, and every
 corner `r : CubeVertex n`,
 `2^n + C(n, ⌊n/2⌋) - 2 ≤ |E(G)| + β_r(G)`.
@@ -708,7 +717,7 @@ theorem blocking_lower_bound {n : ℕ} (hn : 1 ≤ n) {G : SimpleGraph (CubeVert
     have hsum := Finset.card_union_add_card_inter Sdown Sup
     omega
 
-/-- Specialization of Lead 3 (`blocking_lower_bound`) to valid diameter-preserving spanning
+/-- Specialization of the blocking-vertex bound (`blocking_lower_bound`) to valid diameter-preserving spanning
 subgraphs of `Q_n` (`n ≥ 1`): saving `s` edges below `grahamConstruction n` forces at least
 `s` blocking vertices at **every** corner `r` of `Q_n`. -/
 theorem blocking_lower_bound_valid {n : ℕ} (hn : 1 ≤ n)
@@ -737,11 +746,11 @@ theorem q6_81_blocking_every_corner (r : CubeVertex 6) :
   omega
 
 
-/-! ## Section 3: Thin Levels (`bound-2.md` Lemma 4 & Theorem 4) and `f(8) ≥ 292` (`bound-3.md`) -/
+/-! ## Section 3: Thin Levels (Lemma 4 & Theorem 4) and `f(8) ≥ 292` (Lemma 6 & Theorem 6) -/
 
 noncomputable section
 
-/-- `ψ(w) = x_w δ(w) + 2 M(w)`, the per-vertex excess-detour potential of `bound-3.md`. -/
+/-- `ψ(w) = x_w δ(w) + 2 M(w)`, the per-vertex excess-detour potential. -/
 def psi {n : ℕ} (G : SimpleGraph (CubeVertex n)) (w : CubeVertex n) : ℤ :=
   excess G w * distGap G w + 2 * weightedExtra G w
 
@@ -755,7 +764,7 @@ theorem psi_nonneg {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   have h2 := weightedExtra_nonneg hc w
   linarith
 
-/-- Global conservation identity (`bound-3.md`):
+/-- Global conservation identity:
 `∑_w ψ(w) = 2^n ((n - 1) t - (2^n - 2n))`. -/
 theorem sum_psi {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     (hn : 2 ≤ n) (hV : IsValidSpanningSubgraph n G) :
@@ -771,7 +780,7 @@ theorem sum_psi {n : ℕ} {G : SimpleGraph (CubeVertex n)}
 def graphBallCard {n : ℕ} (G : SimpleGraph (CubeVertex n)) (w : CubeVertex n) (k : ℕ) : ℕ :=
   ∑ j ∈ range (k + 1), (levelSet G w j).card
 
-/-- `g_k(w) = B(n, k) - |B_G(w, k)|`: ball size deficit at radius `k` (`bound-3.md` Step 31). -/
+/-- `g_k(w) = B(n, k) - |B_G(w, k)|`: ball size deficit at radius `k`. -/
 def ballGap {n : ℕ} (G : SimpleGraph (CubeVertex n)) (w : CubeVertex n) (k : ℕ) : ℤ :=
   (hammingBallSize n k : ℤ) - (graphBallCard G w k : ℤ)
 
@@ -798,7 +807,7 @@ theorem ballGap_nonneg {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   have hle := Finset.card_le_card hsub
   omega
 
-/-- Step 24 (`bound-2.md`): `δ(w) = ∑_{k=0}^{n-1} (B(n, k) - |B_G(w, k)|)`. -/
+/-- Exact ball-deficit sum identity: `δ(w) = ∑_{k=0}^{n-1} (B(n, k) - |B_G(w, k)|)`. -/
 theorem distGap_eq_sum_ballGap {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     (hn : 1 ≤ n) (hD : G.ediam = (n : ℕ∞)) (w : CubeVertex n) :
     distGap G w = ∑ k ∈ range n, ballGap G w k := by
@@ -852,13 +861,13 @@ theorem distGap_eq_sum_ballGap {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     card_hamming_ball w k, ← graphBallCard_eq_filter]
   rfl
 
-/-- `β_s(k)` (`bound-2.md` Notation): recursive ball cap `β_s(0) = 1`,
+/-- `β_s(k)`: recursive ball cap `β_s(0) = 1`,
 `β_s(k + 1) = min(B(n, k + 1), β_s(k) + s)`. -/
 def ballCapBeta (n s : ℕ) : ℕ → ℕ
   | 0 => 1
   | k + 1 => min (hammingBallSize n (k + 1)) (ballCapBeta n s k + s)
 
-/-- `Δ(n, s) = ∑_{k=0}^{n-1} (B(n, k) - β_s(k))` (`bound-2.md` Lemma 4). -/
+/-- `Δ(n, s) = ∑_{k=0}^{n-1} (B(n, k) - β_s(k))` (Lemma 4). -/
 def ballCapDelta (n s : ℕ) : ℤ :=
   ∑ k ∈ range n, ((hammingBallSize n k : ℤ) - (ballCapBeta n s k : ℤ))
 
@@ -874,7 +883,7 @@ theorem ballCapDelta_nonneg (n s : ℕ) : 0 ≤ ballCapDelta n s := by
   have h := ballCapBeta_le_hammingBallSize n s k
   omega
 
-/-- **Lemma 4 (`bound-2.md` Step 24)**: if every BFS sphere `S_k(w)` (`k ≥ 1`) has size at
+/-- **Lemma 4 (Ball-Cap Lower Bound)**: if every BFS sphere `S_k(w)` (`k ≥ 1`) has size at
 most `s`, then `δ(w) ≥ Δ(n, s)`. -/
 theorem lemma4_ball_cap {n : ℕ} (hn : 1 ≤ n) {G : SimpleGraph (CubeVertex n)}
     (hG : G ≤ Q n) (hD : G.ediam = (n : ℕ∞)) (w : CubeVertex n) (s : ℕ)
@@ -903,7 +912,7 @@ theorem lemma4_ball_cap {n : ℕ} (hn : 1 ≤ n) {G : SimpleGraph (CubeVertex n)
   have hk := hball k
   omega
 
-/-- Step 25 (`bound-2.md`): every BFS sphere `S_k(w)` (`k ≥ 1`) has at most `2 + 2t` vertices. -/
+/-- Global sphere-size cap: every BFS sphere `S_k(w)` (`k ≥ 1`) has at most `2 + 2t` vertices. -/
 theorem level_card_le_two_add_two_edgeExcess {n : ℕ} (hn : 2 ≤ n)
     {G : SimpleGraph (CubeVertex n)} (hV : IsValidSpanningSubgraph n G)
     (w : CubeVertex n) {k : ℕ} (hk : 1 ≤ k) :
@@ -929,7 +938,7 @@ theorem level_card_le_two_add_two_edgeExcess {n : ℕ} (hn : 2 ≤ n)
       rw [heq]
   linarith
 
-/-- **Theorem 4 (`bound-2.md` Step 26, Thin Levels)**:
+/-- **Theorem 4 (Thin Levels)**:
 For every `n ≥ 2` and every valid spanning subgraph `G` of `Q n` with `t = |E(G)| - 2^n`,
 `2 t Δ(n, 2 + 2t) ≤ 2^n ((n - 1) t - (2^n - 2n))`. -/
 theorem theorem4_thin_levels {n : ℕ} (hn : 2 ≤ n)
@@ -960,7 +969,7 @@ theorem theorem4_thin_levels {n : ℕ} (hn : 2 ≤ n)
   have hd := part_d hn hG hD
   linarith
 
-/-- Immediate `n = 10` consequence of Theorem 4 (`bound-2.md` Table): `1137 ≤ f 10`
+/-- Immediate `n = 10` consequence of Theorem 4: `1137 ≤ f 10`
 (strictly exceeding Theorem 1's `1136`). -/
 theorem f_ten_ge_1137 : 1137 ≤ f 10 := by
   apply le_f_of_forall_valid
@@ -976,7 +985,7 @@ theorem f_ten_ge_1137 : 1137 ≤ f 10 := by
   rw [hdelta] at ht4
   norm_num at ht4
 
-/-- Step 31 (`bound-3.md`): `|S_1(w)| = deg(w) = 2 + x_w`. -/
+/-- First-sphere cardinality: `|S_1(w)| = deg(w) = 2 + x_w`. -/
 theorem card_levelSet_one {n : ℕ} {G : SimpleGraph (CubeVertex n)} (w : CubeVertex n) :
     ((levelSet G w 1).card : ℤ) = 2 + excess G w := by
   have heq : (levelSet G w 1 : Set (CubeVertex n)) = G.neighborSet w := by
@@ -987,7 +996,7 @@ theorem card_levelSet_one {n : ℕ} {G : SimpleGraph (CubeVertex n)} (w : CubeVe
   unfold excess
   ring
 
-/-- Step 31 (`bound-3.md`, Branching Bound): `|S_2(w)| ≤ (n - 1) * |S_1(w)|`. -/
+/-- Branching Bound: `|S_2(w)| ≤ (n - 1) * |S_1(w)|`. -/
 theorem levelTwo_le_branch {n : ℕ} (hn : 1 ≤ n) {G : SimpleGraph (CubeVertex n)}
     (hG : G ≤ Q n) (hc : G.Connected) (w : CubeVertex n) :
     (levelSet G w 2).card ≤ (n - 1) * (levelSet G w 1).card := by
@@ -1028,7 +1037,7 @@ theorem ballExcess_mono {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   intro i _ _
   exact Finset.sum_nonneg fun u _ => excess_nonneg hn hG hD u
 
-/-- **Lemma 6 (`bound-3.md` Steps 31–34)**:
+/-- **Lemma 6 (`Q_8` Local Level Cap)**:
 In any valid diameter-8 spanning subgraph `G` of `Q_8`, every vertex `w` of positive degree
 excess (`1 ≤ excess G w`) satisfies `124 ≤ ψ(w)`. -/
 theorem lemma6_psi_ge_124 {G : SimpleGraph (CubeVertex 8)}
@@ -1140,7 +1149,7 @@ theorem lemma6_psi_ge_124 {G : SimpleGraph (CubeVertex 8)}
     rw [hδ, hg1_eq, hx1]
     linarith
 
-/-- **Theorem 6 (`bound-3.md` Step 35)**: no valid spanning subgraph of `Q_8` has `291` edges. -/
+/-- **Theorem 6**: no valid spanning subgraph of `Q_8` has `291` edges. -/
 theorem no_valid_q8_291_edges {G : SimpleGraph (CubeVertex 8)}
     (hV : IsValidSpanningSubgraph 8 G) :
     G.edgeSet.ncard ≠ 291 := by
@@ -1165,7 +1174,7 @@ theorem no_valid_q8_291_edges {G : SimpleGraph (CubeVertex 8)}
   rw [hex] at hsum
   norm_num at hsum
 
-/-- **Theorem 6 (`bound-3.md`)**: `292 ≤ f 8`, strictly beating Theorem 1's `291`. -/
+/-- **Theorem 6**: `292 ≤ f 8`, strictly beating Theorem 1's `291`. -/
 theorem f_eight_ge_292 : 292 ≤ f 8 := by
   apply le_f_of_forall_valid
   intro G hV
@@ -1175,7 +1184,7 @@ theorem f_eight_ge_292 : 292 ≤ f 8 := by
   omega
 
 
-/-! ## Section 4: Asymptotic Second-Term Coefficient `3/2` (`bound-2.md` Theorem 5) -/
+/-! ## Section 4: Asymptotic Second-Term Coefficient `3/2` (Theorem 5) -/
 
 /-- Nenadov–Sawhney–Sudakov–Wagner (2019, Proposition 4.2) lower bound:
 `2^n - 1 + ⌈(2^n - 1) / (2n)⌉`. -/
@@ -1775,7 +1784,7 @@ private theorem theorem5_int_step {n L : ℕ} (hL40 : 40 ≤ L) (hn : 64 * L ^ 3
       ring
     linarith only [hstep_s, h4Ln, hP2_pos, he_final, he_lhs]
 
-/-- **Theorem 5 (`bound-2.md` Steps 28–30, Asymptotic Second-Term Coefficient `3/2`)**:
+/-- **Theorem 5 (Asymptotic Second-Term Coefficient `3/2`)**:
 `liminf_{n → ∞} (f(n) - 2^n)(n - 1) / 2^n ≥ 3/2`, formalized unconditionally over `ℚ`:
 for every `ε > 0`, there exists `N` such that for all `n ≥ N`,
 `(3/2 - ε) * 2^n ≤ (f n - 2^n) * (n - 1)`. -/
@@ -1833,7 +1842,7 @@ theorem theorem5_asymptotic_three_halves :
 end
 
 
-/-! ## Section 5: Parity Balls, Half-Step Chain, and Antipodal Cap (`bound-4..9`) -/
+/-! ## Section 5: Parity Balls, Half-Step Chain, and Antipodal Cap -/
 
 /-- Multiplicative O(k) binomial coefficient evaluator for fast kernel reduction. -/
 def fastChoose (n : ℕ) : ℕ → ℕ
@@ -1852,16 +1861,16 @@ theorem fastChoose_eq_choose (n k : ℕ) : fastChoose n k = n.choose k := by
 noncomputable section
 
 /-- `P_k(w)`: number of vertices at distance `j ≤ k` from `w` in `G` with `j ≡ k (mod 2)`
-(`bound-4.md` Lemma 7). -/
+(Lemma 7). -/
 def parityBallCard {n : ℕ} (G : SimpleGraph (CubeVertex n)) (w : CubeVertex n) (k : ℕ) : ℕ :=
   ∑ j ∈ range (k + 1), if j % 2 = k % 2 then (levelSet G w j).card else 0
 
 /-- `Bp(n, k)`: number of cube strings within Hamming distance `k` of `w` with distance `≡ k (mod 2)`
-(`bound-4.md` Lemma 7). -/
+(Lemma 7). -/
 def hammingParityBall (n k : ℕ) : ℕ :=
   ∑ j ∈ range (k + 1), if j % 2 = k % 2 then n.choose j else 0
 
-/-- `pg_k(w) = Bp(n, k) - P_k(w)`: parity-ball deficit at radius `k` (`bound-4.md` Lemma 8). -/
+/-- `pg_k(w) = Bp(n, k) - P_k(w)`: parity-ball deficit at radius `k` (Lemma 8). -/
 def parityGap {n : ℕ} (G : SimpleGraph (CubeVertex n)) (w : CubeVertex n) (k : ℕ) : ℤ :=
   (hammingParityBall n k : ℤ) - (parityBallCard G w k : ℤ)
 
@@ -1901,7 +1910,7 @@ theorem hammingParityBall_eq_filter {n : ℕ} (w : CubeVertex n) (k : ℕ) :
     simp [levelSet, hd]
   rw [hs]
 
-/-- **Lemma 7 (`bound-4.md` Step 37, Parity-Ball Bound)**:
+/-- **Lemma 7 (Parity-Ball Bound)**:
 For every vertex `w` and radius `k`, `P_k(w) ≤ Bp(n, k)` (equivalently `0 ≤ pg_k(w)`). -/
 theorem lemma7_parityBall_le {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     (hG : G ≤ Q n) (hc : G.Connected) (w : CubeVertex n) (k : ℕ) :
@@ -1919,7 +1928,7 @@ theorem parityGap_nonneg {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   have h := lemma7_parityBall_le hG hc w k
   omega
 
-/-- **Lemma 7 (`bound-4.md` Step 37, Equality at Top Radii `n - 1` and `n`)**:
+/-- **Lemma 7 (Equality at Top Radii `n - 1` and `n`)**:
 For `n ≥ 1` and `k ∈ {n - 1, n}`, `P_k(w) = Bp(n, k) = 2^(n-1)`, so `pg_k(w) = 0`. -/
 theorem lemma7_parityBall_eq_top {n : ℕ} (hn : 1 ≤ n) {G : SimpleGraph (CubeVertex n)}
     (hG : G ≤ Q n) (hD : G.ediam = (n : ℕ∞)) (w : CubeVertex n) {k : ℕ}
@@ -2007,7 +2016,7 @@ theorem ballGap_eq_parityGap_add {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   push_cast
   ring
 
-/-- Step 38 (`bound-4.md`):
+/-- Parity-gap decomposition of `δ(w)`:
 `δ(w) = 2 (n - 2 - x_w) + 2 ∑_{k=2}^{n-2} pg_k(w)` for `n ≥ 3`. -/
 theorem distGap_eq_sum_parityGap {n : ℕ} (hn : 3 ≤ n) {G : SimpleGraph (CubeVertex n)}
     (hG : G ≤ Q n) (hD : G.ediam = (n : ℕ∞)) (w : CubeVertex n) :
@@ -2053,7 +2062,7 @@ theorem distGap_eq_sum_parityGap {n : ℕ} (hn : 3 ≤ n) {G : SimpleGraph (Cube
   rw [h1, h2, hpg0, hpg1, hpg_top]
   ring
 
-/-- Step 38 (`bound-4.md`): for `k ≥ 2`,
+/-- Sphere-size parity-gap identity: for `k ≥ 2`,
 `|S_k(w)| = C(n, k) - pg_k(w) + pg_{k-2}(w)`. -/
 theorem levelSet_card_eq_parityGap {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     (w : CubeVertex n) {k : ℕ} (hk : 2 ≤ k) :
@@ -2095,7 +2104,7 @@ private theorem hammingDist_add_weights_even {n : ℕ} (w u : CubeVertex n) :
     cases w i <;> cases u i <;> decide
   omega
 
-/-- **Lemma 17 (`bound-8.md` Step 70, Bipartite Distance-Parity Excess Conservation)**:
+/-- **Lemma 17 (Bipartite Distance-Parity Excess Conservation)**:
 For every `n ≥ 1`, every valid spanning subgraph `G` of `Q_n`, every vertex `w`, and each
 parity `r < 2`, the sum of degree excesses `x_u` at distance `≡ r (mod 2)` from `w` equals
 `edgeExcess G = |E(G)| - 2^n`. -/
@@ -2202,7 +2211,7 @@ private theorem half_step_partial {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     push_cast
     linarith
 
-/-- **Lemma 18 (`bound-8.md` Step 71, The Half-Step Bound)**:
+/-- **Lemma 18 (The Half-Step Bound)**:
 For `n ≥ 2`, every valid spanning subgraph `G` of `Q_n`, every vertex `w`, and `1 ≤ k ≤ n`,
 `P_k(w) - P_{k-1}(w) ≤ t + 1`. -/
 theorem lemma18_half_step {n : ℕ} (hn : 2 ≤ n) {G : SimpleGraph (CubeVertex n)}
@@ -2269,7 +2278,7 @@ theorem hammingParityBall_sub {n : ℕ} (hn : 1 ≤ n) :
     push_cast
     linarith
 
-/-- **Lemma 18 (`bound-8.md` Step 71, Parity-Gap Half-Step)**:
+/-- **Lemma 18 (Parity-Gap Half-Step)**:
 For `n ≥ 2` and `1 ≤ k ≤ n`, `pg_k(w) - pg_{k-1}(w) ≥ C(n - 1, k) - (t + 1)`. -/
 theorem lemma18_parityGap_step {n : ℕ} (hn : 2 ≤ n) {G : SimpleGraph (CubeVertex n)}
     (hV : IsValidSpanningSubgraph n G) (w : CubeVertex n) {k : ℕ} (hk1 : 1 ≤ k) (hkn : k ≤ n) :
@@ -2281,13 +2290,13 @@ theorem lemma18_parityGap_step {n : ℕ} (hn : 2 ≤ n) {G : SimpleGraph (CubeVe
   unfold parityGap
   linarith
 
-/-- `p_k` (`bound-8.md` Lemma 19): the recursive half-step lower-bound chain on `pg_k(w)`. -/
+/-- `p_k` (Lemma 19): the recursive half-step lower-bound chain on `pg_k(w)`. -/
 def halfStepChain (n : ℕ) (x t : ℤ) : ℕ → ℤ
   | 0 => 0
   | 1 => (n : ℤ) - 2 - x
   | k + 2 => max 0 (halfStepChain n x t (k + 1) + (fastChoose (n - 1) (k + 2) : ℤ) - (t + 1))
 
-/-- **Lemma 19 (`bound-8.md` Step 72)**:
+/-- **Lemma 19 (Half-Step Chain Lower Bound)**:
 At every vertex `w` of every valid spanning subgraph `G` of `Q_n` (`n ≥ 2`),
 `halfStepChain n (excess G w) (edgeExcess G) k ≤ pg_k(w)` for all `k ≤ n`. -/
 theorem lemma19_halfStepChain_le {n : ℕ} (hn : 2 ≤ n) {G : SimpleGraph (CubeVertex n)}
@@ -2327,11 +2336,11 @@ theorem halfStepChain_antitone_t (n : ℕ) (x : ℤ) {t1 t2 : ℤ} (ht : t1 ≤ 
       simp only [halfStepChain]
       exact max_le_max le_rfl (by linarith)
 
-/-- `μ = (n - 1) t - (2^n - 2n)`: mean value of `ψ` across the `2^n` vertices (`bound-9.md`). -/
+/-- `μ = (n - 1) t - (2^n - 2n)`: mean value of `ψ` across the `2^n` vertices. -/
 def meanPsi (n : ℕ) (G : SimpleGraph (CubeVertex n)) : ℤ :=
   ((n : ℤ) - 1) * edgeExcess G - ((2 : ℤ) ^ n - 2 * (n : ℤ))
 
-/-- `η_w(v) = d_G(v, w) + d_G(v, w̄) - n`: antipodal triangle detour (`bound-9.md` Lemma 20). -/
+/-- `η_w(v) = d_G(v, w) + d_G(v, w̄) - n`: antipodal triangle detour (Lemma 20). -/
 def antipodalDetour {n : ℕ} (G : SimpleGraph (CubeVertex n)) (w v : CubeVertex n) : ℤ :=
   (G.dist v w : ℤ) + (G.dist v (antipode w) : ℤ) - (n : ℤ)
 
@@ -2346,7 +2355,7 @@ theorem antipodalDetour_nonneg_and_even {n : ℕ} {G : SimpleGraph (CubeVertex n
   refine ⟨(((G.dist v w + G.dist v (antipode w) - n) / 2 : ℕ) : ℤ), ?_⟩
   omega
 
-/-- **Lemma 20 (`bound-9.md` Step 75, Antipodal Pair Conservation Identity)**:
+/-- **Lemma 20 (Antipodal Pair Conservation Identity)**:
 For every `n ≥ 2`, every valid spanning subgraph `G` of `Q_n`, and every vertex `w`,
 `2 (M(w) + M(w̄)) + ∑_v x_v η_w(v) = 2 μ`, and in halved integer form
 `M(w) + M(w̄) + ∑_v x_v (η_w(v) / 2) = μ`. -/
@@ -2424,7 +2433,7 @@ theorem lemma20_antipodal_identity_div2 {n : ℕ} (hn : 2 ≤ n) {G : SimpleGrap
     ring
   linarith
 
-/-- **Antipodal Cap (`bound-9.md` Lemma 20)**:
+/-- **Antipodal Cap (Lemma 20)**:
 At every vertex `w` of every valid spanning subgraph `G` of `Q_n` (`n ≥ 2`),
 `0 ≤ M(w) ≤ μ` and `M(w) + M(w̄) ≤ μ`. -/
 theorem antipodal_cap {n : ℕ} (hn : 2 ≤ n) {G : SimpleGraph (CubeVertex n)}
@@ -2446,7 +2455,7 @@ theorem antipodal_cap {n : ℕ} (hn : 2 ≤ n) {G : SimpleGraph (CubeVertex n)}
 def rSetPos (n : ℕ) : Finset ℕ :=
   (rSet n).filter fun m => 1 ≤ m
 
-/-- Contract for a level-assignment recipe `κ : ℕ → ℕ` (`bound-5.md` Lemma 10). -/
+/-- Contract for a level-assignment recipe `κ : ℕ → ℕ` (Lemma 10). -/
 def IsValidRecipe (n : ℕ) (κ : ℕ → ℕ) : Prop :=
   ∀ m ∈ rSetPos n, 2 ≤ κ m ∧ κ m ≤ m + 1
 
@@ -2454,14 +2463,14 @@ def IsValidRecipe (n : ℕ) (κ : ℕ → ℕ) : Prop :=
 def recipeCount (n : ℕ) (κ : ℕ → ℕ) (k : ℕ) : ℤ :=
   ((rSetPos n).filter fun m => κ m = k).card
 
-/-- `K / 2` (`bound-9.md` Step 76): constant term of `M(w)` under recipe `κ` at excess `x`. -/
+/-- `K / 2`: constant term of `M(w)` under recipe `κ` at excess `x`. -/
 def recipeHalfK (n : ℕ) (κ : ℕ → ℕ) (x : ℤ) : ℤ :=
   (if n % 2 = 0 then x else 0) +
     (∑ m ∈ rSetPos n, ((fastChoose n (κ m) : ℤ) - 2)) +
     recipeCount n κ 3 * ((n : ℤ) - 2 - x) -
     ((2 : ℤ) ^ (n - 1) - (n : ℤ))
 
-/-- **Step 76 (`bound-9.md`, Lower Bound on `M(w)` from Any Valid Recipe `κ`)**:
+/-- **Lower Bound on `M(w)` from Any Valid Recipe `κ`**:
 For `n ≥ 4`, every valid spanning subgraph `G` of `Q_n`, every vertex `w`, and any valid
 recipe `κ`,
 `K/2 + ∑_{k=2}^{n-2} (u_{k+2} - u_k) pg_k(w) ≤ M(w)`. -/
@@ -2584,14 +2593,14 @@ theorem recipe_weightedExtra_lower_bound {n : ℕ} (hn : 4 ≤ n)
   unfold recipeHalfK
   linarith
 
-/-- Theorem 13's antipodal-capped floor (`bound-9.md` Theorem 13). -/
+/-- Theorem 13's antipodal-capped floor. -/
 def cappedFloor (n : ℕ) (κ : ℕ → ℕ) (α x t : ℤ) : ℤ :=
   2 * x * ((n : ℤ) - 2 - x) + α * recipeHalfK n κ x -
     max 0 (α - 2) * (((n : ℤ) - 1) * t - ((2 : ℤ) ^ n - 2 * (n : ℤ))) +
     ∑ k ∈ Ico 2 (n - 1),
       (2 * x + α * (recipeCount n κ (k + 2) - recipeCount n κ k)) * halfStepChain n x t k
 
-/-- **Theorem 13 (`bound-9.md` Step 77, Antipodal-Capped Recipe Floor)**:
+/-- **Theorem 13 (Antipodal-Capped Recipe Floor)**:
 For `n ≥ 4`, any valid recipe `κ`, and any `α ≥ 0` whose parity-gap weights
 `a_k = 2x + α (u_{k+2} - u_k)` are nonnegative for `2 ≤ k ≤ n - 2`, every vertex `w` of
 excess `x` in a valid spanning subgraph `G` of `Q_n` satisfies
@@ -2671,14 +2680,14 @@ theorem cappedFloor_antitone_t (n : ℕ) (κ : ℕ → ℕ) (α x : ℤ) {t1 t2 
 
 end
 
-/-- Closed-form recipe `(F)` (`bound-5.md` Lemma 11). -/
+/-- Closed-form recipe `(F)` (Lemma 11). -/
 def recipeF (n m : ℕ) : ℕ :=
   if n % 2 = 1 then
     if m ≤ 1 then 2 else (m - 1) / 2 + 3
   else
     m / 2 + 2
 
-/-- Closed-form recipe `H = (G)|_{x=1}` (`bound-6.md` Lemma 14 / `bound-9.md` Theorem 14). -/
+/-- Closed-form recipe `H = (G)|_{x=1}` (Lemma 14 / Theorem 14). -/
 def recipeH (n m : ℕ) : ℕ :=
   let top := (n + 1) / 2
   if m + 1 < top then
@@ -2846,7 +2855,7 @@ def excessCoveredBool (n t3 : ℕ) (P : ℤ) (x : ℕ) : Bool :=
     candidateOk n (recipeH n) 0 xZ tZ P ||
     candidateOk n (recipeF n) 0 xZ tZ P
 
-/-- Kernel-decidable certificate predicate for Theorem 14 (`bound-9.md` Step 78):
+/-- Kernel-decidable certificate predicate for Theorem 14:
 verifies at excess threshold `t3` and slope numerator `P` (`ρ = P / (n - 2)`) that
 every excess `1 ≤ x ≤ n - 2` achieves `(n - 2) ψ(w) ≥ x P` via `(F)` or `H` at integer
 `α ∈ {0, 2, 2x}`, and that `2 t3 P > (n - 2) 2^n μ(t3)` with negative slope up to `t3`. -/
@@ -2886,7 +2895,7 @@ private theorem candidateOk_sound {n : ℕ} (hn : 4 ≤ n)
     mul_le_mul_of_nonneg_left h13 hn2
   linarith
 
-/-- Soundness of `capCertOk` (`bound-9.md` Step 78): whenever `capCertOk n t3 P = true`,
+/-- Soundness of `capCertOk`: whenever `capCertOk n t3 P = true`,
 every valid spanning subgraph of `Q_n` has at least `2^n + t3 + 1` edges, so
 `2^n + t3 + 1 ≤ f n`. -/
 theorem theorem14_from_cert (n t3 : ℕ) (P : ℤ) (hcert : capCertOk n t3 P = true) :
@@ -2939,37 +2948,37 @@ theorem theorem14_from_cert (n t3 : ℕ) (P : ℤ) (hcert : capCertOk n t3 P = t
   rw [sum_excess, sum_psi (by omega) hV] at hsum
   nlinarith
 
-/-! ### Theorem 14 Concrete Antipodal-Cap Lower Bounds (`n = 9..32`, `bound-9.md` Table) -/
+/-! ### Theorem 14 Concrete Antipodal-Cap Lower Bounds (`n = 9..32`) -/
 
-/-- `f 9 ≥ 580` (`bound-9.md` Theorem 14; beats Theorem 1's `574` and `bound-8`'s `576`). -/
+/-- `f 9 ≥ 580` (Theorem 14; beats Theorem 1's `574` and the uncapped half-step bound `576`). -/
 theorem f_nine_ge_580 : 580 ≤ f 9 := by
   simpa using theorem14_from_cert 9 67 1162 (by decide)
 
-/-- `f 10 ≥ 1147` (`bound-9.md` Theorem 14; beats Theorem 1's `1136` and `bound-8`'s `1140`). -/
+/-- `f 10 ≥ 1147` (Theorem 14; beats Theorem 1's `1136` and the uncapped half-step bound `1140`). -/
 theorem f_ten_ge_1147 : 1147 ≤ f 10 := by
   simpa using theorem14_from_cert 10 122 3372 (by decide)
 
-/-- `f 11 ≥ 2271` (`bound-9.md` Theorem 14; beats Theorem 1's `2251` and `bound-8`'s `2257`). -/
+/-- `f 11 ≥ 2271` (Theorem 14; beats Theorem 1's `2251` and the uncapped half-step bound `2257`). -/
 theorem f_eleven_ge_2271 : 2271 ≤ f 11 := by
   simpa using theorem14_from_cert 11 222 8506 (by decide)
 
-/-- `f 12 ≥ 4503` (`bound-9.md` Theorem 14; beats Theorem 1's `4467` and `bound-8`'s `4482`). -/
+/-- `f 12 ≥ 4503` (Theorem 14; beats Theorem 1's `4467` and the uncapped half-step bound `4482`). -/
 theorem f_twelve_ge_4503 : 4503 ≤ f 12 := by
   simpa using theorem14_from_cert 12 406 19948 (by decide)
 
-/-- `f 13 ≥ 8941` (`bound-9.md` Theorem 14; beats Theorem 1's `8873` and `bound-8`'s `8905`). -/
+/-- `f 13 ≥ 8941` (Theorem 14; beats Theorem 1's `8873` and the uncapped half-step bound `8905`). -/
 theorem f_thirteen_ge_8941 : 8941 ≤ f 13 := by
   simpa using theorem14_from_cert 13 748 49030 (by decide)
 
-/-- `f 14 ≥ 17753` (`bound-9.md` Theorem 14; beats Theorem 1's `17643` and `bound-8`'s `17704`). -/
+/-- `f 14 ≥ 17753` (Theorem 14; beats Theorem 1's `17643` and the uncapped half-step bound `17704`). -/
 theorem f_fourteen_ge_17753 : 17753 ≤ f 14 := by
   simpa using theorem14_from_cert 14 1368 103608 (by decide)
 
-/-- `f 15 ≥ 35327` (`bound-9.md` Theorem 14; beats Theorem 1's `35107` and `bound-8`'s `35244`). -/
+/-- `f 15 ≥ 35327` (Theorem 14; beats Theorem 1's `35107` and the uncapped half-step bound `35244`). -/
 theorem f_fifteen_ge_35327 : 35327 ≤ f 15 := by
   simpa using theorem14_from_cert 15 2558 257230 (by decide)
 
-/-- `f 16 ≥ 70357` (`bound-9.md` Theorem 14; beats Theorem 1's `69903` and `bound-8`'s `70182`). -/
+/-- `f 16 ≥ 70357` (Theorem 14; beats Theorem 1's `69903` and the uncapped half-step bound `70182`). -/
 theorem f_sixteen_ge_70357 : 70357 ≤ f 16 := by
   simpa using theorem14_from_cert 16 4820 648632 (by decide)
 
@@ -3023,7 +3032,7 @@ set_option maxRecDepth 16384 in
 theorem f_thirtytwo_ge_4454492243 : 4454492243 ≤ f 32 := by
   simpa using theorem14_from_cert 32 159524946 262627585068 (by decide)
 
-/-- Complete Theorem 14 antipodal-cap lower-bound ladder for `n = 17..32` (`bound-9.md` Table):
+/-- Complete Theorem 14 antipodal-cap lower-bound ladder for `n = 17..32`:
 `f 17 ≥ 140128`, ..., `f 32 ≥ 4454492243`. -/
 theorem theorem14_bounds_17_to_32 :
     140128 ≤ f 17 ∧ 279210 ≤ f 18 ∧ 556449 ≤ f 19 ∧ 1110320 ≤ f 20 ∧

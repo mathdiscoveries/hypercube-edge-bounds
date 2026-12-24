@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Hypercube.Defs
-import Mathlib.Tactic
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
 
 /-!
 # General Hypercube Upper-Bound Construction (`f n ≤ 2^n + C(n, ⌊n/2⌋) - 2`)

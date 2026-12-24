@@ -9,8 +9,11 @@ public import Hypercube
 /-!
 # Axiom Verification Audit for `Hypercube`
 
-Prints the Lean 4 kernel axioms used by every public theorem and lemma across
-`Defs.lean`, `Theorem1.lean`, `Construction.lean`, `SmallDims.lean`, and `StrongerBounds.lean`.
+Prints the Lean 4 kernel axioms used by each explicitly listed public theorem and lemma across
+`Defs.lean`, `Theorem1.lean`, `Construction.lean`, `SmallDims.lean`, `StrongerBounds.lean`,
+`SmallCertificates.lean`, and `Seven.lean`.
+Compiler-generated auxiliary theorems (such as `*.eq_1`, `*.eq_def`, `*.congr_simp`)
+are not separately queried.
 A clean audit must show ONLY Lean's three standard logical axioms
 (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`,
 `Lean.trustCompiler`, or any custom axiom.
@@ -100,7 +103,7 @@ A clean audit must show ONLY Lean's three standard logical axioms
 #print axioms Hypercube.distGap_nonneg
 #print axioms Hypercube.part_d
 
--- Theorem 1, 1995 refutation, Bass–Sudborough 2003 Table 1 refutation, and Corollary 3.1 (Theorem1.lean)
+-- Theorem 1, strict improvement over 1995 bound, Bass–Sudborough Table 1 refutation, and Corollary 3.1 (Theorem1.lean)
 #print axioms Hypercube.two_mul_le_two_pow
 #print axioms Hypercube.two_mul_lt_two_pow
 #print axioms Hypercube.four_mul_le_two_pow
@@ -170,7 +173,7 @@ A clean audit must show ONLY Lean's three standard logical axioms
 #print axioms Hypercube.f_five_ge_thirtynine
 #print axioms Hypercube.f_five_bounds
 
--- Q_6 81-edge witness, Lead 3 blocking bound, thin levels, f(8)≥292, 3/2 asymptotic,
+-- Q_6 81-edge witness, blocking-vertex bound, thin levels, f(8)≥292, 3/2 asymptotic,
 -- parity balls, half-step, and antipodal cap n=9..32 (StrongerBounds.lean)
 #print axioms Hypercube.q6HasDir_symm
 #print axioms Hypercube.q6_81_le_Q
@@ -263,3 +266,13 @@ A clean audit must show ONLY Lean's three standard logical axioms
 #print axioms Hypercube.f_thirtyone_ge_2229577178
 #print axioms Hypercube.f_thirtytwo_ge_4454492243
 #print axioms Hypercube.theorem14_bounds_17_to_32
+
+-- Kernel-checked antipodal-cap certificates for dimensions 4-8 (SmallCertificates.lean)
+#print axioms Hypercube.DraftThree.four
+#print axioms Hypercube.DraftThree.five
+#print axioms Hypercube.DraftThree.six
+#print axioms Hypercube.DraftThree.seven
+#print axioms Hypercube.DraftThree.eight
+
+-- Three-radius dimension-7 bound (Seven.lean)
+#print axioms Hypercube.DraftThree.seven_ge_150

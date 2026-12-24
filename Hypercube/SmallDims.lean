@@ -6,7 +6,10 @@ module
 
 public import Hypercube.Theorem1
 public import Hypercube.Construction
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Exact Small Dimensions (`f(2) = 4`, `f(3) = 9`, `f(4) = 20`) & Theorem 2 (`f(5) ≥ 39`)
@@ -14,10 +17,10 @@ import Mathlib.Tactic
 Proves:
 - `f_two_eq_four`: `f 2 = 4`.
 - `f_three_eq_nine`: `f 3 = 9`.
-- `f_four_ge_twenty` and `f_four_eq_twenty`: full formalization of the hand proof
-  (`f4-proof/proof-1.md`, Steps 1–7) ruling out 19 edges on `Q_4`, yielding `f 4 = 20`.
+- `f_four_ge_twenty` and `f_four_eq_twenty`: full formalization of the proof
+  ruling out 19 edges on `Q_4`, yielding `f 4 = 20`.
 - `f_five_ge_thirtynine` and `f_five_bounds`: full formalization of Theorem 2
-  (`fn-bound/bound-1.md`, Steps 8–15) ruling out 38 edges on `Q_5`, yielding
+  ruling out 38 edges on `Q_5`, yielding
   `39 ≤ f 5 ∧ f 5 ≤ 40`.
 -/
 
@@ -103,7 +106,7 @@ private theorem card_levelSet_two_le {n : ℕ} {G : SimpleGraph (CubeVertex n)}
         Finset.card_le_card (levelSet_two_subset_hamming_two hG hc v)
     _ = n.choose 2 := card_hamming_sphere v 2
 
-/-! ### Exact `f(4) = 20`: Steps 1–7 of `f4-proof/proof-1.md` -/
+/-! ### Exact `f(4) = 20` -/
 
 private theorem part_excess_three_cases {α : Type*} [DecidableEq α]
     (S : Finset α) (x : α → ℤ)
@@ -431,7 +434,7 @@ private theorem q4_case_43_333 {G : SimpleGraph (CubeVertex 4)}
     ring
   linarith
 
-/-- No valid spanning subgraph of `Q_4` has `19` edges (Steps 1–7 of `f4-proof/proof-1.md`). -/
+/-- No valid spanning subgraph of `Q_4` has `19` edges. -/
 theorem no_valid_q4_nineteen_edges {G : SimpleGraph (CubeVertex 4)}
     (hV : IsValidSpanningSubgraph 4 G) (he : G.edgeSet.ncard = 19) : False := by
   classical
@@ -866,7 +869,7 @@ theorem no_valid_q4_nineteen_edges {G : SimpleGraph (CubeVertex 4)}
         split_ifs <;> first | contradiction | norm_num
       omega
 
-/-- `f(4) ≥ 20` (Theorem of `f4-proof/proof-1.md`). -/
+/-- `f(4) ≥ 20`. -/
 theorem f_four_ge_twenty : 20 ≤ f 4 := by
   apply le_f_of_forall_valid
   intro G hV
@@ -880,7 +883,7 @@ theorem f_four_ge_twenty : 20 ≤ f 4 := by
 theorem f_four_eq_twenty : f 4 = 20 :=
   le_antisymm f_four_le_twenty f_four_ge_twenty
 
-/-! ### Theorem 2 (`f(5) ≥ 39`): Steps 8–15 of `fn-bound/bound-1.md` -/
+/-! ### Theorem 2 (`f(5) ≥ 39`) -/
 
 /-- Concentration dichotomy on a parity part with excess sum `6` and each `0 ≤ x_u ≤ 3`:
 `∑ x_u^2 ≤ 18`, and `15 ≤ ∑ x_u^2` forces the `{3, 3}` configuration (two vertices of excess 3,
@@ -1048,7 +1051,7 @@ private theorem q5_full_degree_hamming_two_extraParents {G : SimpleGraph (CubeVe
     _ ≤ ∑ u ∈ levelSet G a1 2, ((parentCount G a1 2 u : ℤ) - 1) :=
         Finset.single_le_sum hnn ha2_mem
 
-/-- Theorem 2 (`fn-bound/bound-1.md`, Steps 8–15): no valid spanning subgraph of `Q_5`
+/-- Theorem 2: no valid spanning subgraph of `Q_5`
 has `38` edges. -/
 theorem no_valid_q5_thirtyeight_edges {G : SimpleGraph (CubeVertex 5)}
     (hV : IsValidSpanningSubgraph 5 G) (he : G.edgeSet.ncard = 38) : False := by

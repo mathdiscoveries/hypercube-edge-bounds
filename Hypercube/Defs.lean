@@ -11,7 +11,11 @@ public import Mathlib.InformationTheory.Hamming
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Nat.Choose.Sum
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Faithful Hypercube & Diameter-Preserving Spanning Subgraph Definitions

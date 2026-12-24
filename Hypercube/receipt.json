@@ -1,0 +1,4413 @@
+{
+  "status": "PASS",
+  "verify_file": "Hypercube/Verify.lean",
+  "declarations_verified": 243,
+  "axioms_stdout_sha256": "5627dc8414642f992eea8540974b2d7be1010cd1b0272e17d76674de3f5a153a",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 102,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.antipodalDetour",
+      "snippet": "(G.dist v w : ℤ) + (G.dist v (antipode w) : ℤ) - (n : ℤ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 115,
+      "kind": "junk_value_api",
+      "declaration": "HypercubeChallenge.blockingCount",
+      "api": ".ncard",
+      "snippet": "{u : CubeVertex n | isBlockingVertex G r u}.ncard",
+      "details": [
+        ".ncard",
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 228,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.blocking_lower_bound_valid",
+      "snippet": "2 ^ n + n.choose (n / 2) - 2 ≤ edgeCount G + blockingCount G r",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 228,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.blocking_lower_bound_valid",
+      "snippet": "2 ^ n + n.choose (n / 2) - 2 ≤ edgeCount G + blockingCount G r",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 92,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.bound1995",
+      "snippet": "(2 : ℤ) ^ n - 1 + ⌈((2 : ℚ) ^ n - 1) / (2 * (n : ℚ) - 1)⌉",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 92,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.bound1995",
+      "snippet": "(2 : ℤ) ^ n - 1 + ⌈((2 : ℚ) ^ n - 1) / (2 * (n : ℚ) - 1)⌉",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 174,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.candidateOk",
+      "snippet": "decide (x * P ≤ ((n : ℤ) - 2) * cappedFloorFast n κ α x t3) &&",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 190,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.capCertOk",
+      "snippet": "decide (2 * P < ((n : ℤ) - 2) * (2 : ℤ) ^ n * ((n : ℤ) - 1)) &&",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 160,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.cappedFloorFast",
+      "snippet": "2 * x * ((n : ℤ) - 2 - x) + α * recipeHalfKFast n κ x -",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 86,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.distGap",
+      "snippet": "distSum G w - (n : ℤ) * 2 ^ (n - 1)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 89,
+      "kind": "junk_value_api",
+      "declaration": "HypercubeChallenge.edgeExcess",
+      "api": ".ncard",
+      "snippet": "(G.edgeSet.ncard : ℤ) - 2 ^ n",
+      "details": [
+        ".ncard",
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 89,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.edgeExcess",
+      "snippet": "(G.edgeSet.ncard : ℤ) - 2 ^ n",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 68,
+      "kind": "junk_value_api",
+      "declaration": "HypercubeChallenge.excess",
+      "api": ".ncard",
+      "snippet": "((G.neighborSet u).ncard : ℤ) - 2",
+      "details": [
+        ".ncard",
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 68,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.excess",
+      "snippet": "((G.neighborSet u).ncard : ℤ) - 2",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 76,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.extraParents",
+      "snippet": "∑ u ∈ levelSet G v k, ((parentCount G v k u : ℤ) - 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 57,
+      "kind": "junk_value_api",
+      "declaration": "HypercubeChallenge.f",
+      "api": "sInf",
+      "snippet": "sInf { e : ℕ | ∃ (G : SimpleGraph (CubeVertex n)) (_ : DecidableRel G.Adj),",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 209,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.f_le_construction",
+      "snippet": "f n ≤ 2 ^ n + n.choose (n / 2) - 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 209,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.f_le_construction",
+      "snippet": "f n ≤ 2 ^ n + n.choose (n / 2) - 2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 119,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.fastChoose",
+      "snippet": "| k + 1 => fastChoose n k * (n - k) / (k + 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 119,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.fastChoose",
+      "snippet": "| k + 1 => fastChoose n k * (n - k) / (k + 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 221,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.lemma20_antipodal_identity_div2",
+      "snippet": "∑ v : CubeVertex n, excess G v * (antipodalDetour G w v / 2) =",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 98,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.meanPsi",
+      "snippet": "((n : ℤ) - 1) * edgeExcess G - ((2 : ℤ) ^ n - 2 * (n : ℤ))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 253,
+      "kind": "junk_value_api",
+      "declaration": "HypercubeChallenge.no_valid_q4_nineteen_edges",
+      "api": ".ncard",
+      "snippet": "(hV : IsValidSpanningSubgraph 4 G) (he : G.edgeSet.ncard = 19) : False",
+      "details": [
+        ".ncard",
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 72,
+      "kind": "junk_value_api",
+      "declaration": "HypercubeChallenge.parentCount",
+      "api": ".ncard",
+      "snippet": "{w | G.Adj u w ∧ G.dist v w + 1 = k}.ncard",
+      "details": [
+        ".ncard",
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "HypercubeChallenge.recipeCountFast",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 144,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.recipeCountFast",
+      "snippet": "sumFilterRange (fun m => decide ((m % 2 = n % 2 ∧ 1 ≤ m) ∧ κ m = k)) (fun _ => 1) (n - 1)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 123,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.recipeF",
+      "snippet": "if m ≤ 1 then 2 else (m - 1) / 2 + 3",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "HypercubeChallenge.recipeF",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 123,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.recipeF",
+      "snippet": "if m ≤ 1 then 2 else (m - 1) / 2 + 3",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 128,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.recipeH",
+      "snippet": "let top := (n + 1) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "HypercubeChallenge.recipeH",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 132,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.recipeH",
+      "snippet": "let m0 := if (top - 1) % 2 = n % 2 then top - 1 else top",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "HypercubeChallenge.recipeHalfKFast",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 149,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.recipeHalfKFast",
+      "snippet": "(fun m => (fastChoose n (κ m) : ℤ) - 2) (n - 1) +",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 156,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.sumWeightedChainAux",
+      "snippet": "let pCur := max 0 (pPrev + (fastChoose (n - 1) k : ℤ) - (t + 1))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 215,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.sum_psi",
+      "snippet": "(2 : ℤ) ^ n * (((n : ℤ) - 1) * edgeExcess G - ((2 : ℤ) ^ n - 2 * (n : ℤ)))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 196,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.theorem1_f_lower_bound_nat",
+      "snippet": "2 ^ n + (2 ^ n - 2 * n + (n - 2)) / (n - 1) ≤ f n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 196,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.theorem1_f_lower_bound_nat",
+      "snippet": "2 ^ n + (2 ^ n - 2 * n + (n - 2)) / (n - 1) ≤ f n",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 205,
+      "kind": "division_operator",
+      "declaration": "HypercubeChallenge.theorem5_asymptotic_three_halves",
+      "snippet": "((3 : ℚ) / 2 - ε) * (2 : ℚ) ^ n ≤ ((f n : ℚ) - (2 : ℚ) ^ n) * ((n : ℚ) - 1)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 205,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.theorem5_asymptotic_three_halves",
+      "snippet": "((3 : ℚ) / 2 - ε) * (2 : ℚ) ^ n ≤ ((f n : ℚ) - (2 : ℚ) ^ n) * ((n : ℚ) - 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 80,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.weightedExtra",
+      "snippet": "∑ j ∈ Finset.Ico 2 n, ((n : ℤ) - j) * extraParents G v j",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 169,
+      "kind": "nat_truncating_sub",
+      "declaration": "HypercubeChallenge.weightsNonnegBool",
+      "snippet": "decide (0 ≤ 2 * x + α * (recipeCountFast n κ (k + 2) - recipeCountFast n κ k))",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 16,
+    "exact_lean_claims": 16,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 16,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "Hypercube.bool_ne_not": "∀ (b : Bool), Ne b b.not",
+      "Hypercube.bool_not_eq_of_ne": "∀ {a b : Bool}, Ne a b → Eq a.not b",
+      "Hypercube.bool_flip_iff": "∀ (a b : Bool), Iff (Ne a.not b) (Not (Ne a b))",
+      "Hypercube.bool_ite_add": "∀ (a b c : Bool), Ne b c → Eq (instHAdd.hAdd (ite (Ne a c) 1 0) (ite (Ne a b) 1 0)) 1",
+      "Hypercube.edgeCount_eq_ncard": "∀ {n : Nat} (G : SimpleGraph (Hypercube.CubeVertex n)) [inst : DecidableRel G.Adj],   Eq (Hypercube.edgeCount G) G.edgeSet.ncard",
+      "Hypercube.hammingDist_eq_sum": "∀ {n : Nat} (x y : Hypercube.CubeVertex n), Eq (hammingDist x y) (Finset.univ.sum fun i => ite (Ne (x i) (y i)) 1 0)",
+      "Hypercube.hammingWeight_eq_hammingDist": "∀ {n : Nat} (x : Hypercube.CubeVertex n), Eq (Hypercube.hammingWeight x) (hammingDist (fun x => Bool.false) x)",
+      "Hypercube.antipode_antipode": "∀ {n : Nat} (x : Hypercube.CubeVertex n), Eq (Hypercube.antipode (Hypercube.antipode x)) x",
+      "Hypercube.hammingDist_antipode_left": "∀ {n : Nat} (x y : Hypercube.CubeVertex n),   Eq (instHAdd.hAdd (hammingDist (Hypercube.antipode x) y) (hammingDist x y)) n",
+      "Hypercube.hammingDist_antipode_right": "∀ {n : Nat} (x y : Hypercube.CubeVertex n),   Eq (instHAdd.hAdd (hammingDist x (Hypercube.antipode y)) (hammingDist x y)) n",
+      "Hypercube.hammingDist_antipode_antipode": "∀ {n : Nat} (x y : Hypercube.CubeVertex n),   Eq (hammingDist (Hypercube.antipode x) (Hypercube.antipode y)) (hammingDist x y)",
+      "Hypercube.hammingDist_antipode_self": "∀ {n : Nat} (x : Hypercube.CubeVertex n), Eq (hammingDist (Hypercube.antipode x) x) n",
+      "Hypercube.hammingWeight_antipode": "∀ {n : Nat} (x : Hypercube.CubeVertex n),   Eq (instHAdd.hAdd (Hypercube.hammingWeight (Hypercube.antipode x)) (Hypercube.hammingWeight x)) n",
+      "Hypercube.hammingDist_le_n": "∀ {n : Nat} (x y : Hypercube.CubeVertex n), instLENat.le (hammingDist x y) n",
+      "Hypercube.exists_coord_of_hammingDist_eq_one": "∀ {n : Nat} {u w : Hypercube.CubeVertex n},   Eq (hammingDist u w) 1 → Exists fun i => ∀ (j : Fin n), Iff (Ne (u j) (w j)) (Eq j i)",
+      "Hypercube.hammingDist_step": "∀ {n : Nat} {u w : Hypercube.CubeVertex n},   Eq (hammingDist u w) 1 →     ∀ (v : Hypercube.CubeVertex n),       Or (Eq (instHAdd.hAdd (hammingDist v w) 1) (hammingDist v u))         (Eq (instHAdd.hAdd (hammingDist v u) 1) (hammingDist v w))",
+      "Hypercube.hammingDist_of_adj": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) → ∀ {u w : Hypercube.CubeVertex n}, G.Adj u w → Eq (hammingDist u w) 1",
+      "Hypercube.walk_length_parity": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     ∀ {u w : Hypercube.CubeVertex n} (p : G.Walk u w),       And (instLENat.le (hammingDist u w) p.length) (Eq (instHMod.hMod p.length 2) (instHMod.hMod (hammingDist u w) 2))",
+      "Hypercube.flipAt_apply_self": "∀ {n : Nat} (i : Fin n) (x : Hypercube.CubeVertex n), Eq (Hypercube.flipAt i x i) (x i).not",
+      "Hypercube.flipAt_apply_of_ne": "∀ {n : Nat} {i j : Fin n} (x : Hypercube.CubeVertex n), Ne j i → Eq (Hypercube.flipAt i x j) (x j)",
+      "Hypercube.flipAt_flipAt": "∀ {n : Nat} (i : Fin n) (x : Hypercube.CubeVertex n), Eq (Hypercube.flipAt i (Hypercube.flipAt i x)) x",
+      "Hypercube.hammingDist_flipAt": "∀ {n : Nat} (i : Fin n) (x : Hypercube.CubeVertex n), Eq (hammingDist x (Hypercube.flipAt i x)) 1",
+      "Hypercube.hammingDist_flipAt_of_ne": "∀ {n : Nat} {i : Fin n} {u w : Hypercube.CubeVertex n},   Ne (u i) (w i) → Eq (instHAdd.hAdd (hammingDist (Hypercube.flipAt i u) w) 1) (hammingDist u w)",
+      "Hypercube.exists_walk_hamming": "∀ {n : Nat} (w : Hypercube.CubeVertex n) (k : Nat) (u : Hypercube.CubeVertex n),   Eq (hammingDist u w) k → Exists fun p => Eq p.length k",
+      "Hypercube.Q_reachable": "∀ {n : Nat} (u w : Hypercube.CubeVertex n), (Hypercube.Q n).Reachable u w",
+      "Hypercube.hammingDist_le_edist": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     ∀ (u v : Hypercube.CubeVertex n), instLEENat.le (hammingDist u v).cast (G.edist u v)",
+      "Hypercube.n_le_ediam_of_le_Q": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) → instLEENat.le n.cast G.ediam",
+      "Hypercube.isValidSpanningSubgraph_iff_ediam": "∀ {n : Nat} (G : SimpleGraph (Hypercube.CubeVertex n)),   Iff (Hypercube.IsValidSpanningSubgraph n G) (And (SimpleGraph.instLE.le G (Hypercube.Q n)) (Eq G.ediam n.cast))",
+      "Hypercube.Q_valid": "∀ (n : Nat), Hypercube.IsValidSpanningSubgraph n (Hypercube.Q n)",
+      "Hypercube.Q_ediam": "∀ (n : Nat), Eq (Hypercube.Q n).ediam n.cast",
+      "Hypercube.f_set_nonempty": "∀ (n : Nat),   (Set.ofPred fun e =>       Exists fun G =>         Exists fun x => And (Hypercube.IsValidSpanningSubgraph n G) (Eq (Hypercube.edgeCount G) e)).Nonempty",
+      "Hypercube.f_le_of_valid": "∀ {n : Nat} (G : SimpleGraph (Hypercube.CubeVertex n)) [inst : DecidableRel G.Adj],   Hypercube.IsValidSpanningSubgraph n G → instLENat.le (Hypercube.f n) (Hypercube.edgeCount G)",
+      "Hypercube.le_f_of_forall_valid": "∀ {n m : Nat},   (∀ (G : SimpleGraph (Hypercube.CubeVertex n)),       Hypercube.IsValidSpanningSubgraph n G → instLENat.le m G.edgeSet.ncard) →     instLENat.le m (Hypercube.f n)",
+      "Hypercube.card_filter_half": "∀ {α : Type u_1} [inst : Fintype α] (P : α → Prop) [inst_1 : DecidablePred P] (φ : α → α),   (∀ (x : α), Eq (φ (φ x)) x) →     (∀ (x : α), Iff (P (φ x)) (Not (P x))) → Eq (instHMul.hMul 2 (Finset.filter P Finset.univ).card) (Fintype.card α)",
+      "Hypercube.card_vertices": "∀ (n : Nat), Eq (Fintype.card (Hypercube.CubeVertex n)) (instHPow.hPow 2 n)",
+      "Hypercube.card_hamming_parity": "∀ {n : Nat},   instLENat.le 1 n →     ∀ (v : Hypercube.CubeVertex n) (r : Nat),       instLTNat.lt r 2 →         Eq (Finset.filter (fun u => Eq (instHMod.hMod (hammingDist v u) 2) r) Finset.univ).card           (instHPow.hPow 2 (instHSub.hSub n 1))",
+      "Hypercube.card_hamming_sphere": "∀ {n : Nat} (w : Hypercube.CubeVertex n) (k : Nat),   Eq (Finset.filter (fun u => Eq (hammingDist w u) k) Finset.univ).card (n.choose k)",
+      "Hypercube.sum_hammingDist": "∀ {n : Nat} (w : Hypercube.CubeVertex n),   Eq (instHMul.hMul 2 (Finset.univ.sum fun v => hammingDist v w)) (instHMul.hMul n (instHPow.hPow 2 n))",
+      "Hypercube.connected_of_ediam": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)}, Eq G.ediam n.cast → G.Connected",
+      "Hypercube.dist_le_of_ediam": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   Eq G.ediam n.cast → ∀ (u w : Hypercube.CubeVertex n), instLENat.le (G.dist u w) n",
+      "Hypercube.dist_hamming": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected →       ∀ (u w : Hypercube.CubeVertex n),         And (instLENat.le (hammingDist u w) (G.dist u w))           (Eq (instHMod.hMod (G.dist u w) 2) (instHMod.hMod (hammingDist u w) 2))",
+      "Hypercube.adj_levels": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected →       ∀ {u w : Hypercube.CubeVertex n},         G.Adj u w →           ∀ (v : Hypercube.CubeVertex n),             Or (Eq (G.dist v w) (instHAdd.hAdd (G.dist v u) 1)) (Eq (G.dist v u) (instHAdd.hAdd (G.dist v w) 1))",
+      "Hypercube.exists_parent": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected →     ∀ {v u : Hypercube.CubeVertex n},       instLENat.le 1 (G.dist v u) → Exists fun w => And (G.Adj u w) (Eq (instHAdd.hAdd (G.dist v w) 1) (G.dist v u))",
+      "Hypercube.two_le_ncard_neighborSet": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast → ∀ (u : Hypercube.CubeVertex n), instLENat.le 2 (G.neighborSet u).ncard",
+      "Hypercube.ncard_neighborSet_eq_degree": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} [inst : DecidableRel G.Adj] (u : Hypercube.CubeVertex n),   Eq (G.neighborSet u).ncard (G.degree u)",
+      "Hypercube.two_le_degree": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} [inst : DecidableRel G.Adj],   instLENat.le 2 n → Hypercube.IsValidSpanningSubgraph n G → ∀ (u : Hypercube.CubeVertex n), instLENat.le 2 (G.degree u)",
+      "Hypercube.ncard_neighborSet_le_n": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) → ∀ (u : Hypercube.CubeVertex n), instLENat.le (G.neighborSet u).ncard n",
+      "Hypercube.excess_nonneg": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast → ∀ (u : Hypercube.CubeVertex n), Int.instLEInt.le 0 (Hypercube.excess G u)",
+      "Hypercube.excess_le": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     ∀ (u : Hypercube.CubeVertex n), Int.instLEInt.le (Hypercube.excess G u) (instHSub.hSub n.cast 2)",
+      "Hypercube.ncard_eq_sum": "∀ {α : Type u_1} [inst : Fintype α] (P : α → Prop) [inst_1 : DecidablePred P],   Eq (Set.ofPred fun x => P x).ncard (Finset.univ.sum fun x => ite (P x) 1 0)",
+      "Hypercube.mem_levelSet": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} {v u : Hypercube.CubeVertex n} {k : Nat},   Iff (SetLike.instMembership.mem (Hypercube.levelSet G v k) u) (Eq (G.dist v u) k)",
+      "Hypercube.degree_split": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected →       ∀ {v u : Hypercube.CubeVertex n} {k : Nat},         Eq (G.dist v u) k →           Eq (G.neighborSet u).ncard (instHAdd.hAdd (Hypercube.parentCount G v k u) (Hypercube.childCount G v k u))",
+      "Hypercube.sum_child_eq": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected →       ∀ (v : Hypercube.CubeVertex n) (k : Nat),         Eq ((Hypercube.levelSet G v k).sum fun u => (Hypercube.childCount G v k u).cast)           ((Hypercube.levelSet G v (instHAdd.hAdd k 1)).sum fun w =>             (Hypercube.parentCount G v (instHAdd.hAdd k 1) w).cast)",
+      "Hypercube.level_step": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected →       ∀ (v : Hypercube.CubeVertex n) (k : Nat),         Eq (Hypercube.levelSet G v (instHAdd.hAdd k 1)).card.cast           (instHSub.hSub             (instHSub.hSub (instHAdd.hAdd (Hypercube.levelSet G v k).card.cast (Hypercube.levelExcess G v k))               (Hypercube.extraParents G v k))             (Hypercube.extraParents G v (instHAdd.hAdd k 1)))",
+      "Hypercube.card_levelSet_zero": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected → ∀ (v : Hypercube.CubeVertex n), Eq (Hypercube.levelSet G v 0).card 1",
+      "Hypercube.levelSet_zero": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected → ∀ (v : Hypercube.CubeVertex n), Eq (Hypercube.levelSet G v 0) (Finset.instSingleton.singleton v)",
+      "Hypercube.levelExcess_zero": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected → ∀ (v : Hypercube.CubeVertex n), Eq (Hypercube.levelExcess G v 0) (Hypercube.excess G v)",
+      "Hypercube.parentCount_zero": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} (v u : Hypercube.CubeVertex n),   Eq (Hypercube.parentCount G v 0 u) 0",
+      "Hypercube.extraParents_zero": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected → ∀ (v : Hypercube.CubeVertex n), Eq (Hypercube.extraParents G v 0) (-1)",
+      "Hypercube.parentCount_one": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected → ∀ {v u : Hypercube.CubeVertex n}, Eq (G.dist v u) 1 → Eq (Hypercube.parentCount G v 1 u) 1",
+      "Hypercube.extraParents_one": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected → ∀ (v : Hypercube.CubeVertex n), Eq (Hypercube.extraParents G v 1) 0",
+      "Hypercube.extraParents_nonneg": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected →     ∀ (v : Hypercube.CubeVertex n) {k : Nat}, instLENat.le 1 k → Int.instLEInt.le 0 (Hypercube.extraParents G v k)",
+      "Hypercube.levelSet_eq_empty": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   Eq G.ediam n.cast →     ∀ (v : Hypercube.CubeVertex n) {k : Nat},       instLTNat.lt n k → Eq (Hypercube.levelSet G v k) Finset.instEmptyCollection.emptyCollection",
+      "Hypercube.levels_sum": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} (v : Hypercube.CubeVertex n) (g : Hypercube.CubeVertex n → Int)   (N : Nat),   Eq ((Finset.range N).sum fun k => (Hypercube.levelSet G v k).sum fun u => g u)     (Finset.univ.sum fun u => ite (instLTNat.lt (G.dist v u) N) (g u) 0)",
+      "Hypercube.sum_levelExcess": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   Eq G.ediam n.cast →     ∀ (v : Hypercube.CubeVertex n),       Eq ((Finset.range (instHAdd.hAdd n 1)).sum fun k => Hypercube.levelExcess G v k)         (Finset.univ.sum fun u => Hypercube.excess G u)",
+      "Hypercube.sum_ncard_neighborSet": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   Eq (Finset.univ.sum fun u => (G.neighborSet u).ncard) (instHMul.hMul 2 G.edgeSet.ncard)",
+      "Hypercube.sum_excess": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   Eq (Finset.univ.sum fun u => Hypercube.excess G u) (instHMul.hMul 2 (Hypercube.edgeExcess G))",
+      "Hypercube.sum_ncard_neighborSet_part": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     ∀ (r : Nat),       instLTNat.lt r 2 →         Eq           ((Finset.filter (fun u => Eq (instHMod.hMod (Hypercube.hammingWeight u) 2) r) Finset.univ).sum fun u =>             (G.neighborSet u).ncard)           G.edgeSet.ncard",
+      "Hypercube.sum_excess_part": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 1 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       ∀ (r : Nat),         instLTNat.lt r 2 →           Eq             ((Finset.filter (fun u => Eq (instHMod.hMod (Hypercube.hammingWeight u) 2) r) Finset.univ).sum fun u =>               Hypercube.excess G u)             (Hypercube.edgeExcess G)",
+      "Hypercube.part_a": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected →       ∀ (v : Hypercube.CubeVertex n) (k : Nat),         instLENat.le 1 k →           Eq (Hypercube.levelSet G v k).card.cast             (instHSub.hSub               (instHSub.hSub (instHAdd.hAdd 2 (Hypercube.ballExcess G v (instHSub.hSub k 1)))                 (instHMul.hMul 2 ((Finset.Ico 2 k).sum fun j => Hypercube.extraParents G v j)))               (Hypercube.extraParents G v k))",
+      "Hypercube.Icc_eq_Ico": "∀ (m : Nat), Eq (Finset.Icc 2 m) (Finset.Ico 2 (instHAdd.hAdd m 1))",
+      "Hypercube.part_b": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast →         ∀ (v : Hypercube.CubeVertex n),           Eq ((Finset.Icc 2 n).sum fun j => Hypercube.extraParents G v j) (instHAdd.hAdd (Hypercube.edgeExcess G) 1)",
+      "Hypercube.sum_K": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast →         ∀ (v : Hypercube.CubeVertex n),           Eq             ((Finset.range n).sum fun k =>               ite (Eq (instHMod.hMod k 2) (instHMod.hMod (instHSub.hSub n 1) 2)) (Hypercube.levelSet G v k).card.cast 0)             (instHPow.hPow 2 (instHSub.hSub n 1))",
+      "Hypercube.part_c": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast →         ∀ (v : Hypercube.CubeVertex n),           Eq (Hypercube.lSum G v)             (instHAdd.hAdd (instHSub.hSub (instHPow.hPow 2 (instHSub.hSub n 1)) n.cast) (Hypercube.weightedExtra G v))",
+      "Hypercube.weightedExtra_nonneg": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected → ∀ (v : Hypercube.CubeVertex n), Int.instLEInt.le 0 (Hypercube.weightedExtra G v)",
+      "Hypercube.card_rSet_ge": "∀ {n d : Nat},   instLENat.le d n →     Eq (Finset.filter (fun m => instLTNat.lt d (instHAdd.hAdd m 1)) (Hypercube.rSet n)).card       (instHDiv.hDiv (instHSub.hSub n d) 2)",
+      "Hypercube.lSum_eq": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   Eq G.ediam n.cast →     ∀ (v : Hypercube.CubeVertex n),       Eq (Hypercube.lSum G v)         (Finset.univ.sum fun u =>           instHMul.hMul (instHDiv.hDiv (instHSub.hSub n (G.dist v u)) 2).cast (Hypercube.excess G u))",
+      "Hypercube.pow_eq_two_mul": "∀ {n : Nat}, instLENat.le 1 n → Eq (instHPow.hPow 2 n) (instHMul.hMul 2 (instHPow.hPow 2 (instHSub.hSub n 1)))",
+      "Hypercube.sum_half": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast →         ∀ (u : Hypercube.CubeVertex n),           Eq (Finset.univ.sum fun v => instHMul.hMul 2 (instHDiv.hDiv (instHSub.hSub n (G.dist v u)) 2).cast)             (instHSub.hSub (instHMul.hMul (instHSub.hSub n.cast 1) (instHPow.hPow 2 (instHSub.hSub n 1)))               (Hypercube.distGap G u))",
+      "Hypercube.sum_hammingDist_int": "∀ {n : Nat},   instLENat.le 1 n →     ∀ (w : Hypercube.CubeVertex n),       Eq (Finset.univ.sum fun v => (hammingDist v w).cast) (instHMul.hMul n.cast (instHPow.hPow 2 (instHSub.hSub n 1)))",
+      "Hypercube.distGap_nonneg": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 1 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast → ∀ (w : Hypercube.CubeVertex n), Int.instLEInt.le 0 (Hypercube.distGap G w)",
+      "Hypercube.part_d": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast →         Eq           (instHAdd.hAdd (Finset.univ.sum fun w => instHMul.hMul (Hypercube.excess G w) (Hypercube.distGap G w))             (instHMul.hMul 2 (Finset.univ.sum fun v => Hypercube.weightedExtra G v)))           (instHMul.hMul (instHPow.hPow 2 n)             (instHSub.hSub (instHMul.hMul (instHSub.hSub n.cast 1) (Hypercube.edgeExcess G))               (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n.cast))))",
+      "Hypercube.two_mul_le_two_pow": "∀ {m : Nat}, instLENat.le 2 m → instLENat.le (instHMul.hMul 2 m) (instHPow.hPow 2 m)",
+      "Hypercube.two_mul_lt_two_pow": "∀ {m : Nat}, instLENat.le 3 m → instLTNat.lt (instHMul.hMul 2 m) (instHPow.hPow 2 m)",
+      "Hypercube.four_mul_le_two_pow": "∀ {m : Nat}, instLENat.le 4 m → instLENat.le (instHMul.hMul 4 m) (instHPow.hPow 2 m)",
+      "Hypercube.level_growth_bound": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   Hypercube.IsValidSpanningSubgraph n G →     ∀ (v : Hypercube.CubeVertex n) {k : Nat},       instLENat.le 1 k →         Int.instLEInt.le (Hypercube.levelSet G v k).card.cast           (instHAdd.hAdd 2 (Hypercube.ballExcess G v (instHSub.hSub k 1)))",
+      "Hypercube.local_excess_ineq": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     Hypercube.IsValidSpanningSubgraph n G →       ∀ (v : Hypercube.CubeVertex n),         Int.instLEInt.le (instHSub.hSub (instHPow.hPow 2 (instHSub.hSub n 1)) n.cast) (Hypercube.lSum G v)",
+      "Hypercube.Q_dist_eq_hammingDist": "∀ {n : Nat} (u v : Hypercube.CubeVertex n), Eq ((Hypercube.Q n).dist u v) (hammingDist u v)",
+      "Hypercube.card_hamming_ball": "∀ {n : Nat} (v : Hypercube.CubeVertex n) (m : Nat),   Eq (Finset.filter (fun u => instLTNat.lt (hammingDist v u) (instHAdd.hAdd m 1)) Finset.univ).card     (Hypercube.hammingBallSize n m)",
+      "Hypercube.hamming_ball_sum_identity": "∀ {n : Nat},   instLENat.le 2 n →     Eq ((Hypercube.rSet n).sum fun m => Hypercube.hammingBallSize n m)       (instHMul.hMul (instHSub.hSub n 1) (instHPow.hPow 2 (instHSub.hSub n 2)))",
+      "Hypercube.theorem1_slack_bound": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     Hypercube.IsValidSpanningSubgraph n G →       Int.instLEInt.le (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n.cast))         (instHMul.hMul (instHSub.hSub n.cast 1) (Hypercube.edgeExcess G))",
+      "Hypercube.two_pow_le_edgeSet_ncard": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n → Hypercube.IsValidSpanningSubgraph n G → instLENat.le (instHPow.hPow 2 n) G.edgeSet.ncard",
+      "Hypercube.theorem1_lower_bound": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     Hypercube.IsValidSpanningSubgraph n G →       instLENat.le (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n))         (instHMul.hMul (instHSub.hSub n 1) (instHSub.hSub G.edgeSet.ncard (instHPow.hPow 2 n)))",
+      "Hypercube.theorem1_lower_bound_nat_ceil": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     Hypercube.IsValidSpanningSubgraph n G →       instLENat.le         (instHAdd.hAdd (instHPow.hPow 2 n)           (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n)) (instHSub.hSub n 2))             (instHSub.hSub n 1)))         G.edgeSet.ncard",
+      "Hypercube.theorem1_lower_bound_ceil": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     Hypercube.IsValidSpanningSubgraph n G → Int.instLEInt.le (Hypercube.boundTheorem1 n) G.edgeSet.ncard.cast",
+      "Hypercube.theorem1_f_lower_bound_nat": "∀ {n : Nat},   instLENat.le 2 n →     instLENat.le       (instHAdd.hAdd (instHPow.hPow 2 n)         (instHDiv.hDiv (instHAdd.hAdd (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n)) (instHSub.hSub n 2))           (instHSub.hSub n 1)))       (Hypercube.f n)",
+      "Hypercube.theorem1_f_lower_bound": "∀ {n : Nat}, instLENat.le 2 n → Int.instLEInt.le (Hypercube.boundTheorem1 n) (Hypercube.f n).cast",
+      "Hypercube.theorem1_beats_1995": "∀ {n : Nat}, instLENat.le 4 n → Int.instLTInt.lt (Hypercube.bound1995 n) (Hypercube.boundTheorem1 n)",
+      "Hypercube.not_attained_1995": "∀ {n : Nat}, instLENat.le 4 n → Int.instLTInt.lt (Hypercube.bound1995 n) (Hypercube.f n).cast",
+      "Hypercube.theorem1_concrete_values": "And (instLENat.le 19 (Hypercube.f 4))   (And (instLENat.le 38 (Hypercube.f 5))     (And (instLENat.le 75 (Hypercube.f 6)) (And (instLENat.le 147 (Hypercube.f 7)) (instLENat.le 291 (Hypercube.f 8)))))",
+      "Hypercube.bass_sudborough_table_refuted": "And (instLTNat.lt 18 (Hypercube.f 4))   (And (instLTNat.lt 35 (Hypercube.f 5))     (And (instLTNat.lt 69 (Hypercube.f 6)) (And (instLTNat.lt 137 (Hypercube.f 7)) (instLTNat.lt 272 (Hypercube.f 8)))))",
+      "Hypercube.corollary31": "∀ {n : Nat},   instLENat.le 4 n →     Int.instDvd.dvd (instHSub.hSub n.cast 1) (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n.cast)) →       ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},         Hypercube.IsValidSpanningSubgraph n G →           Int.instLEInt.le             (instHAdd.hAdd               (instHAdd.hAdd (instHPow.hPow 2 n)                 (instHDiv.hDiv (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n.cast)) (instHSub.hSub n.cast 1)))               1)             G.edgeSet.ncard.cast",
+      "Hypercube.f_seven_ge_148": "instLENat.le 148 (Hypercube.f 7)",
+      "Hypercube.prefixSum_zero": "∀ {n : Nat} (x : Hypercube.CubeVertex n), Eq (Hypercube.prefixSum x 0) 0",
+      "Hypercube.prefixSum_succ": "∀ {n : Nat} (x : Hypercube.CubeVertex n) {j : Nat} (hj : instLTNat.lt j n),   Eq (Hypercube.prefixSum x (instHAdd.hAdd j 1))     (instHAdd.hAdd (Hypercube.prefixSum x j) (ite (Eq (x ⟨j, hj⟩) Bool.true) (-1) 1))",
+      "Hypercube.prefixSum_n": "∀ {n : Nat} (x : Hypercube.CubeVertex n),   Eq (Hypercube.prefixSum x n) (instHSub.hSub n.cast (instHMul.hMul 2 (Hypercube.hammingWeight x).cast))",
+      "Hypercube.prefixSum_flipAt_le": "∀ {n : Nat} (x : Hypercube.CubeVertex n) (k : Fin n) {j : Nat},   instLENat.le j k.val → Eq (Hypercube.prefixSum (Hypercube.flipAt k x) j) (Hypercube.prefixSum x j)",
+      "Hypercube.prefixSum_flipAt_gt_of_false": "∀ {n : Nat} (x : Hypercube.CubeVertex n) (k : Fin n),   Eq (x k) Bool.false →     ∀ {j : Nat},       instLTNat.lt k.val j →         Eq (Hypercube.prefixSum (Hypercube.flipAt k x) j) (instHSub.hSub (Hypercube.prefixSum x j) 2)",
+      "Hypercube.hammingWeight_flipAt_of_false": "∀ {n : Nat} (x : Hypercube.CubeVertex n) (k : Fin n),   Eq (x k) Bool.false →     Eq (Hypercube.hammingWeight (Hypercube.flipAt k x)) (instHAdd.hAdd (Hypercube.hammingWeight x) 1)",
+      "Hypercube.hammingWeight_flipAt_of_true": "∀ {n : Nat} (x : Hypercube.CubeVertex n) (k : Fin n),   Eq (x k) Bool.true → Eq (instHAdd.hAdd (Hypercube.hammingWeight (Hypercube.flipAt k x)) 1) (Hypercube.hammingWeight x)",
+      "Hypercube.minPrefix_le": "∀ {n : Nat} (x : Hypercube.CubeVertex n) {j : Nat},   instLENat.le j n → Int.instLEInt.le (Hypercube.minPrefix x) (Hypercube.prefixSum x j)",
+      "Hypercube.minPrefix_nonpos": "∀ {n : Nat} (x : Hypercube.CubeVertex n), Int.instLEInt.le (Hypercube.minPrefix x) 0",
+      "Hypercube.minPositions_nonempty": "∀ {n : Nat} (x : Hypercube.CubeVertex n), (Hypercube.minPositions x).Nonempty",
+      "Hypercube.firstMin_le_n": "∀ {n : Nat} (x : Hypercube.CubeVertex n), instLENat.le (Hypercube.firstMin x) n",
+      "Hypercube.prefixSum_firstMin": "∀ {n : Nat} (x : Hypercube.CubeVertex n), Eq (Hypercube.prefixSum x (Hypercube.firstMin x)) (Hypercube.minPrefix x)",
+      "Hypercube.lastMin_le_n": "∀ {n : Nat} (x : Hypercube.CubeVertex n), instLENat.le (Hypercube.lastMin x) n",
+      "Hypercube.prefixSum_lastMin": "∀ {n : Nat} (x : Hypercube.CubeVertex n), Eq (Hypercube.prefixSum x (Hypercube.lastMin x)) (Hypercube.minPrefix x)",
+      "Hypercube.lastMin_lt_n_of_two_mul_weight_lt": "∀ {n : Nat} (x : Hypercube.CubeVertex n),   instLTNat.lt (instHMul.hMul 2 (Hypercube.hammingWeight x)) n → instLTNat.lt (Hypercube.lastMin x) n",
+      "Hypercube.x_at_lastMin_eq_false": "∀ {n : Nat} (x : Hypercube.CubeVertex n) (hx : instLTNat.lt (instHMul.hMul 2 (Hypercube.hammingWeight x)) n),   Eq (x ⟨Hypercube.lastMin x, ⋯⟩) Bool.false",
+      "Hypercube.minPrefix_upVertex": "∀ {n : Nat} (x : Hypercube.CubeVertex n) (hx : instLTNat.lt (instHMul.hMul 2 (Hypercube.hammingWeight x)) n),   Eq (Hypercube.minPrefix (Hypercube.upVertex x hx)) (instHSub.hSub (Hypercube.minPrefix x) 1)",
+      "Hypercube.firstMin_upVertex": "∀ {n : Nat} (x : Hypercube.CubeVertex n) (hx : instLTNat.lt (instHMul.hMul 2 (Hypercube.hammingWeight x)) n),   Eq (Hypercube.firstMin (Hypercube.upVertex x hx)) (instHAdd.hAdd (Hypercube.lastMin x) 1)",
+      "Hypercube.firstMin_pos_of_minPrefix_neg": "∀ {n : Nat} (y : Hypercube.CubeVertex n),   Int.instLTInt.lt (Hypercube.minPrefix y) 0 → instLENat.le 1 (Hypercube.firstMin y)",
+      "Hypercube.y_at_firstMin_sub_one_eq_true": "∀ {n : Nat} (y : Hypercube.CubeVertex n) (hy : Int.instLTInt.lt (Hypercube.minPrefix y) 0),   Eq (y ⟨instHSub.hSub (Hypercube.firstMin y) 1, ⋯⟩) Bool.true",
+      "Hypercube.hammingDist_parentVertex": "∀ {n : Nat} {y : Hypercube.CubeVertex n},   instLTNat.lt 0 (Hypercube.hammingWeight y) → Eq (hammingDist (Hypercube.parentVertex y) y) 1",
+      "Hypercube.hammingWeight_parentVertex": "∀ {n : Nat} {y : Hypercube.CubeVertex n},   instLTNat.lt 0 (Hypercube.hammingWeight y) →     Eq (instHAdd.hAdd (Hypercube.hammingWeight (Hypercube.parentVertex y)) 1) (Hypercube.hammingWeight y)",
+      "Hypercube.parentVertex_upVertex": "∀ {n : Nat} (x : Hypercube.CubeVertex n) (hx : instLTNat.lt (instHMul.hMul 2 (Hypercube.hammingWeight x)) n),   Eq (Hypercube.parentVertex (Hypercube.upVertex x hx)) x",
+      "Hypercube.grahamConstruction_le_Q": "∀ (n : Nat), SimpleGraph.instLE.le (Hypercube.grahamConstruction n) (Hypercube.Q n)",
+      "Hypercube.exists_down_neighbor": "∀ {n : Nat} {u : Hypercube.CubeVertex n},   instLTNat.lt 0 (Hypercube.hammingWeight u) →     Exists fun v =>       And ((Hypercube.grahamConstruction n).Adj u v)         (Eq (instHAdd.hAdd (Hypercube.hammingWeight v) 1) (Hypercube.hammingWeight u))",
+      "Hypercube.exists_up_neighbor": "∀ {n : Nat} {u : Hypercube.CubeVertex n},   instLTNat.lt (Hypercube.hammingWeight u) n →     Exists fun v =>       And ((Hypercube.grahamConstruction n).Adj u v)         (Eq (instHAdd.hAdd (Hypercube.hammingWeight u) 1) (Hypercube.hammingWeight v))",
+      "Hypercube.exists_walk_to_zero": "∀ {n : Nat} (k : Nat) (u : Hypercube.CubeVertex n), Eq (Hypercube.hammingWeight u) k → Exists fun p => Eq p.length k",
+      "Hypercube.exists_walk_to_ones": "∀ {n : Nat} (k : Nat) (u : Hypercube.CubeVertex n),   Eq (instHSub.hSub n (Hypercube.hammingWeight u)) k → Exists fun p => Eq p.length k",
+      "Hypercube.grahamConstruction_valid": "∀ (n : Nat), Hypercube.IsValidSpanningSubgraph n (Hypercube.grahamConstruction n)",
+      "Hypercube.grahamConstruction_edgeCount": "∀ {n : Nat},   instLENat.le 1 n →     Eq (Hypercube.edgeCount (Hypercube.grahamConstruction n))       (instHSub.hSub (instHAdd.hAdd (instHPow.hPow 2 n) (n.choose (instHDiv.hDiv n 2))) 2)",
+      "Hypercube.f_le_construction": "∀ {n : Nat},   instLENat.le 1 n →     instLENat.le (Hypercube.f n) (instHSub.hSub (instHAdd.hAdd (instHPow.hPow 2 n) (n.choose (instHDiv.hDiv n 2))) 2)",
+      "Hypercube.f_two_le_four": "instLENat.le (Hypercube.f 2) 4",
+      "Hypercube.f_three_le_nine": "instLENat.le (Hypercube.f 3) 9",
+      "Hypercube.f_four_le_twenty": "instLENat.le (Hypercube.f 4) 20",
+      "Hypercube.f_five_le_forty": "instLENat.le (Hypercube.f 5) 40",
+      "Hypercube.f_two_eq_four": "Eq (Hypercube.f 2) 4",
+      "Hypercube.f_three_eq_nine": "Eq (Hypercube.f 3) 9",
+      "Hypercube.no_valid_q4_nineteen_edges": "∀ {G : SimpleGraph (Hypercube.CubeVertex 4)}, Hypercube.IsValidSpanningSubgraph 4 G → Eq G.edgeSet.ncard 19 → False",
+      "Hypercube.f_four_ge_twenty": "instLENat.le 20 (Hypercube.f 4)",
+      "Hypercube.f_four_eq_twenty": "Eq (Hypercube.f 4) 20",
+      "Hypercube.no_valid_q5_thirtyeight_edges": "∀ {G : SimpleGraph (Hypercube.CubeVertex 5)}, Hypercube.IsValidSpanningSubgraph 5 G → Eq G.edgeSet.ncard 38 → False",
+      "Hypercube.f_five_ge_thirtynine": "instLENat.le 39 (Hypercube.f 5)",
+      "Hypercube.f_five_bounds": "And (instLENat.le 39 (Hypercube.f 5)) (instLENat.le (Hypercube.f 5) 40)",
+      "Hypercube.q6HasDir_symm": "∀ (u : Hypercube.CubeVertex 6) (c : Fin 6), Eq (Hypercube.q6HasDir (Hypercube.flipAt c u) c) (Hypercube.q6HasDir u c)",
+      "Hypercube.q6_81_le_Q": "SimpleGraph.instLE.le Hypercube.q6_81 (Hypercube.Q 6)",
+      "Hypercube.q6_81_edgeCount": "Eq (Hypercube.edgeCount Hypercube.q6_81) 81",
+      "Hypercube.q6_81_valid": "Hypercube.IsValidSpanningSubgraph 6 Hypercube.q6_81",
+      "Hypercube.f_six_le_81": "instLENat.le (Hypercube.f 6) 81",
+      "Hypercube.f_six_bounds": "And (instLENat.le 75 (Hypercube.f 6)) (instLENat.le (Hypercube.f 6) 81)",
+      "Hypercube.grahamConstruction_six_edgeCount": "Eq (Hypercube.edgeCount (Hypercube.grahamConstruction 6)) 82",
+      "Hypercube.q6_beats_grahamConstruction": "instLTNat.lt (Hypercube.f 6) (Hypercube.edgeCount (Hypercube.grahamConstruction 6))",
+      "Hypercube.blocking_lower_bound": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       SimpleGraph.instLE.le G (Hypercube.Q n) →         (∀ (u : Hypercube.CubeVertex n), Exists fun w => G.Adj u w) →           ∀ (r : Hypercube.CubeVertex n),             instLENat.le (instHSub.hSub (instHAdd.hAdd (instHPow.hPow 2 n) (n.choose (instHDiv.hDiv n 2))) 2)               (instHAdd.hAdd G.edgeSet.ncard (Hypercube.blockingCount G r))",
+      "Hypercube.blocking_lower_bound_valid": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)} [inst : DecidableRel G.Adj],       Hypercube.IsValidSpanningSubgraph n G →         ∀ (r : Hypercube.CubeVertex n),           instLENat.le (instHSub.hSub (instHAdd.hAdd (instHPow.hPow 2 n) (n.choose (instHDiv.hDiv n 2))) 2)             (instHAdd.hAdd (Hypercube.edgeCount G) (Hypercube.blockingCount G r))",
+      "Hypercube.q6_81_blocking_every_corner": "∀ (r : Hypercube.CubeVertex 6), instLENat.le 1 (Hypercube.blockingCount Hypercube.q6_81 r)",
+      "Hypercube.psi_nonneg": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     Hypercube.IsValidSpanningSubgraph n G → ∀ (w : Hypercube.CubeVertex n), Int.instLEInt.le 0 (Hypercube.psi G w)",
+      "Hypercube.sum_psi": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     Hypercube.IsValidSpanningSubgraph n G →       Eq (Finset.univ.sum fun w => Hypercube.psi G w)         (instHMul.hMul (instHPow.hPow 2 n)           (instHSub.hSub (instHMul.hMul (instHSub.hSub n.cast 1) (Hypercube.edgeExcess G))             (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n.cast))))",
+      "Hypercube.graphBallCard_eq_filter": "∀ {n : Nat} (G : SimpleGraph (Hypercube.CubeVertex n)) (w : Hypercube.CubeVertex n) (k : Nat),   Eq (Hypercube.graphBallCard G w k)     (Finset.filter (fun u => instLTNat.lt (G.dist w u) (instHAdd.hAdd k 1)) Finset.univ).card",
+      "Hypercube.ballGap_nonneg": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected → ∀ (w : Hypercube.CubeVertex n) (k : Nat), Int.instLEInt.le 0 (Hypercube.ballGap G w k)",
+      "Hypercube.distGap_eq_sum_ballGap": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 1 n →     Eq G.ediam n.cast →       ∀ (w : Hypercube.CubeVertex n), Eq (Hypercube.distGap G w) ((Finset.range n).sum fun k => Hypercube.ballGap G w k)",
+      "Hypercube.ballCapBeta_le_hammingBallSize": "∀ (n s k : Nat), instLENat.le (Hypercube.ballCapBeta n s k) (Hypercube.hammingBallSize n k)",
+      "Hypercube.ballCapDelta_nonneg": "∀ (n s : Nat), Int.instLEInt.le 0 (Hypercube.ballCapDelta n s)",
+      "Hypercube.lemma4_ball_cap": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       SimpleGraph.instLE.le G (Hypercube.Q n) →         Eq G.ediam n.cast →           ∀ (w : Hypercube.CubeVertex n) (s : Nat),             (∀ (k : Nat), instLENat.le 1 k → instLENat.le (Hypercube.levelSet G w k).card s) →               Int.instLEInt.le (Hypercube.ballCapDelta n s) (Hypercube.distGap G w)",
+      "Hypercube.level_card_le_two_add_two_edgeExcess": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n) {k : Nat},           instLENat.le 1 k →             Int.instLEInt.le (Hypercube.levelSet G w k).card.cast               (instHAdd.hAdd 2 (instHMul.hMul 2 (Hypercube.edgeExcess G)))",
+      "Hypercube.theorem4_thin_levels": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         Int.instLEInt.le           (instHMul.hMul (instHMul.hMul 2 (Hypercube.edgeExcess G))             (Hypercube.ballCapDelta n               (instHAdd.hAdd 2 (instHMul.hMul 2 (instHSub.hSub G.edgeSet.ncard (instHPow.hPow 2 n))))))           (instHMul.hMul (instHPow.hPow 2 n)             (instHSub.hSub (instHMul.hMul (instHSub.hSub n.cast 1) (Hypercube.edgeExcess G))               (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n.cast))))",
+      "Hypercube.f_ten_ge_1137": "instLENat.le 1137 (Hypercube.f 10)",
+      "Hypercube.card_levelSet_one": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} (w : Hypercube.CubeVertex n),   Eq (Hypercube.levelSet G w 1).card.cast (instHAdd.hAdd 2 (Hypercube.excess G w))",
+      "Hypercube.levelTwo_le_branch": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       SimpleGraph.instLE.le G (Hypercube.Q n) →         G.Connected →           ∀ (w : Hypercube.CubeVertex n),             instLENat.le (Hypercube.levelSet G w 2).card               (instHMul.hMul (instHSub.hSub n 1) (Hypercube.levelSet G w 1).card)",
+      "Hypercube.ballExcess_mono": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   instLENat.le 2 n →     SimpleGraph.instLE.le G (Hypercube.Q n) →       Eq G.ediam n.cast →         ∀ (w : Hypercube.CubeVertex n) {j k : Nat},           instLENat.le j k → Int.instLEInt.le (Hypercube.ballExcess G w j) (Hypercube.ballExcess G w k)",
+      "Hypercube.lemma6_psi_ge_124": "∀ {G : SimpleGraph (Hypercube.CubeVertex 8)},   Hypercube.IsValidSpanningSubgraph 8 G →     ∀ (w : Hypercube.CubeVertex 8), Int.instLEInt.le 1 (Hypercube.excess G w) → Int.instLEInt.le 124 (Hypercube.psi G w)",
+      "Hypercube.no_valid_q8_291_edges": "∀ {G : SimpleGraph (Hypercube.CubeVertex 8)}, Hypercube.IsValidSpanningSubgraph 8 G → Ne G.edgeSet.ncard 291",
+      "Hypercube.f_eight_ge_292": "instLENat.le 292 (Hypercube.f 8)",
+      "Hypercube.bound2019_le_bound1995": "∀ {n : Nat}, instLENat.le 1 n → Int.instLEInt.le (Hypercube.bound2019 n) (Hypercube.bound1995 n)",
+      "Hypercube.bound2019_lt_f": "∀ {n : Nat}, instLENat.le 4 n → Int.instLTInt.lt (Hypercube.bound2019 n) (Hypercube.f n).cast",
+      "Hypercube.bound1995_second_term_lt_half": "∀ {n : Nat},   instLENat.le 2 n →     Rat.instLT.lt       (instHMul.hMul (instHSub.hSub (Hypercube.bound1995 n).cast (instHPow.hPow 2 n)) (instHSub.hSub n.cast 1))       (instHMul.hMul (1 / 2) (instHPow.hPow 2 n))",
+      "Hypercube.theorem1_second_term_lower": "∀ {n : Nat},   instLENat.le 2 n →     Rat.instLE.le (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 n.cast))       (instHMul.hMul (instHSub.hSub (Hypercube.boundTheorem1 n).cast (instHPow.hPow 2 n)) (instHSub.hSub n.cast 1))",
+      "Hypercube.sum_centered_hamming_sq": "∀ (n : Nat),   Eq     (Finset.univ.sum fun u => instHPow.hPow (instHSub.hSub (instHMul.hMul 2 (Hypercube.hammingWeight u).cast) n.cast) 2)     (instHMul.hMul n.cast (instHPow.hPow 2 n))",
+      "Hypercube.chebyshev_hammingBall_tail": "∀ {n j0 : Nat},   instLENat.le (instHMul.hMul 2 j0) n →     Int.instLEInt.le       (instHMul.hMul (instHPow.hPow (instHSub.hSub n.cast (instHMul.hMul 2 j0.cast)) 2)         (Hypercube.hammingBallSize n j0).cast)       (instHMul.hMul n.cast (instHPow.hPow 2 n))",
+      "Hypercube.hammingBall_upper_tail": "∀ {n j0 k : Nat},   instLENat.le n (instHAdd.hAdd (instHAdd.hAdd k j0) 1) →     Int.instLEInt.le (instHSub.hSub (instHPow.hPow 2 n) (Hypercube.hammingBallSize n j0).cast)       (Hypercube.hammingBallSize n k).cast",
+      "Hypercube.ballCapBeta_step_le": "∀ (n s j0 r : Nat),   instLENat.le (Hypercube.ballCapBeta n s (instHAdd.hAdd j0 r))     (instHAdd.hAdd (Hypercube.hammingBallSize n j0) (instHMul.hMul r s))",
+      "Hypercube.ballCapDelta_lower_of_j0": "∀ {n s j0 : Nat},   instLENat.le 1 s →     instLTNat.lt (instHMul.hMul 2 j0) n →       Int.instLEInt.le 0           (instHSub.hSub (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 (Hypercube.hammingBallSize n j0).cast))             (instHMul.hMul (instHSub.hSub (instHSub.hSub n 1) (instHMul.hMul 2 j0)).cast s.cast)) →         have A :=           instHSub.hSub (instHSub.hSub (instHPow.hPow 2 n) (instHMul.hMul 2 (Hypercube.hammingBallSize n j0).cast))             (instHMul.hMul (instHSub.hSub (instHSub.hSub n 1) (instHMul.hMul 2 j0)).cast s.cast);         have D := Int.instMax.max 0 (instHSub.hSub A (instHMul.hMul j0.cast s.cast));         Int.instLEInt.le (instHSub.hSub (instHPow.hPow A 2) (instHPow.hPow D 2))           (instHMul.hMul (instHMul.hMul 2 s.cast) (Hypercube.ballCapDelta n s))",
+      "Hypercube.theorem5_asymptotic_three_halves": "∀ (ε : Rat),   Rat.instLT.lt 0 ε →     Exists fun N =>       ∀ (n : Nat),         instLENat.le N n →           Rat.instLE.le (instHMul.hMul (instHSub.hSub (3 / 2) ε) (instHPow.hPow 2 n))             (instHMul.hMul (instHSub.hSub (Hypercube.f n).cast (instHPow.hPow 2 n)) (instHSub.hSub n.cast 1))",
+      "Hypercube.fastChoose_eq_choose": "∀ (n k : Nat), Eq (Hypercube.fastChoose n k) (n.choose k)",
+      "Hypercube.parityBallCard_eq_filter": "∀ {n : Nat} (G : SimpleGraph (Hypercube.CubeVertex n)) (w : Hypercube.CubeVertex n) (k : Nat),   Eq (Hypercube.parityBallCard G w k)     (Finset.filter         (fun u =>           And (instLTNat.lt (G.dist w u) (instHAdd.hAdd k 1)) (Eq (instHMod.hMod (G.dist w u) 2) (instHMod.hMod k 2)))         Finset.univ).card",
+      "Hypercube.hammingParityBall_eq_filter": "∀ {n : Nat} (w : Hypercube.CubeVertex n) (k : Nat),   Eq (Hypercube.hammingParityBall n k)     (Finset.filter         (fun u =>           And (instLTNat.lt (hammingDist w u) (instHAdd.hAdd k 1))             (Eq (instHMod.hMod (hammingDist w u) 2) (instHMod.hMod k 2)))         Finset.univ).card",
+      "Hypercube.lemma7_parityBall_le": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected →       ∀ (w : Hypercube.CubeVertex n) (k : Nat),         instLENat.le (Hypercube.parityBallCard G w k) (Hypercube.hammingParityBall n k)",
+      "Hypercube.parityGap_nonneg": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected → ∀ (w : Hypercube.CubeVertex n) (k : Nat), Int.instLEInt.le 0 (Hypercube.parityGap G w k)",
+      "Hypercube.lemma7_parityBall_eq_top": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       SimpleGraph.instLE.le G (Hypercube.Q n) →         Eq G.ediam n.cast →           ∀ (w : Hypercube.CubeVertex n) {k : Nat},             Or (Eq k (instHSub.hSub n 1)) (Eq k n) →               And (Eq (Hypercube.parityBallCard G w k) (instHPow.hPow 2 (instHSub.hSub n 1)))                 (And (Eq (Hypercube.hammingParityBall n k) (instHPow.hPow 2 (instHSub.hSub n 1)))                   (Eq (Hypercube.parityGap G w k) 0))",
+      "Hypercube.parityGap_zero": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   G.Connected → ∀ (w : Hypercube.CubeVertex n), Eq (Hypercube.parityGap G w 0) 0",
+      "Hypercube.parityGap_one": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} (w : Hypercube.CubeVertex n),   Eq (Hypercube.parityGap G w 1) (instHSub.hSub (instHSub.hSub n.cast 2) (Hypercube.excess G w))",
+      "Hypercube.ballGap_eq_parityGap_add": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} (w : Hypercube.CubeVertex n) {k : Nat},   instLENat.le 1 k →     Eq (Hypercube.ballGap G w k)       (instHAdd.hAdd (Hypercube.parityGap G w k) (Hypercube.parityGap G w (instHSub.hSub k 1)))",
+      "Hypercube.distGap_eq_sum_parityGap": "∀ {n : Nat},   instLENat.le 3 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       SimpleGraph.instLE.le G (Hypercube.Q n) →         Eq G.ediam n.cast →           ∀ (w : Hypercube.CubeVertex n),             Eq (Hypercube.distGap G w)               (instHAdd.hAdd (instHMul.hMul 2 (instHSub.hSub (instHSub.hSub n.cast 2) (Hypercube.excess G w)))                 (instHMul.hMul 2 ((Finset.Ico 2 (instHSub.hSub n 1)).sum fun k => Hypercube.parityGap G w k)))",
+      "Hypercube.levelSet_card_eq_parityGap": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)} (w : Hypercube.CubeVertex n) {k : Nat},   instLENat.le 2 k →     Eq (Hypercube.levelSet G w k).card.cast       (instHAdd.hAdd (instHSub.hSub (n.choose k).cast (Hypercube.parityGap G w k))         (Hypercube.parityGap G w (instHSub.hSub k 2)))",
+      "Hypercube.lemma17_dist_parity_excess": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       SimpleGraph.instLE.le G (Hypercube.Q n) →         G.Connected →           ∀ (w : Hypercube.CubeVertex n) (r : Nat),             instLTNat.lt r 2 →               Eq                 ((Finset.filter (fun u => Eq (instHMod.hMod (G.dist w u) 2) r) Finset.univ).sum fun u =>                   Hypercube.excess G u)                 (Hypercube.edgeExcess G)",
+      "Hypercube.lemma17_levelExcess_parity": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       SimpleGraph.instLE.le G (Hypercube.Q n) →         Eq G.ediam n.cast →           ∀ (w : Hypercube.CubeVertex n) (r : Nat),             instLTNat.lt r 2 →               Eq                 ((Finset.range (instHAdd.hAdd n 1)).sum fun k =>                   ite (Eq (instHMod.hMod k 2) r) (Hypercube.levelExcess G w k) 0)                 (Hypercube.edgeExcess G)",
+      "Hypercube.lemma18_half_step": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n) {k : Nat},           instLENat.le 1 k →             instLENat.le k n →               Int.instLEInt.le                 (instHSub.hSub (Hypercube.parityBallCard G w k).cast                   (Hypercube.parityBallCard G w (instHSub.hSub k 1)).cast)                 (instHAdd.hAdd (Hypercube.edgeExcess G) 1)",
+      "Hypercube.hammingParityBall_sub": "∀ {n : Nat},   instLENat.le 1 n →     ∀ (k : Nat),       And         (Eq           (instHSub.hSub (Hypercube.hammingParityBall n (instHAdd.hAdd k 1)).cast             (Hypercube.hammingParityBall n k).cast)           ((instHSub.hSub n 1).choose (instHAdd.hAdd k 1)).cast)         (Eq           (instHSub.hSub (Hypercube.hammingParityBall n (instHAdd.hAdd k 2)).cast             (Hypercube.hammingParityBall n (instHAdd.hAdd k 1)).cast)           ((instHSub.hSub n 1).choose (instHAdd.hAdd k 2)).cast)",
+      "Hypercube.lemma18_parityGap_step": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n) {k : Nat},           instLENat.le 1 k →             instLENat.le k n →               Int.instLEInt.le                 (instHSub.hSub ((instHSub.hSub n 1).choose k).cast (instHAdd.hAdd (Hypercube.edgeExcess G) 1))                 (instHSub.hSub (Hypercube.parityGap G w k) (Hypercube.parityGap G w (instHSub.hSub k 1)))",
+      "Hypercube.lemma19_halfStepChain_le": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n) (k : Nat),           instLENat.le k n →             Int.instLEInt.le (Hypercube.halfStepChain n (Hypercube.excess G w) (Hypercube.edgeExcess G) k)               (Hypercube.parityGap G w k)",
+      "Hypercube.halfStepChain_antitone_t": "∀ (n : Nat) (x : Int) {t1 t2 : Int},   Int.instLEInt.le t1 t2 →     ∀ (k : Nat), Int.instLEInt.le (Hypercube.halfStepChain n x t2 k) (Hypercube.halfStepChain n x t1 k)",
+      "Hypercube.antipodalDetour_nonneg_and_even": "∀ {n : Nat} {G : SimpleGraph (Hypercube.CubeVertex n)},   SimpleGraph.instLE.le G (Hypercube.Q n) →     G.Connected →       ∀ (w v : Hypercube.CubeVertex n),         And (Int.instLEInt.le 0 (Hypercube.antipodalDetour G w v)) (Int.instDvd.dvd 2 (Hypercube.antipodalDetour G w v))",
+      "Hypercube.lemma20_antipodal_identity": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n),           Eq             (instHAdd.hAdd               (instHMul.hMul 2                 (instHAdd.hAdd (Hypercube.weightedExtra G w) (Hypercube.weightedExtra G (Hypercube.antipode w))))               (Finset.univ.sum fun v => instHMul.hMul (Hypercube.excess G v) (Hypercube.antipodalDetour G w v)))             (instHMul.hMul 2 (Hypercube.meanPsi n G))",
+      "Hypercube.lemma20_antipodal_identity_div2": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n),           Eq             (instHAdd.hAdd               (instHAdd.hAdd (Hypercube.weightedExtra G w) (Hypercube.weightedExtra G (Hypercube.antipode w)))               (Finset.univ.sum fun v =>                 instHMul.hMul (Hypercube.excess G v) (instHDiv.hDiv (Hypercube.antipodalDetour G w v) 2)))             (Hypercube.meanPsi n G)",
+      "Hypercube.antipodal_cap": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n),           And (Int.instLEInt.le 0 (Hypercube.weightedExtra G w))             (And (Int.instLEInt.le (Hypercube.weightedExtra G w) (Hypercube.meanPsi n G))               (Int.instLEInt.le                 (instHAdd.hAdd (Hypercube.weightedExtra G w) (Hypercube.weightedExtra G (Hypercube.antipode w)))                 (Hypercube.meanPsi n G)))",
+      "Hypercube.recipe_weightedExtra_lower_bound": "∀ {n : Nat},   instLENat.le 4 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n) (κ : Nat → Nat),           Hypercube.IsValidRecipe n κ →             Int.instLEInt.le               (instHAdd.hAdd (Hypercube.recipeHalfK n κ (Hypercube.excess G w))                 ((Finset.Ico 2 (instHSub.hSub n 1)).sum fun k =>                   instHMul.hMul                     (instHSub.hSub (Hypercube.recipeCount n κ (instHAdd.hAdd k 2)) (Hypercube.recipeCount n κ k))                     (Hypercube.parityGap G w k)))               (Hypercube.weightedExtra G w)",
+      "Hypercube.theorem13_capped_floor": "∀ {n : Nat},   instLENat.le 4 n →     ∀ {G : SimpleGraph (Hypercube.CubeVertex n)},       Hypercube.IsValidSpanningSubgraph n G →         ∀ (w : Hypercube.CubeVertex n) (κ : Nat → Nat),           Hypercube.IsValidRecipe n κ →             ∀ {α : Int},               Int.instLEInt.le 0 α →                 (∀ (k : Nat),                     SetLike.instMembership.mem (Finset.Ico 2 (instHSub.hSub n 1)) k →                       Int.instLEInt.le 0                         (instHAdd.hAdd (instHMul.hMul 2 (Hypercube.excess G w))                           (instHMul.hMul α                             (instHSub.hSub (Hypercube.recipeCount n κ (instHAdd.hAdd k 2))                               (Hypercube.recipeCount n κ k))))) →                   Int.instLEInt.le (Hypercube.cappedFloor n κ α (Hypercube.excess G w) (Hypercube.edgeExcess G))                     (Hypercube.psi G w)",
+      "Hypercube.cappedFloor_antitone_t": "∀ (n : Nat) (κ : Nat → Nat) (α x : Int) {t1 t2 : Int},   instLENat.le 4 n →     Int.instLEInt.le t1 t2 →       (∀ (k : Nat),           SetLike.instMembership.mem (Finset.Ico 2 (instHSub.hSub n 1)) k →             Int.instLEInt.le 0               (instHAdd.hAdd (instHMul.hMul 2 x)                 (instHMul.hMul α                   (instHSub.hSub (Hypercube.recipeCount n κ (instHAdd.hAdd k 2)) (Hypercube.recipeCount n κ k))))) →         Int.instLEInt.le (Hypercube.cappedFloor n κ α x t2) (Hypercube.cappedFloor n κ α x t1)",
+      "Hypercube.recipeF_valid": "∀ (n : Nat), Hypercube.IsValidRecipe n (Hypercube.recipeF n)",
+      "Hypercube.recipeH_valid": "∀ {n : Nat}, instLENat.le 4 n → Hypercube.IsValidRecipe n (Hypercube.recipeH n)",
+      "Hypercube.theorem14_from_cert": "∀ (n t3 : Nat) (P : Int),   Eq (Hypercube.capCertOk n t3 P) Bool.true →     instLENat.le (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow 2 n) t3) 1) (Hypercube.f n)",
+      "Hypercube.f_nine_ge_580": "instLENat.le 580 (Hypercube.f 9)",
+      "Hypercube.f_ten_ge_1147": "instLENat.le 1147 (Hypercube.f 10)",
+      "Hypercube.f_eleven_ge_2271": "instLENat.le 2271 (Hypercube.f 11)",
+      "Hypercube.f_twelve_ge_4503": "instLENat.le 4503 (Hypercube.f 12)",
+      "Hypercube.f_thirteen_ge_8941": "instLENat.le 8941 (Hypercube.f 13)",
+      "Hypercube.f_fourteen_ge_17753": "instLENat.le 17753 (Hypercube.f 14)",
+      "Hypercube.f_fifteen_ge_35327": "instLENat.le 35327 (Hypercube.f 15)",
+      "Hypercube.f_sixteen_ge_70357": "instLENat.le 70357 (Hypercube.f 16)",
+      "Hypercube.f_seventeen_ge_140128": "instLENat.le 140128 (Hypercube.f 17)",
+      "Hypercube.f_eighteen_ge_279210": "instLENat.le 279210 (Hypercube.f 18)",
+      "Hypercube.f_nineteen_ge_556449": "instLENat.le 556449 (Hypercube.f 19)",
+      "Hypercube.f_twenty_ge_1110320": "instLENat.le 1110320 (Hypercube.f 20)",
+      "Hypercube.f_twentyone_ge_2214490": "instLENat.le 2214490 (Hypercube.f 21)",
+      "Hypercube.f_twentytwo_ge_4418155": "instLENat.le 4418155 (Hypercube.f 22)",
+      "Hypercube.f_twentythree_ge_8816922": "instLENat.le 8816922 (Hypercube.f 23)",
+      "Hypercube.f_twentyfour_ge_17599972": "instLENat.le 17599972 (Hypercube.f 24)",
+      "Hypercube.f_twentyfive_ge_35138325": "instLENat.le 35138325 (Hypercube.f 25)",
+      "Hypercube.f_twentysix_ge_70152107": "instLENat.le 70152107 (Hypercube.f 26)",
+      "Hypercube.f_twentyseven_ge_140081100": "instLENat.le 140081100 (Hypercube.f 27)",
+      "Hypercube.f_twentyeight_ge_279786071": "instLENat.le 279786071 (Hypercube.f 28)",
+      "Hypercube.f_twentynine_ge_558766740": "instLENat.le 558766740 (Hypercube.f 29)",
+      "Hypercube.f_thirty_ge_1116183007": "instLENat.le 1116183007 (Hypercube.f 30)",
+      "Hypercube.f_thirtyone_ge_2229577178": "instLENat.le 2229577178 (Hypercube.f 31)",
+      "Hypercube.f_thirtytwo_ge_4454492243": "instLENat.le 4454492243 (Hypercube.f 32)",
+      "Hypercube.theorem14_bounds_17_to_32": "And (instLENat.le 140128 (Hypercube.f 17))   (And (instLENat.le 279210 (Hypercube.f 18))     (And (instLENat.le 556449 (Hypercube.f 19))       (And (instLENat.le 1110320 (Hypercube.f 20))         (And (instLENat.le 2214490 (Hypercube.f 21))           (And (instLENat.le 4418155 (Hypercube.f 22))             (And (instLENat.le 8816922 (Hypercube.f 23))               (And (instLENat.le 17599972 (Hypercube.f 24))                 (And (instLENat.le 35138325 (Hypercube.f 25))                   (And (instLENat.le 70152107 (Hypercube.f 26))                     (And (instLENat.le 140081100 (Hypercube.f 27))                       (And (instLENat.le 279786071 (Hypercube.f 28))                         (And (instLENat.le 558766740 (Hypercube.f 29))                           (And (instLENat.le 1116183007 (Hypercube.f 30))                             (And (instLENat.le 2229577178 (Hypercube.f 31))                               (instLENat.le 4454492243 (Hypercube.f 32))))))))))))))))",
+      "Hypercube.DraftThree.four": "instLENat.le 20 (Hypercube.f 4)",
+      "Hypercube.DraftThree.five": "instLENat.le 39 (Hypercube.f 5)",
+      "Hypercube.DraftThree.six": "instLENat.le 76 (Hypercube.f 6)",
+      "Hypercube.DraftThree.seven": "instLENat.le 148 (Hypercube.f 7)",
+      "Hypercube.DraftThree.eight": "instLENat.le 294 (Hypercube.f 8)",
+      "Hypercube.DraftThree.seven_ge_150": "instLENat.le 150 (Hypercube.f 7)"
+    },
+    "verify_axiom_queries_count": 243,
+    "trusted_definition_surface": [
+      "Hypercube.CubeVertex (Hypercube.Defs)",
+      "Hypercube.IsValidRecipe (Hypercube.StrongerBounds)",
+      "Hypercube.IsValidSpanningSubgraph (Hypercube.Defs)",
+      "Hypercube.Q (Hypercube.Defs)",
+      "Hypercube.Q._proof_1 (Hypercube.Defs)",
+      "Hypercube.Q._proof_2 (Hypercube.Defs)",
+      "Hypercube.allRange (Hypercube.StrongerBounds)",
+      "Hypercube.allRange._f (Hypercube.StrongerBounds)",
+      "Hypercube.antipodalDetour (Hypercube.StrongerBounds)",
+      "Hypercube.antipode (Hypercube.Defs)",
+      "Hypercube.ballCapBeta (Hypercube.StrongerBounds)",
+      "Hypercube.ballCapBeta._f (Hypercube.StrongerBounds)",
+      "Hypercube.ballCapBeta.match_1 (Hypercube.StrongerBounds)",
+      "Hypercube.ballCapDelta (Hypercube.StrongerBounds)",
+      "Hypercube.ballExcess (Hypercube.Defs)",
+      "Hypercube.ballGap (Hypercube.StrongerBounds)",
+      "Hypercube.blockingCount (Hypercube.StrongerBounds)",
+      "Hypercube.bound1995 (Hypercube.Theorem1)",
+      "Hypercube.bound2019 (Hypercube.StrongerBounds)",
+      "Hypercube.boundTheorem1 (Hypercube.Theorem1)",
+      "Hypercube.candidateOk (Hypercube.StrongerBounds)",
+      "Hypercube.capCertOk (Hypercube.StrongerBounds)",
+      "Hypercube.cappedFloor (Hypercube.StrongerBounds)",
+      "Hypercube.cappedFloorFast (Hypercube.StrongerBounds)",
+      "Hypercube.childCount (Hypercube.Defs)",
+      "Hypercube.distGap (Hypercube.Defs)",
+      "Hypercube.distSum (Hypercube.Defs)",
+      "Hypercube.edgeCount (Hypercube.Defs)",
+      "Hypercube.edgeExcess (Hypercube.Defs)",
+      "Hypercube.excess (Hypercube.Defs)",
+      "Hypercube.excessCoveredBool (Hypercube.StrongerBounds)",
+      "Hypercube.extraParents (Hypercube.Defs)",
+      "Hypercube.f (Hypercube.Defs)",
+      "Hypercube.fastChoose (Hypercube.StrongerBounds)",
+      "Hypercube.fastChoose._f (Hypercube.StrongerBounds)",
+      "Hypercube.firstMin (Hypercube.Construction)",
+      "Hypercube.flipAt (Hypercube.Defs)",
+      "Hypercube.grahamConstruction (Hypercube.Construction)",
+      "Hypercube.grahamConstruction._proof_3 (Hypercube.Construction)",
+      "Hypercube.grahamConstruction._proof_4 (Hypercube.Construction)",
+      "Hypercube.grahamDirEdge (Hypercube.Construction)",
+      "Hypercube.graphBallCard (Hypercube.StrongerBounds)",
+      "Hypercube.halfStepChain (Hypercube.StrongerBounds)",
+      "Hypercube.halfStepChain._f (Hypercube.StrongerBounds)",
+      "Hypercube.halfStepChain.match_1 (Hypercube.StrongerBounds)",
+      "Hypercube.hammingBallSize (Hypercube.Theorem1)",
+      "Hypercube.hammingParityBall (Hypercube.StrongerBounds)",
+      "Hypercube.hammingWeight (Hypercube.Defs)",
+      "Hypercube.hasDownNeighbor (Hypercube.StrongerBounds)",
+      "Hypercube.hasUpNeighbor (Hypercube.StrongerBounds)",
+      "Hypercube.idx6 (Hypercube.StrongerBounds)",
+      "Hypercube.idx6._proof_1 (Hypercube.StrongerBounds)",
+      "Hypercube.instDecidableGrahamDirEdge (Hypercube.Construction)",
+      "Hypercube.instDecidableRelGrahamAdj (Hypercube.Construction)",
+      "Hypercube.instDecidableRelGrahamAdj._proof_1 (Hypercube.Construction)",
+      "Hypercube.instDecidableRelQ681Adj (Hypercube.StrongerBounds)",
+      "Hypercube.isBlockingVertex (Hypercube.StrongerBounds)",
+      "Hypercube.lSum (Hypercube.Defs)",
+      "Hypercube.lastMin (Hypercube.Construction)",
+      "Hypercube.levelExcess (Hypercube.Defs)",
+      "Hypercube.levelSet (Hypercube.Defs)",
+      "Hypercube.meanPsi (Hypercube.StrongerBounds)",
+      "Hypercube.minPositions (Hypercube.Construction)",
+      "Hypercube.minPrefix (Hypercube.Construction)",
+      "Hypercube.minPrefix._proof_1 (Hypercube.Construction)",
+      "Hypercube.parentCount (Hypercube.Defs)",
+      "Hypercube.parentVertex (Hypercube.Construction)",
+      "Hypercube.parityBallCard (Hypercube.StrongerBounds)",
+      "Hypercube.parityGap (Hypercube.StrongerBounds)",
+      "Hypercube.prefixSum (Hypercube.Construction)",
+      "Hypercube.psi (Hypercube.StrongerBounds)",
+      "Hypercube.q6DirMask (Hypercube.StrongerBounds)",
+      "Hypercube.q6DirMask.match_1 (Hypercube.StrongerBounds)",
+      "Hypercube.q6HasDir (Hypercube.StrongerBounds)",
+      "Hypercube.q6_81 (Hypercube.StrongerBounds)",
+      "Hypercube.q6_81._proof_3 (Hypercube.StrongerBounds)",
+      "Hypercube.q6_81._proof_4 (Hypercube.StrongerBounds)",
+      "Hypercube.rSet (Hypercube.Defs)",
+      "Hypercube.rSetPos (Hypercube.StrongerBounds)",
+      "Hypercube.recipeCount (Hypercube.StrongerBounds)",
+      "Hypercube.recipeCountFast (Hypercube.StrongerBounds)",
+      "Hypercube.recipeF (Hypercube.StrongerBounds)",
+      "Hypercube.recipeH (Hypercube.StrongerBounds)",
+      "Hypercube.recipeHalfK (Hypercube.StrongerBounds)",
+      "Hypercube.recipeHalfKFast (Hypercube.StrongerBounds)",
+      "Hypercube.sumFilterRange (Hypercube.StrongerBounds)",
+      "Hypercube.sumFilterRange._f (Hypercube.StrongerBounds)",
+      "Hypercube.sumWeightedChainAux (Hypercube.StrongerBounds)",
+      "Hypercube.sumWeightedChainAux._f (Hypercube.StrongerBounds)",
+      "Hypercube.sumWeightedChainAux.match_1 (Hypercube.StrongerBounds)",
+      "Hypercube.upVertex (Hypercube.Construction)",
+      "Hypercube.weightedExtra (Hypercube.Defs)",
+      "Hypercube.weightsNonnegBool (Hypercube.StrongerBounds)",
+      "Hypercube.y_at_firstMin_sub_one_eq_true._proof_2 (Hypercube.Construction)"
+    ],
+    "custom_definition_count": 94,
+    "spec_comparator_checked": 59,
+    "spec_comparator_theorems_checked": 16,
+    "spec_comparator_definitions_checked": 43,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "HypercubeChallenge.theorem1_f_lower_bound_nat": "∀ {n : ℕ}, 2 ≤ n → 2 ^ n + (2 ^ n - 2 * n + (n - 2)) / (n - 1) ≤ HypercubeChallenge.f n",
+      "HypercubeChallenge.not_attained_1995": "∀ {n : ℕ}, 4 ≤ n → HypercubeChallenge.bound1995 n < ↑(HypercubeChallenge.f n)",
+      "HypercubeChallenge.theorem5_asymptotic_three_halves": "∀ (ε : ℚ), 0 < ε → ∃ (N : ℕ), ∀ (n : ℕ), N ≤ n → (3 / 2 - ε) * 2 ^ n ≤ (↑(HypercubeChallenge.f n) - 2 ^ n) * (↑n - 1)",
+      "HypercubeChallenge.f_le_construction": "∀ {n : ℕ}, 1 ≤ n → HypercubeChallenge.f n ≤ 2 ^ n + n.choose (n / 2) - 2",
+      "HypercubeChallenge.sum_psi": "∀ {n : ℕ} {G : SimpleGraph (HypercubeChallenge.CubeVertex n)}, 2 ≤ n → HypercubeChallenge.IsValidSpanningSubgraph n G → ∑ w : HypercubeChallenge.CubeVertex n, HypercubeChallenge.psi G w = 2 ^ n * ((↑n - 1) * HypercubeChallenge.edgeExcess G - (2 ^ n - 2 * ↑n))",
+      "HypercubeChallenge.lemma20_antipodal_identity_div2": "∀ {n : ℕ}, 2 ≤ n → ∀ {G : SimpleGraph (HypercubeChallenge.CubeVertex n)}, HypercubeChallenge.IsValidSpanningSubgraph n G → ∀ (w : HypercubeChallenge.CubeVertex n), HypercubeChallenge.weightedExtra G w + HypercubeChallenge.weightedExtra G (HypercubeChallenge.antipode w) + ∑ v : HypercubeChallenge.CubeVertex n, HypercubeChallenge.excess G v * (HypercubeChallenge.antipodalDetour G w v / 2) = HypercubeChallenge.meanPsi n G",
+      "HypercubeChallenge.blocking_lower_bound_valid": "∀ {n : ℕ}, 1 ≤ n → ∀ {G : SimpleGraph (HypercubeChallenge.CubeVertex n)} [inst : DecidableRel G.Adj], HypercubeChallenge.IsValidSpanningSubgraph n G → ∀ (r : HypercubeChallenge.CubeVertex n), 2 ^ n + n.choose (n / 2) - 2 ≤ HypercubeChallenge.edgeCount G + HypercubeChallenge.blockingCount G r",
+      "HypercubeChallenge.f_four_eq_twenty": "HypercubeChallenge.f 4 = 20",
+      "HypercubeChallenge.f_five_bounds": "39 ≤ HypercubeChallenge.f 5 ∧ HypercubeChallenge.f 5 ≤ 40",
+      "HypercubeChallenge.f_six_le_81": "HypercubeChallenge.f 6 ≤ 81",
+      "HypercubeChallenge.theorem14_bounds_17_to_32": "140128 ≤ HypercubeChallenge.f 17 ∧ 279210 ≤ HypercubeChallenge.f 18 ∧ 556449 ≤ HypercubeChallenge.f 19 ∧ 1110320 ≤ HypercubeChallenge.f 20 ∧ 2214490 ≤ HypercubeChallenge.f 21 ∧ 4418155 ≤ HypercubeChallenge.f 22 ∧ 8816922 ≤ HypercubeChallenge.f 23 ∧ 17599972 ≤ HypercubeChallenge.f 24 ∧ 35138325 ≤ HypercubeChallenge.f 25 ∧ 70152107 ≤ HypercubeChallenge.f 26 ∧ 140081100 ≤ HypercubeChallenge.f 27 ∧ 279786071 ≤ HypercubeChallenge.f 28 ∧ 558766740 ≤ HypercubeChallenge.f 29 ∧ 1116183007 ≤ HypercubeChallenge.f 30 ∧ 2229577178 ≤ HypercubeChallenge.f 31 ∧ 4454492243 ≤ HypercubeChallenge.f 32",
+      "HypercubeChallenge.theorem14_from_cert": "∀ (n t3 : ℕ) (P : ℤ), HypercubeChallenge.capCertOk n t3 P = true → 2 ^ n + t3 + 1 ≤ HypercubeChallenge.f n",
+      "HypercubeChallenge.f_six_ge_76": "76 ≤ HypercubeChallenge.f 6",
+      "HypercubeChallenge.f_eight_ge_294": "294 ≤ HypercubeChallenge.f 8",
+      "HypercubeChallenge.f_seven_ge_150": "150 ≤ HypercubeChallenge.f 7",
+      "HypercubeChallenge.no_valid_q4_nineteen_edges": "∀ {G : SimpleGraph (HypercubeChallenge.CubeVertex 4)}, HypercubeChallenge.IsValidSpanningSubgraph 4 G → G.edgeSet.ncard = 19 → False"
+    },
+    "statement_sha256": {
+      "HypercubeChallenge.theorem1_f_lower_bound_nat": "7b72bd60d20faf4f0e18e0c2573709bca07947151d5a4f99cdd6002deee041a1",
+      "HypercubeChallenge.not_attained_1995": "081ab617125abd454e244f35c5fc92768087b55928ed641f45bfd282ec74e58b",
+      "HypercubeChallenge.theorem5_asymptotic_three_halves": "90ff650ac7822fcb1ee18fc7ba2ae2f149a2e75d0af2c5b61b0cf1ae3113f446",
+      "HypercubeChallenge.f_le_construction": "0b7d47eaacb277f3a0e7d14ba10f38559e62cdb56b23b737fc3cc2ea725b5cc9",
+      "HypercubeChallenge.sum_psi": "5bb585c801dcead5cc7171fb94ce538459c354f52dd90eb3c90ae765874ade32",
+      "HypercubeChallenge.lemma20_antipodal_identity_div2": "606711f00a80c65513eb1c33aeabfa8b9b4a7a5d5c36d576e91475f8bd0729ea",
+      "HypercubeChallenge.blocking_lower_bound_valid": "111b911dcc3b5b07b1cfc9f81bc339686525bd62cae3eff0ea526315b054e3e8",
+      "HypercubeChallenge.f_four_eq_twenty": "dff35aa0e23153d2500d0ba62dbad1fdfdcd4ad33839caa80d3b1c2cda06d733",
+      "HypercubeChallenge.f_five_bounds": "27c64273cb382b336bd00b37e50276e8dfe54bb62453503919b0f1b2318e8fd1",
+      "HypercubeChallenge.f_six_le_81": "288f9a4a11c4a89638c01e1e0915cb69f1a792f6b3ab271fe90d32c65dc554a4",
+      "HypercubeChallenge.theorem14_bounds_17_to_32": "856d116b31d53b09082939d8fd33a6e18dce2361844ee76c9e8eed7cc501a048",
+      "HypercubeChallenge.theorem14_from_cert": "f13aca811e3dbc15ddfacea5d4dad3ba5a6c7ed201df512315d98845477187b5",
+      "HypercubeChallenge.f_six_ge_76": "b50516109d5c53a6867253f4ec73f8952e1daaf7edb9b059264a604fd443a983",
+      "HypercubeChallenge.f_eight_ge_294": "5da5b9cdc147d9c9e08b439461cb7a600bdd4d34af8092201b42722098eeb4e0",
+      "HypercubeChallenge.f_seven_ge_150": "068c56f3ff5ac06cc878f1b5fb02419d959d5914aa240be5de91cad730065100",
+      "HypercubeChallenge.no_valid_q4_nineteen_edges": "adfce44037462feff89ec55c461d095afd49e291f2336ac95ca5a8a2a46bd3f4"
+    },
+    "binders": {
+      "HypercubeChallenge.theorem1_f_lower_bound_nat": 2,
+      "HypercubeChallenge.not_attained_1995": 2,
+      "HypercubeChallenge.theorem5_asymptotic_three_halves": 2,
+      "HypercubeChallenge.f_le_construction": 2,
+      "HypercubeChallenge.sum_psi": 4,
+      "HypercubeChallenge.lemma20_antipodal_identity_div2": 5,
+      "HypercubeChallenge.blocking_lower_bound_valid": 6,
+      "HypercubeChallenge.f_four_eq_twenty": 0,
+      "HypercubeChallenge.f_five_bounds": 0,
+      "HypercubeChallenge.f_six_le_81": 0,
+      "HypercubeChallenge.theorem14_bounds_17_to_32": 0,
+      "HypercubeChallenge.theorem14_from_cert": 4,
+      "HypercubeChallenge.f_six_ge_76": 0,
+      "HypercubeChallenge.f_eight_ge_294": 0,
+      "HypercubeChallenge.f_seven_ge_150": 0,
+      "HypercubeChallenge.no_valid_q4_nineteen_edges": 2
+    },
+    "witness_coverage": {
+      "HypercubeChallenge.theorem1_f_lower_bound_nat": "required",
+      "HypercubeChallenge.not_attained_1995": "required",
+      "HypercubeChallenge.theorem5_asymptotic_three_halves": "required",
+      "HypercubeChallenge.f_le_construction": "required",
+      "HypercubeChallenge.sum_psi": "required",
+      "HypercubeChallenge.lemma20_antipodal_identity_div2": "required",
+      "HypercubeChallenge.blocking_lower_bound_valid": "required",
+      "HypercubeChallenge.f_four_eq_twenty": "inapplicable",
+      "HypercubeChallenge.f_five_bounds": "inapplicable",
+      "HypercubeChallenge.f_six_le_81": "inapplicable",
+      "HypercubeChallenge.theorem14_bounds_17_to_32": "inapplicable",
+      "HypercubeChallenge.theorem14_from_cert": "required",
+      "HypercubeChallenge.f_six_ge_76": "inapplicable",
+      "HypercubeChallenge.f_eight_ge_294": "inapplicable",
+      "HypercubeChallenge.f_seven_ge_150": "inapplicable",
+      "HypercubeChallenge.no_valid_q4_nineteen_edges": "required"
+    },
+    "nonvacuity": {
+      "HypercubeChallenge.theorem1_f_lower_bound_nat": "∃ (n : ℕ) (_ : 2 ≤ n), True",
+      "HypercubeChallenge.not_attained_1995": "∃ (n : ℕ) (_ : 4 ≤ n), True",
+      "HypercubeChallenge.theorem5_asymptotic_three_halves": "∃ (ε : ℚ) (_ : 0 < ε), True",
+      "HypercubeChallenge.f_le_construction": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "HypercubeChallenge.sum_psi": "∃ (n : ℕ) (G : SimpleGraph (HypercubeChallenge.CubeVertex n)) (_ : 2 ≤ n) (_ : HypercubeChallenge.IsValidSpanningSubgraph n G), True",
+      "HypercubeChallenge.lemma20_antipodal_identity_div2": "∃ (n : ℕ) (_ : 2 ≤ n) (G : SimpleGraph (HypercubeChallenge.CubeVertex n)) (_ : HypercubeChallenge.IsValidSpanningSubgraph n G) (w : HypercubeChallenge.CubeVertex n), True",
+      "HypercubeChallenge.blocking_lower_bound_valid": "∃ (n : ℕ) (_ : 1 ≤ n) (G : SimpleGraph (HypercubeChallenge.CubeVertex n)) (inst : DecidableRel G.Adj) (_ : HypercubeChallenge.IsValidSpanningSubgraph n G) (r : HypercubeChallenge.CubeVertex n), True",
+      "HypercubeChallenge.f_four_eq_twenty": "True",
+      "HypercubeChallenge.f_five_bounds": "True",
+      "HypercubeChallenge.f_six_le_81": "True",
+      "HypercubeChallenge.theorem14_bounds_17_to_32": "True",
+      "HypercubeChallenge.theorem14_from_cert": "∃ (n : ℕ) (t3 : ℕ) (P : ℤ) (_ : HypercubeChallenge.capCertOk n t3 P = true), True",
+      "HypercubeChallenge.f_six_ge_76": "True",
+      "HypercubeChallenge.f_eight_ge_294": "True",
+      "HypercubeChallenge.f_seven_ge_150": "True",
+      "HypercubeChallenge.no_valid_q4_nineteen_edges": "∃ (G : SimpleGraph (HypercubeChallenge.CubeVertex 4)) (_ : HypercubeChallenge.IsValidSpanningSubgraph 4 G), True"
+    },
+    "witnesses": {
+      "HypercubeChallenge.blocking_lower_bound_valid": [
+        "HypercubeChallenge.blocking_lower_bound_valid_nonvacuous"
+      ],
+      "HypercubeChallenge.f_eight_ge_294": [],
+      "HypercubeChallenge.f_five_bounds": [],
+      "HypercubeChallenge.f_four_eq_twenty": [],
+      "HypercubeChallenge.f_le_construction": [
+        "HypercubeChallenge.f_le_construction_nonvacuous"
+      ],
+      "HypercubeChallenge.f_seven_ge_150": [],
+      "HypercubeChallenge.f_six_ge_76": [],
+      "HypercubeChallenge.f_six_le_81": [],
+      "HypercubeChallenge.lemma20_antipodal_identity_div2": [
+        "HypercubeChallenge.lemma20_antipodal_identity_div2_nonvacuous"
+      ],
+      "HypercubeChallenge.no_valid_q4_nineteen_edges": [
+        "HypercubeChallenge.no_valid_q4_nineteen_edges_nonvacuous"
+      ],
+      "HypercubeChallenge.not_attained_1995": [
+        "HypercubeChallenge.not_attained_1995_nonvacuous"
+      ],
+      "HypercubeChallenge.sum_psi": [
+        "HypercubeChallenge.sum_psi_nonvacuous"
+      ],
+      "HypercubeChallenge.theorem14_bounds_17_to_32": [],
+      "HypercubeChallenge.theorem14_from_cert": [
+        "HypercubeChallenge.theorem14_from_cert_nonvacuous"
+      ],
+      "HypercubeChallenge.theorem1_f_lower_bound_nat": [
+        "HypercubeChallenge.theorem1_f_lower_bound_nat_nonvacuous"
+      ],
+      "HypercubeChallenge.theorem5_asymptotic_three_halves": [
+        "HypercubeChallenge.theorem5_asymptotic_three_halves_nonvacuous"
+      ]
+    },
+    "surface": [
+      "HypercubeChallenge.f",
+      "HypercubeChallenge.edgeCount",
+      "HypercubeChallenge.CubeVertex",
+      "HypercubeChallenge.IsValidSpanningSubgraph",
+      "HypercubeChallenge.Q",
+      "HypercubeChallenge.bound1995",
+      "HypercubeChallenge.edgeExcess",
+      "HypercubeChallenge.psi",
+      "HypercubeChallenge.weightedExtra",
+      "HypercubeChallenge.extraParents",
+      "HypercubeChallenge.parentCount",
+      "HypercubeChallenge.levelSet",
+      "HypercubeChallenge.distGap",
+      "HypercubeChallenge.distSum",
+      "HypercubeChallenge.excess",
+      "HypercubeChallenge.meanPsi",
+      "HypercubeChallenge.antipodalDetour",
+      "HypercubeChallenge.antipode",
+      "HypercubeChallenge.blockingCount",
+      "HypercubeChallenge.isBlockingVertex",
+      "HypercubeChallenge.hasDownNeighbor",
+      "HypercubeChallenge.hasUpNeighbor",
+      "HypercubeChallenge.capCertOk",
+      "HypercubeChallenge.excessCoveredBool",
+      "HypercubeChallenge.recipeF",
+      "HypercubeChallenge.recipeH",
+      "HypercubeChallenge.candidateOk",
+      "HypercubeChallenge.weightsNonnegBool",
+      "HypercubeChallenge.recipeCountFast",
+      "HypercubeChallenge.sumFilterRange",
+      "HypercubeChallenge.allRange",
+      "HypercubeChallenge.cappedFloorFast",
+      "HypercubeChallenge.sumWeightedChainAux",
+      "HypercubeChallenge.fastChoose",
+      "HypercubeChallenge.recipeHalfKFast"
+    ],
+    "domain_model_surface": [
+      "HypercubeChallenge.f",
+      "HypercubeChallenge.edgeCount",
+      "HypercubeChallenge.CubeVertex",
+      "HypercubeChallenge.IsValidSpanningSubgraph",
+      "HypercubeChallenge.Q",
+      "HypercubeChallenge.bound1995",
+      "HypercubeChallenge.edgeExcess",
+      "HypercubeChallenge.psi",
+      "HypercubeChallenge.weightedExtra",
+      "HypercubeChallenge.extraParents",
+      "HypercubeChallenge.parentCount",
+      "HypercubeChallenge.levelSet",
+      "HypercubeChallenge.distGap",
+      "HypercubeChallenge.distSum",
+      "HypercubeChallenge.excess",
+      "HypercubeChallenge.meanPsi",
+      "HypercubeChallenge.antipodalDetour",
+      "HypercubeChallenge.antipode",
+      "HypercubeChallenge.blockingCount",
+      "HypercubeChallenge.isBlockingVertex",
+      "HypercubeChallenge.hasDownNeighbor",
+      "HypercubeChallenge.hasUpNeighbor",
+      "HypercubeChallenge.capCertOk",
+      "HypercubeChallenge.excessCoveredBool",
+      "HypercubeChallenge.recipeF",
+      "HypercubeChallenge.recipeH",
+      "HypercubeChallenge.candidateOk",
+      "HypercubeChallenge.weightsNonnegBool",
+      "HypercubeChallenge.recipeCountFast",
+      "HypercubeChallenge.sumFilterRange",
+      "HypercubeChallenge.allRange",
+      "HypercubeChallenge.cappedFloorFast",
+      "HypercubeChallenge.sumWeightedChainAux",
+      "HypercubeChallenge.fastChoose",
+      "HypercubeChallenge.recipeHalfKFast"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HypercubeChallenge.blockingCount",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HypercubeChallenge.blocking_lower_bound_valid",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.blocking_lower_bound_valid",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HypercubeChallenge.bound1995",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.capCertOk",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.cappedFloorFast",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.distGap",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HypercubeChallenge.edgeExcess",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HypercubeChallenge.excess",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HypercubeChallenge.f",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HypercubeChallenge.f_le_construction",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.f_le_construction",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HypercubeChallenge.lemma20_antipodal_identity_div2",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Int"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HypercubeChallenge.no_valid_q4_nineteen_edges",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "HypercubeChallenge.parentCount",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "HypercubeChallenge.recipeCountFast",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.recipeCountFast",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HypercubeChallenge.recipeF",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "HypercubeChallenge.recipeF",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.recipeF",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HypercubeChallenge.recipeH",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "HypercubeChallenge.recipeH",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.recipeH",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "HypercubeChallenge.recipeHalfKFast",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.recipeHalfKFast",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HypercubeChallenge.theorem1_f_lower_bound_nat",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.theorem1_f_lower_bound_nat",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "HypercubeChallenge.theorem5_asymptotic_three_halves",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "HypercubeChallenge.weightsNonnegBool",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.bound1995",
+          "Hypercube.f"
+        ],
+        "name": "Hypercube.not_attained_1995_nonvacuous",
+        "statement": "Hypercube.bound1995 4 < ↑(Hypercube.f 4)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.candidateOk",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_candidateOk",
+        "statement": "Hypercube.candidateOk 6 (Hypercube.recipeH 6) 2 1 11 54 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.f"
+        ],
+        "name": "Hypercube.theorem14_from_cert_nonvacuous",
+        "statement": "2 ^ 6 + 11 + 1 ≤ Hypercube.f 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.f"
+        ],
+        "name": "Hypercube.sanity_f_one",
+        "statement": "Hypercube.f 1 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.recipeCountFast",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_recipeCountFast_ne",
+        "statement": "Hypercube.recipeCountFast 6 (Hypercube.recipeH 6) 2 ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_recipeH_ne",
+        "statement": "Hypercube.recipeH 6 4 ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.extraParents",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_extraParents_bot_ne",
+        "statement": "∀ (v : Hypercube.CubeVertex 2), Hypercube.extraParents ⊥ v 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.hasUpNeighbor",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_not_hasUpNeighbor_bot",
+        "statement": "∀ (r u : Hypercube.CubeVertex 2), ¬Hypercube.hasUpNeighbor ⊥ r u"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.distSum",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_distSum_top_ne",
+        "statement": "∀ (w : Hypercube.CubeVertex 2), Hypercube.distSum ⊤ w ≠ 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_recipeH",
+        "statement": "Hypercube.recipeH 6 0 = 1 ∧ Hypercube.recipeH 6 4 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.edgeCount",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_edgeCount_top",
+        "statement": "Hypercube.edgeCount ⊤ = 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.edgeExcess",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_edgeExcess_bot_ne_edges",
+        "statement": "Hypercube.edgeExcess ⊥ ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.IsValidSpanningSubgraph",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_IsValidSpanningSubgraph_bot_one",
+        "statement": "¬Hypercube.IsValidSpanningSubgraph 1 ⊥"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.excess",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_excess_top",
+        "statement": "∀ (u : Hypercube.CubeVertex 2), Hypercube.excess ⊤ u = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.hasDownNeighbor",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_hasDownNeighbor_top",
+        "statement": "Hypercube.hasDownNeighbor ⊤ ![false, false] ![true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.fastChoose"
+        ],
+        "name": "Hypercube.sanity_fastChoose_ne",
+        "statement": "Hypercube.fastChoose 6 3 ≠ 120"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.edgeCount",
+          "Hypercube.Q",
+          "Hypercube.instDecidableRelQAdj",
+          "Hypercube.blockingCount"
+        ],
+        "name": "Hypercube.blocking_lower_bound_valid_nonvacuous",
+        "statement": "2 ^ 2 + Nat.choose 2 (2 / 2) - 2 ≤ Hypercube.edgeCount (Hypercube.Q 2) + Hypercube.blockingCount (Hypercube.Q 2) ![false, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.fastChoose"
+        ],
+        "name": "Hypercube.sanity_fastChoose",
+        "statement": "Hypercube.fastChoose 6 3 = Nat.choose 6 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.hasDownNeighbor"
+        ],
+        "name": "Hypercube.sanity_not_hasDownNeighbor_self",
+        "statement": "∀ {n : ℕ} (G : SimpleGraph (Hypercube.CubeVertex n)) (r : Hypercube.CubeVertex n), ¬Hypercube.hasDownNeighbor G r r"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.capCertOk"
+        ],
+        "name": "Hypercube.sanity_capCertOk_six",
+        "statement": "Hypercube.capCertOk 6 11 54 = true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.capCertOk"
+        ],
+        "name": "HypercubeChallenge.theorem14_from_cert_nonvacuous",
+        "statement": "∃ (n : ℕ) (t3 : ℕ) (P : ℤ) (_ : Hypercube.capCertOk n t3 P = true), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_CubeVertex_card",
+        "statement": "Fintype.card (Hypercube.CubeVertex 3) = 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.parentCount",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_parentCount_top_ne",
+        "statement": "∀ {u v : Hypercube.CubeVertex 2}, u ≠ v → Hypercube.parentCount ⊤ v 1 u ≠ 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.allRange"
+        ],
+        "name": "Hypercube.sanity_allRange_ne",
+        "statement": "Hypercube.allRange (fun (m : ℕ) => decide (m < 3)) 4 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.CubeVertex",
+          "Hypercube.levelSet"
+        ],
+        "name": "Hypercube.sanity_levelSet_top",
+        "statement": "∀ (v : Hypercube.CubeVertex 2), v ∉ Hypercube.levelSet ⊤ v 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "HypercubeChallenge.f_le_construction_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.CubeVertex",
+          "Hypercube.psi",
+          "Hypercube.Q",
+          "Hypercube.edgeExcess"
+        ],
+        "name": "Hypercube.sum_psi_nonvacuous",
+        "statement": "∑ w : Hypercube.CubeVertex 2, Hypercube.psi (Hypercube.Q 2) w = 2 ^ 2 * ((↑2 - 1) * Hypercube.edgeExcess (Hypercube.Q 2) - (2 ^ 2 - 2 * ↑2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.psi",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_psi_top",
+        "statement": "∀ (w : Hypercube.CubeVertex 2), Hypercube.psi ⊤ w = -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.CubeVertex",
+          "Hypercube.antipode"
+        ],
+        "name": "Hypercube.sanity_antipode_ne",
+        "statement": "Hypercube.antipode ![false, true] ≠ ![false, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.sumWeightedChainAux"
+        ],
+        "name": "Hypercube.sanity_sumWeightedChainAux",
+        "statement": "Hypercube.sumWeightedChainAux 6 11 (fun (x : ℕ) => 1) 3 2 4 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.extraParents",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_extraParents_bot",
+        "statement": "∀ (v : Hypercube.CubeVertex 2), Hypercube.extraParents ⊥ v 0 = -4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.sumWeightedChainAux"
+        ],
+        "name": "Hypercube.sanity_sumWeightedChainAux_ne",
+        "statement": "Hypercube.sumWeightedChainAux 6 11 (fun (k : ℕ) => ↑k) 3 2 4 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.distSum",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_distSum_top",
+        "statement": "∀ (w : Hypercube.CubeVertex 2), Hypercube.distSum ⊤ w = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.antipodalDetour",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_antipodalDetour_top",
+        "statement": "Hypercube.antipodalDetour ⊤ ![false, false] ![true, false] = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HypercubeChallenge.CubeVertex",
+          "HypercubeChallenge.IsValidSpanningSubgraph"
+        ],
+        "name": "HypercubeChallenge.blocking_lower_bound_valid_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (G : SimpleGraph (HypercubeChallenge.CubeVertex n)) (x : DecidableRel G.Adj) (_ : HypercubeChallenge.IsValidSpanningSubgraph n G) (x : HypercubeChallenge.CubeVertex n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.f"
+        ],
+        "name": "Hypercube.sanity_f_one_ne_zero",
+        "statement": "Hypercube.f 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.isBlockingVertex",
+          "Hypercube.antipode"
+        ],
+        "name": "Hypercube.sanity_not_isBlockingVertex_antipode",
+        "statement": "∀ {n : ℕ} (G : SimpleGraph (Hypercube.CubeVertex n)) (r : Hypercube.CubeVertex n), ¬Hypercube.isBlockingVertex G r (Hypercube.antipode r)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.hasUpNeighbor",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_hasUpNeighbor_top",
+        "statement": "Hypercube.hasUpNeighbor ⊤ ![false, false] ![true, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.psi",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_psi_top_ne",
+        "statement": "∀ (w : Hypercube.CubeVertex 2), Hypercube.psi ⊤ w ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.antipodalDetour",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_antipodalDetour_top_self",
+        "statement": "Hypercube.antipodalDetour ⊤ ![false, false] ![false, false] ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.sumFilterRange"
+        ],
+        "name": "Hypercube.sanity_sumFilterRange_ne",
+        "statement": "Hypercube.sumFilterRange (fun (x : ℕ) => true) (fun (m : ℕ) => ↑m) 5 ≠ 15"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.IsValidSpanningSubgraph",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_IsValidSpanningSubgraph_top_one",
+        "statement": "Hypercube.IsValidSpanningSubgraph 1 ⊤"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.weightedExtra"
+        ],
+        "name": "Hypercube.sanity_weightedExtra_two",
+        "statement": "∀ (G : SimpleGraph (Hypercube.CubeVertex 2)) (v : Hypercube.CubeVertex 2), Hypercube.weightedExtra G v = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HypercubeChallenge.CubeVertex",
+          "HypercubeChallenge.IsValidSpanningSubgraph"
+        ],
+        "name": "HypercubeChallenge.no_valid_q4_nineteen_edges_nonvacuous",
+        "statement": "∃ (G : SimpleGraph (HypercubeChallenge.CubeVertex 4)) (_ : HypercubeChallenge.IsValidSpanningSubgraph 4 G), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.isBlockingVertex",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_isBlockingVertex_bot",
+        "statement": "Hypercube.isBlockingVertex ⊥ ![false, false] ![true, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.blockingCount",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_blockingCount_bot_ne_zero",
+        "statement": "Hypercube.blockingCount ⊥ ![false, false] ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.cappedFloorFast",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_cappedFloorFast",
+        "statement": "Hypercube.cappedFloorFast 6 (Hypercube.recipeH 6) 2 1 11 = 28"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.IsValidSpanningSubgraph",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_IsValidSpanningSubgraph_top_two",
+        "statement": "¬Hypercube.IsValidSpanningSubgraph 2 ⊤"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "HypercubeChallenge.not_attained_1995_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 4 ≤ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.allRange"
+        ],
+        "name": "Hypercube.sanity_allRange",
+        "statement": "Hypercube.allRange (fun (m : ℕ) => decide (m < 3)) 3 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.distGap",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_distGap_top_ne",
+        "statement": "∀ (w : Hypercube.CubeVertex 2), Hypercube.distGap ⊤ w ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.recipeF",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_recipeF_ne_recipeH",
+        "statement": "Hypercube.recipeF 6 0 ≠ Hypercube.recipeH 6 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.weightsNonnegBool",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_weightsNonnegBool",
+        "statement": "Hypercube.weightsNonnegBool 6 (Hypercube.recipeH 6) 2 1 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.meanPsi",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_meanPsi_bot_ne",
+        "statement": "Hypercube.meanPsi 2 ⊥ ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.excessCoveredBool"
+        ],
+        "name": "Hypercube.sanity_excessCoveredBool",
+        "statement": "Hypercube.excessCoveredBool 6 11 54 2 = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.edgeExcess",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_edgeExcess_bot",
+        "statement": "Hypercube.edgeExcess ⊥ = -4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.sumFilterRange"
+        ],
+        "name": "Hypercube.sanity_sumFilterRange",
+        "statement": "Hypercube.sumFilterRange (fun (m : ℕ) => decide (m % 2 = 1)) (fun (m : ℕ) => ↑m) 5 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HypercubeChallenge.CubeVertex",
+          "HypercubeChallenge.IsValidSpanningSubgraph"
+        ],
+        "name": "HypercubeChallenge.lemma20_antipodal_identity_div2_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (G : SimpleGraph (HypercubeChallenge.CubeVertex n)) (_ : HypercubeChallenge.IsValidSpanningSubgraph n G) (x : HypercubeChallenge.CubeVertex n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.recipeF"
+        ],
+        "name": "Hypercube.sanity_recipeF",
+        "statement": "Hypercube.recipeF 6 2 = 3 ∧ Hypercube.recipeF 5 3 = 4"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.cappedFloorFast",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_cappedFloorFast_ne",
+        "statement": "Hypercube.cappedFloorFast 6 (Hypercube.recipeH 6) 0 1 11 ≠ 28"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.CubeVertex",
+          "Hypercube.antipode"
+        ],
+        "name": "Hypercube.sanity_antipode",
+        "statement": "Hypercube.antipode ![false, true] = ![true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "HypercubeChallenge.theorem1_f_lower_bound_nat_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.CubeVertex",
+          "Hypercube.Q"
+        ],
+        "name": "Hypercube.sanity_Q_not_adj_antipodal",
+        "statement": "¬(Hypercube.Q 2).Adj ![false, false] ![true, true]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.weightsNonnegBool",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_weightsNonnegBool_ne",
+        "statement": "Hypercube.weightsNonnegBool 6 (Hypercube.recipeH 6) 2 0 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.recipeHalfKFast",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_recipeHalfKFast",
+        "statement": "Hypercube.recipeHalfKFast 6 (Hypercube.recipeH 6) 1 = 9"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.CubeVertex",
+          "Hypercube.Q"
+        ],
+        "name": "Hypercube.sanity_Q_one_adj_of_ne",
+        "statement": "∀ {u v : Hypercube.CubeVertex 1}, u ≠ v → (Hypercube.Q 1).Adj u v"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.edgeCount",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_edgeCount_top_ne_darts",
+        "statement": "Hypercube.edgeCount ⊤ ≠ 12"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_CubeVertex_card_ne_coords",
+        "statement": "Fintype.card (Hypercube.CubeVertex 3) ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.distGap",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_distGap_top",
+        "statement": "∀ (w : Hypercube.CubeVertex 2), Hypercube.distGap ⊤ w = -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.CubeVertex",
+          "Hypercube.levelSet"
+        ],
+        "name": "Hypercube.sanity_mem_levelSet_top",
+        "statement": "∀ {u v : Hypercube.CubeVertex 2}, v ≠ u → u ∈ Hypercube.levelSet ⊤ v 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.isBlockingVertex",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_not_isBlockingVertex_top",
+        "statement": "¬Hypercube.isBlockingVertex ⊤ ![false, false] ![true, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.weightedExtra",
+          "Hypercube.Q",
+          "Hypercube.antipode",
+          "Hypercube.CubeVertex",
+          "Hypercube.excess",
+          "Hypercube.antipodalDetour",
+          "Hypercube.meanPsi"
+        ],
+        "name": "Hypercube.lemma20_antipodal_identity_div2_nonvacuous",
+        "statement": "Hypercube.weightedExtra (Hypercube.Q 2) ![false, false] + Hypercube.weightedExtra (Hypercube.Q 2) (Hypercube.antipode ![false, false]) + ∑ v : Hypercube.CubeVertex 2, Hypercube.excess (Hypercube.Q 2) v * (Hypercube.antipodalDetour (Hypercube.Q 2) ![false, false] v / 2) = Hypercube.meanPsi 2 (Hypercube.Q 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HypercubeChallenge.CubeVertex",
+          "HypercubeChallenge.IsValidSpanningSubgraph"
+        ],
+        "name": "HypercubeChallenge.sum_psi_nonvacuous",
+        "statement": "∃ (n : ℕ) (G : SimpleGraph (HypercubeChallenge.CubeVertex n)) (_ : 2 ≤ n) (_ : HypercubeChallenge.IsValidSpanningSubgraph n G), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.excessCoveredBool"
+        ],
+        "name": "Hypercube.sanity_excessCoveredBool_ne",
+        "statement": "Hypercube.excessCoveredBool 6 17 54 2 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.f"
+        ],
+        "name": "Hypercube.f_le_construction_nonvacuous",
+        "statement": "Hypercube.f 2 ≤ 2 ^ 2 + Nat.choose 2 (2 / 2) - 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.recipeCountFast",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_recipeCountFast",
+        "statement": "Hypercube.recipeCountFast 6 (Hypercube.recipeH 6) 3 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "HypercubeChallenge.IsValidSpanningSubgraph",
+          "HypercubeChallenge.Q"
+        ],
+        "name": "HypercubeChallenge.sanity_Q_valid",
+        "statement": "∀ (n : ℕ), HypercubeChallenge.IsValidSpanningSubgraph n (HypercubeChallenge.Q n)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.CubeVertex",
+          "Hypercube.Q"
+        ],
+        "name": "Hypercube.sanity_Q_adj",
+        "statement": "(Hypercube.Q 2).Adj ![false, false] ![true, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.bound1995"
+        ],
+        "name": "Hypercube.sanity_bound1995_four",
+        "statement": "Hypercube.bound1995 4 = 18"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "HypercubeChallenge.theorem5_asymptotic_three_halves_nonvacuous",
+        "statement": "∃ (ε : ℚ) (_ : 0 < ε), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.parentCount",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_parentCount_top",
+        "statement": "∀ {u v : Hypercube.CubeVertex 2}, u ≠ v → Hypercube.parentCount ⊤ v 1 u = 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.capCertOk"
+        ],
+        "name": "Hypercube.sanity_capCertOk_six_reject",
+        "statement": "Hypercube.capCertOk 6 17 54 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.candidateOk",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_candidateOk_ne",
+        "statement": "Hypercube.candidateOk 6 (Hypercube.recipeH 6) (-1) 1 11 54 ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.excess",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_excess_top_ne_degree",
+        "statement": "∀ (u : Hypercube.CubeVertex 2), Hypercube.excess ⊤ u ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.recipeHalfKFast",
+          "Hypercube.recipeH"
+        ],
+        "name": "Hypercube.sanity_recipeHalfKFast_ne",
+        "statement": "Hypercube.recipeHalfKFast 6 (Hypercube.recipeH 6) 1 ≠ 35"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.meanPsi",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_meanPsi_bot",
+        "statement": "Hypercube.meanPsi 2 ⊥ = -4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.isBlockingVertex"
+        ],
+        "name": "Hypercube.sanity_not_isBlockingVertex_corner",
+        "statement": "∀ {n : ℕ} (G : SimpleGraph (Hypercube.CubeVertex n)) (r : Hypercube.CubeVertex n), ¬Hypercube.isBlockingVertex G r r"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.bound1995"
+        ],
+        "name": "Hypercube.sanity_bound1995_four_ne",
+        "statement": "Hypercube.bound1995 4 ≠ 15"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.f"
+        ],
+        "name": "Hypercube.sanity_f_zero",
+        "statement": "Hypercube.f 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "Hypercube.excess",
+          "Hypercube.CubeVertex"
+        ],
+        "name": "Hypercube.sanity_excess_bot",
+        "statement": "∀ (u : Hypercube.CubeVertex 2), Hypercube.excess ⊥ u = -2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "Hypercube.weightedExtra",
+          "Hypercube.CubeVertex",
+          "Hypercube.extraParents"
+        ],
+        "name": "Hypercube.sanity_weightedExtra_ne_level_zero",
+        "statement": "∀ (v : Hypercube.CubeVertex 2), Hypercube.weightedExtra ⊥ v ≠ Hypercube.extraParents ⊥ v 0"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "Hypercube.blocking_lower_bound_valid_nonvacuous",
+        "Hypercube.f_le_construction_nonvacuous",
+        "Hypercube.lemma20_antipodal_identity_div2_nonvacuous",
+        "Hypercube.not_attained_1995_nonvacuous",
+        "Hypercube.sanity_IsValidSpanningSubgraph_top_one",
+        "Hypercube.sanity_Q_adj",
+        "Hypercube.sanity_Q_one_adj_of_ne",
+        "Hypercube.sanity_allRange",
+        "Hypercube.sanity_antipodalDetour_top",
+        "Hypercube.sanity_antipode",
+        "Hypercube.sanity_bound1995_four",
+        "Hypercube.sanity_candidateOk",
+        "Hypercube.sanity_capCertOk_six",
+        "Hypercube.sanity_cappedFloorFast",
+        "Hypercube.sanity_distGap_top",
+        "Hypercube.sanity_distSum_top",
+        "Hypercube.sanity_edgeCount_top",
+        "Hypercube.sanity_edgeExcess_bot",
+        "Hypercube.sanity_excessCoveredBool",
+        "Hypercube.sanity_excess_bot",
+        "Hypercube.sanity_excess_top",
+        "Hypercube.sanity_extraParents_bot",
+        "Hypercube.sanity_f_one",
+        "Hypercube.sanity_f_zero",
+        "Hypercube.sanity_fastChoose",
+        "Hypercube.sanity_hasDownNeighbor_top",
+        "Hypercube.sanity_hasUpNeighbor_top",
+        "Hypercube.sanity_isBlockingVertex_bot",
+        "Hypercube.sanity_meanPsi_bot",
+        "Hypercube.sanity_mem_levelSet_top",
+        "Hypercube.sanity_parentCount_top",
+        "Hypercube.sanity_psi_top",
+        "Hypercube.sanity_recipeCountFast",
+        "Hypercube.sanity_recipeF",
+        "Hypercube.sanity_recipeH",
+        "Hypercube.sanity_recipeHalfKFast",
+        "Hypercube.sanity_sumFilterRange",
+        "Hypercube.sanity_sumWeightedChainAux",
+        "Hypercube.sanity_weightedExtra_two",
+        "Hypercube.sanity_weightsNonnegBool",
+        "Hypercube.sum_psi_nonvacuous",
+        "Hypercube.theorem14_from_cert_nonvacuous"
+      ],
+      "negative": [
+        "Hypercube.sanity_IsValidSpanningSubgraph_bot_one",
+        "Hypercube.sanity_IsValidSpanningSubgraph_top_two",
+        "Hypercube.sanity_Q_not_adj_antipodal",
+        "Hypercube.sanity_allRange_ne",
+        "Hypercube.sanity_antipodalDetour_top_self",
+        "Hypercube.sanity_antipode_ne",
+        "Hypercube.sanity_blockingCount_bot_ne_zero",
+        "Hypercube.sanity_bound1995_four_ne",
+        "Hypercube.sanity_candidateOk_ne",
+        "Hypercube.sanity_capCertOk_six_reject",
+        "Hypercube.sanity_cappedFloorFast_ne",
+        "Hypercube.sanity_distGap_top_ne",
+        "Hypercube.sanity_distSum_top_ne",
+        "Hypercube.sanity_edgeCount_top_ne_darts",
+        "Hypercube.sanity_edgeExcess_bot_ne_edges",
+        "Hypercube.sanity_excessCoveredBool_ne",
+        "Hypercube.sanity_excess_top_ne_degree",
+        "Hypercube.sanity_extraParents_bot_ne",
+        "Hypercube.sanity_f_one_ne_zero",
+        "Hypercube.sanity_fastChoose_ne",
+        "Hypercube.sanity_levelSet_top",
+        "Hypercube.sanity_meanPsi_bot_ne",
+        "Hypercube.sanity_not_hasDownNeighbor_self",
+        "Hypercube.sanity_not_hasUpNeighbor_bot",
+        "Hypercube.sanity_not_isBlockingVertex_antipode",
+        "Hypercube.sanity_not_isBlockingVertex_corner",
+        "Hypercube.sanity_not_isBlockingVertex_top",
+        "Hypercube.sanity_parentCount_top_ne",
+        "Hypercube.sanity_psi_top_ne",
+        "Hypercube.sanity_recipeCountFast_ne",
+        "Hypercube.sanity_recipeF_ne_recipeH",
+        "Hypercube.sanity_recipeH_ne",
+        "Hypercube.sanity_recipeHalfKFast_ne",
+        "Hypercube.sanity_sumFilterRange_ne",
+        "Hypercube.sanity_sumWeightedChainAux_ne",
+        "Hypercube.sanity_weightedExtra_ne_level_zero",
+        "Hypercube.sanity_weightsNonnegBool_ne"
+      ]
+    }
+  },
+  "target": "Hypercube",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "Hypercube/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "5765af4fb7820e1878663cf57e0b344ffed7358698d4ae86938e1ef42d5523ec",
+  "per_file_sha256": {
+    "Hypercube.lean": "6d4b6f491e7926335b7dbdcda9631029ae44dce04eda58930688c96db24bf35b",
+    "Hypercube/Construction.lean": "ffbfdad8e7851cbda8d6470fac089182a47b7284d51d6e8e831a80c5428406fb",
+    "Hypercube/Defs.lean": "d892e20c329bd05d206ce153e63cd62860b6cd9e52f1afb4009f1d4a09efa189",
+    "Hypercube/Sanity.lean": "cf0c3d3e9a901dfbe12443a6244fb58e50785f8943f81b7eb76d92b446789c0a",
+    "Hypercube/Seven.lean": "a0677ad2b8cf5b20e5d7fb05a8d2b5a0f6452960b551e1f3a11bef186e8be316",
+    "Hypercube/SmallCertificates.lean": "dc915e12ff152853b209662fe1b022fd081d2f825c1d6d5c25aee628bf7b83a2",
+    "Hypercube/SmallDims.lean": "17336017e4dd62a82c4a20e17c84fc5c6537c50278940b12800b113d55693b2d",
+    "Hypercube/StrongerBounds.lean": "181703c26d8e08d0d7fed5f1bb929dcd5ff01055dc6ae3a653df679f23fab7ab",
+    "Hypercube/Theorem1.lean": "2cf4bd4f00df4c4c4bf4125b0cfa91d0a14fb33a21c324caf64d140a7da27925",
+    "Hypercube/Verify.lean": "d7d362c450806427de3de87a4544794cb2ede07d182722e786607e6624d848ab"
+  },
+  "inputs_sha256": {
+    "Hypercube/Verify.lean": "d7d362c450806427de3de87a4544794cb2ede07d182722e786607e6624d848ab",
+    "Hypercube.lean": "6d4b6f491e7926335b7dbdcda9631029ae44dce04eda58930688c96db24bf35b",
+    "Hypercube/Construction.lean": "ffbfdad8e7851cbda8d6470fac089182a47b7284d51d6e8e831a80c5428406fb",
+    "Hypercube/Defs.lean": "d892e20c329bd05d206ce153e63cd62860b6cd9e52f1afb4009f1d4a09efa189",
+    "Hypercube/Seven.lean": "a0677ad2b8cf5b20e5d7fb05a8d2b5a0f6452960b551e1f3a11bef186e8be316",
+    "Hypercube/SmallCertificates.lean": "dc915e12ff152853b209662fe1b022fd081d2f825c1d6d5c25aee628bf7b83a2",
+    "Hypercube/SmallDims.lean": "17336017e4dd62a82c4a20e17c84fc5c6537c50278940b12800b113d55693b2d",
+    "Hypercube/StrongerBounds.lean": "181703c26d8e08d0d7fed5f1bb929dcd5ff01055dc6ae3a653df679f23fab7ab",
+    "Hypercube/Theorem1.lean": "2cf4bd4f00df4c4c4bf4125b0cfa91d0a14fb33a21c324caf64d140a7da27925",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "c3b396d9dfe2dc7438894a958d38945cacc8aee4b9827fff08f285c752d58eee"
+  },
+  "per_file_code_signatures": {
+    "Hypercube.lean": {
+      "code_sha256": "6d6dea5993308924aa7d176193bff8768ffd7422f1aff45ca259fff6c07191b8",
+      "code_lines": 8,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/Construction.lean": {
+      "code_sha256": "0f7268b598c983d77923f936538c18198004d5688a76125d6d4a4d1fe6612e8b",
+      "code_lines": 662,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          640,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/Defs.lean": {
+      "code_sha256": "cd845013ddbc94252e35802c43dc6f0094e9a7fc9bbb8e2a7def46be1116bd60",
+      "code_lines": 1071,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "mod_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "mod_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "mod_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          349,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          353,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ],
+        [
+          646,
+          false,
+          "decl_doc"
+        ],
+        [
+          698,
+          false,
+          "decl_doc"
+        ],
+        [
+          718,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          930,
+          false,
+          "decl_doc"
+        ],
+        [
+          1042,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/Sanity.lean": {
+      "code_sha256": "676b1fc8730ca644a400d7ed93ba902b1a4adce6dbde6c8e4a7811996947c211",
+      "code_lines": 290,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "mod_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/Seven.lean": {
+      "code_sha256": "ebda2d6c8782f0790ef829c7a73fc2ced4643bac5526df8fcad050724078ee0e",
+      "code_lines": 52,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/SmallCertificates.lean": {
+      "code_sha256": "f35a1a46fc98d8de2d0edb199fc3c4dbc33902da1e0d81c5d1b9c91a855f412e",
+      "code_lines": 15,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/SmallDims.lean": {
+      "code_sha256": "07fa285483ea005c2fcadb24dda4b498b4c07b09e75acf1205f8de123f48140d",
+      "code_lines": 1522,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          73,
+          false,
+          "mod_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          808,
+          false,
+          "decl_doc"
+        ],
+        [
+          816,
+          false,
+          "decl_doc"
+        ],
+        [
+          818,
+          false,
+          "mod_doc"
+        ],
+        [
+          818,
+          false,
+          "decl_doc"
+        ],
+        [
+          893,
+          false,
+          "decl_doc"
+        ],
+        [
+          972,
+          false,
+          "decl_doc"
+        ],
+        [
+          1511,
+          false,
+          "decl_doc"
+        ],
+        [
+          1519,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/StrongerBounds.lean": {
+      "code_sha256": "575577d950b02c7eb51251e191deb3598ef9382075c5123d681b1e192a2ec2d4",
+      "code_lines": 2663,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ],
+        [
+          401,
+          false,
+          "mod_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          407,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ],
+        [
+          628,
+          false,
+          "mod_doc"
+        ],
+        [
+          629,
+          false,
+          "decl_doc"
+        ],
+        [
+          640,
+          false,
+          "decl_doc"
+        ],
+        [
+          649,
+          false,
+          "decl_doc"
+        ],
+        [
+          651,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
+          false,
+          "decl_doc"
+        ],
+        [
+          729,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ],
+        [
+          767,
+          false,
+          "decl_doc"
+        ],
+        [
+          791,
+          false,
+          "decl_doc"
+        ],
+        [
+          818,
+          false,
+          "decl_doc"
+        ],
+        [
+          831,
+          false,
+          "decl_doc"
+        ],
+        [
+          840,
+          false,
+          "decl_doc"
+        ],
+        [
+          878,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          1005,
+          false,
+          "decl_doc"
+        ],
+        [
+          1012,
+          false,
+          "mod_doc"
+        ],
+        [
+          1012,
+          false,
+          "decl_doc"
+        ],
+        [
+          1014,
+          false,
+          "decl_doc"
+        ],
+        [
+          1029,
+          false,
+          "decl_doc"
+        ],
+        [
+          1032,
+          false,
+          "decl_doc"
+        ],
+        [
+          1049,
+          false,
+          "decl_doc"
+        ],
+        [
+          1074,
+          false,
+          "decl_doc"
+        ],
+        [
+          1121,
+          false,
+          "decl_doc"
+        ],
+        [
+          1147,
+          false,
+          "decl_doc"
+        ],
+        [
+          1254,
+          false,
+          "decl_doc"
+        ],
+        [
+          1572,
+          false,
+          "decl_doc"
+        ],
+        [
+          1623,
+          false,
+          "mod_doc"
+        ],
+        [
+          1623,
+          false,
+          "decl_doc"
+        ],
+        [
+          1635,
+          false,
+          "decl_doc"
+        ],
+        [
+          1637,
+          false,
+          "decl_doc"
+        ],
+        [
+          1639,
+          false,
+          "decl_doc"
+        ],
+        [
+          1675,
+          false,
+          "decl_doc"
+        ],
+        [
+          1689,
+          false,
+          "decl_doc"
+        ],
+        [
+          1771,
+          false,
+          "decl_doc"
+        ],
+        [
+          1814,
+          false,
+          "decl_doc"
+        ],
+        [
+          1852,
+          false,
+          "decl_doc"
+        ],
+        [
+          1952,
+          false,
+          "decl_doc"
+        ],
+        [
+          2014,
+          false,
+          "decl_doc"
+        ],
+        [
+          2023,
+          false,
+          "decl_doc"
+        ],
+        [
+          2027,
+          false,
+          "decl_doc"
+        ],
+        [
+          2062,
+          false,
+          "decl_doc"
+        ],
+        [
+          2064,
+          false,
+          "decl_doc"
+        ],
+        [
+          2076,
+          false,
+          "decl_doc"
+        ],
+        [
+          2148,
+          false,
+          "decl_doc"
+        ],
+        [
+          2162,
+          false,
+          "decl_doc"
+        ],
+        [
+          2164,
+          false,
+          "decl_doc"
+        ],
+        [
+          2166,
+          false,
+          "decl_doc"
+        ],
+        [
+          2168,
+          false,
+          "decl_doc"
+        ],
+        [
+          2173,
+          false,
+          "decl_doc"
+        ],
+        [
+          2288,
+          false,
+          "decl_doc"
+        ],
+        [
+          2293,
+          false,
+          "decl_doc"
+        ],
+        [
+          2363,
+          false,
+          "decl_doc"
+        ],
+        [
+          2368,
+          false,
+          "decl_doc"
+        ],
+        [
+          2517,
+          false,
+          "decl_doc"
+        ],
+        [
+          2551,
+          false,
+          "decl_doc"
+        ],
+        [
+          2600,
+          false,
+          "mod_doc"
+        ],
+        [
+          2600,
+          false,
+          "decl_doc"
+        ],
+        [
+          2602,
+          false,
+          "decl_doc"
+        ],
+        [
+          2604,
+          false,
+          "decl_doc"
+        ],
+        [
+          2606,
+          false,
+          "decl_doc"
+        ],
+        [
+          2608,
+          false,
+          "decl_doc"
+        ],
+        [
+          2610,
+          false,
+          "decl_doc"
+        ],
+        [
+          2612,
+          false,
+          "decl_doc"
+        ],
+        [
+          2614,
+          false,
+          "decl_doc"
+        ],
+        [
+          2650,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/Theorem1.lean": {
+      "code_sha256": "69fd75c8ef228a9e532f442b3deb6b77434e7ae6d4fe14a50fe4ab7f97e72fbe",
+      "code_lines": 355,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "Hypercube/Verify.lean": {
+      "code_sha256": "0dafa2fb1e5827beae822c96317cc06e485a5ae44d7218ed123cf63f3a82bbc5",
+      "code_lines": 245,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "c3b396d9dfe2dc7438894a958d38945cacc8aee4b9827fff08f285c752d58eee",
+    "lakefile.toml": "70ebc457cbf1e4627dbd60a313affa70019cdad0c2ca9a29a11c6aca1fc3e57a"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "Hypercube.not_attained_1995_nonvacuous",
+      "Hypercube.sanity_candidateOk",
+      "Hypercube.theorem14_from_cert_nonvacuous",
+      "Hypercube.sanity_f_one",
+      "Hypercube.sanity_recipeCountFast_ne",
+      "Hypercube.sanity_recipeH_ne",
+      "Hypercube.sanity_extraParents_bot_ne",
+      "Hypercube.sanity_not_hasUpNeighbor_bot",
+      "Hypercube.sanity_distSum_top_ne",
+      "Hypercube.sanity_recipeH",
+      "Hypercube.sanity_edgeCount_top",
+      "Hypercube.sanity_edgeExcess_bot_ne_edges",
+      "Hypercube.sanity_IsValidSpanningSubgraph_bot_one",
+      "Hypercube.sanity_excess_top",
+      "Hypercube.sanity_hasDownNeighbor_top",
+      "Hypercube.sanity_fastChoose_ne",
+      "Hypercube.blocking_lower_bound_valid_nonvacuous",
+      "Hypercube.sanity_fastChoose",
+      "Hypercube.sanity_not_hasDownNeighbor_self",
+      "Hypercube.sanity_capCertOk_six",
+      "HypercubeChallenge.theorem14_from_cert_nonvacuous",
+      "Hypercube.sanity_CubeVertex_card",
+      "Hypercube.sanity_parentCount_top_ne",
+      "Hypercube.sanity_allRange_ne",
+      "Hypercube.sanity_levelSet_top",
+      "HypercubeChallenge.f_le_construction_nonvacuous",
+      "Hypercube.sum_psi_nonvacuous",
+      "Hypercube.sanity_psi_top",
+      "Hypercube.sanity_antipode_ne",
+      "Hypercube.sanity_sumWeightedChainAux",
+      "Hypercube.sanity_extraParents_bot",
+      "Hypercube.sanity_sumWeightedChainAux_ne",
+      "Hypercube.sanity_distSum_top",
+      "Hypercube.sanity_antipodalDetour_top",
+      "HypercubeChallenge.blocking_lower_bound_valid_nonvacuous",
+      "Hypercube.sanity_f_one_ne_zero",
+      "Hypercube.sanity_not_isBlockingVertex_antipode",
+      "Hypercube.sanity_hasUpNeighbor_top",
+      "Hypercube.sanity_psi_top_ne",
+      "Hypercube.sanity_antipodalDetour_top_self",
+      "Hypercube.sanity_sumFilterRange_ne",
+      "Hypercube.sanity_IsValidSpanningSubgraph_top_one",
+      "Hypercube.sanity_weightedExtra_two",
+      "HypercubeChallenge.no_valid_q4_nineteen_edges_nonvacuous",
+      "Hypercube.sanity_isBlockingVertex_bot",
+      "Hypercube.sanity_blockingCount_bot_ne_zero",
+      "Hypercube.sanity_cappedFloorFast",
+      "Hypercube.sanity_IsValidSpanningSubgraph_top_two",
+      "HypercubeChallenge.not_attained_1995_nonvacuous",
+      "Hypercube.sanity_allRange",
+      "Hypercube.sanity_distGap_top_ne",
+      "Hypercube.sanity_recipeF_ne_recipeH",
+      "Hypercube.sanity_weightsNonnegBool",
+      "Hypercube.sanity_meanPsi_bot_ne",
+      "Hypercube.sanity_excessCoveredBool",
+      "Hypercube.sanity_edgeExcess_bot",
+      "Hypercube.sanity_sumFilterRange",
+      "HypercubeChallenge.lemma20_antipodal_identity_div2_nonvacuous",
+      "Hypercube.sanity_recipeF",
+      "Hypercube.sanity_cappedFloorFast_ne",
+      "Hypercube.sanity_antipode",
+      "HypercubeChallenge.theorem1_f_lower_bound_nat_nonvacuous",
+      "Hypercube.sanity_Q_not_adj_antipodal",
+      "Hypercube.sanity_weightsNonnegBool_ne",
+      "Hypercube.sanity_recipeHalfKFast",
+      "Hypercube.sanity_Q_one_adj_of_ne",
+      "Hypercube.sanity_edgeCount_top_ne_darts",
+      "Hypercube.sanity_CubeVertex_card_ne_coords",
+      "Hypercube.sanity_distGap_top",
+      "Hypercube.sanity_mem_levelSet_top",
+      "Hypercube.sanity_not_isBlockingVertex_top",
+      "Hypercube.lemma20_antipodal_identity_div2_nonvacuous",
+      "HypercubeChallenge.sum_psi_nonvacuous",
+      "Hypercube.sanity_excessCoveredBool_ne",
+      "Hypercube.f_le_construction_nonvacuous",
+      "Hypercube.sanity_recipeCountFast",
+      "HypercubeChallenge.sanity_Q_valid",
+      "Hypercube.sanity_Q_adj",
+      "Hypercube.sanity_bound1995_four",
+      "HypercubeChallenge.theorem5_asymptotic_three_halves_nonvacuous",
+      "Hypercube.sanity_parentCount_top",
+      "Hypercube.sanity_capCertOk_six_reject",
+      "Hypercube.sanity_candidateOk_ne",
+      "Hypercube.sanity_excess_top_ne_degree",
+      "Hypercube.sanity_recipeHalfKFast_ne",
+      "Hypercube.sanity_meanPsi_bot",
+      "Hypercube.sanity_not_isBlockingVertex_corner",
+      "Hypercube.sanity_bound1995_four_ne",
+      "Hypercube.sanity_f_zero",
+      "Hypercube.sanity_excess_bot",
+      "Hypercube.sanity_weightedExtra_ne_level_zero"
+    ],
+    "nonvacuous_witnesses": 9,
+    "positive_tests": 42,
+    "negative_tests": 37,
+    "errors": []
+  },
+  "solution_audited_challenge_theorems": {
+    "HypercubeChallenge.f_six_ge_76": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HypercubeChallenge.f_eight_ge_294": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HypercubeChallenge.f_seven_ge_150": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

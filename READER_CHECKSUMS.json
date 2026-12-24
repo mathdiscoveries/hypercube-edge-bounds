@@ -1,0 +1,57 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "7bf5626a70415f52feaea3291244fe2daca92385444824569adea084c99efce3",
+      "source_lines": 71,
+      "reader_sha256": "a8583a8fe33d75534fdafcf54ae70da91d0d69e8639cbbc198e46cd777148b27",
+      "reader_lines": 81,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "Hypercube.lean",
+      "source_sha256": "6d4b6f491e7926335b7dbdcda9631029ae44dce04eda58930688c96db24bf35b",
+      "source_lines": 13,
+      "reader_sha256": "6d4b6f491e7926335b7dbdcda9631029ae44dce04eda58930688c96db24bf35b",
+      "reader_lines": 13,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fef2f00d2e73fe3bb13cba33b383ea5b657a07861207b82a988f426015511972",
+      "dossier_code_sha256": "6d6dea5993308924aa7d176193bff8768ffd7422f1aff45ca259fff6c07191b8",
+      "dossier_doc_slots": []
+    },
+    {
+      "path": "Hypercube/fidelity.json",
+      "source_sha256": "15570b962b3b2a2c02592cf293a4b8c00e32dce5c4edaee5c7a61d84cd27654e",
+      "source_lines": 490,
+      "reader_sha256": "cff79803257fb99bf5ddc2bec82c4022725938cacee3e30f0431342c28b578c3",
+      "reader_lines": 444,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "Hypercube/receipt.json",
+      "source_sha256": "1b697e73ef5c99d868652f97686a006c0607d4ab5176e0d6823a2e99817ba4dd",
+      "source_lines": 4644,
+      "reader_sha256": "b5f05eb95f2c3cb248dbfc32650f69aecef5ec4ddafc0ab098e01e8aee020979",
+      "reader_lines": 4413,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "4c3efa776330bb0b43e60ac6444ca02769067f79f77c42f5d09c4011d7622cd4",
+      "source_lines": 38,
+      "reader_sha256": "578f7109f91de9f9ca06c6c9d804e5758ba6dcd3abbfe54cae853a9b20a29f7e",
+      "reader_lines": 40,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "cea503d306120ef6c248518c2b7023ac7a2967c59a8bbf296edc4d665bf26611",
+      "source_lines": 374,
+      "reader_sha256": "f590956e7ab620ec9f6c1c03fae5709f1bc69905d69df3fd6cb1ca0e886a6c82",
+      "reader_lines": 370,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}
