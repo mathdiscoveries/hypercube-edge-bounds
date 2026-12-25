@@ -1,0 +1,10 @@
+Section 1 Q6 81-edge Python box executed verbatim: 10 lines, 81 edges, all 4096 distances <= 6, matches Lean masks.
+Q3 exhaustive labelled valid counts by size: [(9, 8), (10, 30), (11, 12), (12, 1)]
+Classical 1995 / Bass-Sudborough Table 1 (n=4..8): [18, 35, 69, 137, 272]
+Thin-levels example Q10 (t=112): Delta=36, 2*t*Delta=8064 > 4096=N*mu.
+Q6 certificate (6, 11, 54): floors=[28, 38, 48, 54], 1188 > 768 => f(6) >= 76.
+Q7 three-radius certificate (t=21, P=184): floors=[72, 112, 144, 168, 184], 7680 < 7728 => f(7) >= 150.
+Q8 certificate (8, 37, 554): floors=[134, 226, 314, 398, 478, 554], 40996 > 29184 => f(8) >= 294.
+All 29 antipodal-cap certificates (n=4..32) verified; Table 2 (n=9..32) matches f(9)>=580 .. f(32)>=4454492243.
+Q4 extremal orbit totals verified: 15*384 + 13*192 + 2*32 = 8320 labelled graphs in 30 classes.
+ALL CHECKS PASSED.

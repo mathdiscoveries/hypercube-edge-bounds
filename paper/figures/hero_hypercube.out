@@ -1,0 +1,4 @@
+hero_hypercube.png generated (6.30x1.56 in = 4.04:1, 1:1 print scale, all fonts >= 8.0pt, 300 DPI)
+Q3: 9 edges, diameter 3, deleted edge 100-101 has graph distance 3
+Q4..Q8 savings vs g(n): [(4, 0, 0), (5, 0, 1), (6, 1, 6), (7, 0, 11), (8, 0, 30)]
+n=32 normalized coeffs: 1995=0.4921, Thm1=1.0000, Cert=1.1514, Asymptotic=1.5000
