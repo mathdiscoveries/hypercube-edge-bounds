@@ -7,7 +7,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | `paper/crosscheck/census.cpp` | It has no description | Sections 4, 7 | not run for this page |
 | `paper/crosscheck/run_census.py` | Compile and run the standalone Q4 extremal census (crosscheck/census.cpp). | Sections 4, 7 | not run for this page |
 | `paper/figures/make_figures.py` | Generate crisp 300-DPI body figures for hypercube draft5 in the hughes-article palette. | not named in the text | 24 s |
-| `paper/figures/make_hero.py` | Generate 1:1 print-scale 300-DPI Page-1 Hero Graphic for hypercube draft5. | not named in the text | 4 s |
 | `paper/recompute.py` | Run the printed Section 1 Python box verbatim and verify all hypercube draft6 certificates and tables. | Sections 1, 4, 7 | not run for this page |
 
 ## What rests on a program
