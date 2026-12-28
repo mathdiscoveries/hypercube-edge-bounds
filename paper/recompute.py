@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the printed Section 1 Python box verbatim and verify all hypercube draft6 certificates and tables."""
+"""Run the printed Section 1 Python box verbatim and verify the hypercube draft7 finite certificates, dimension-7 arithmetic, Q_4 totals, 29 Lean triples, and 24 Table 2 pairs."""
 
 # Standard Library
 import argparse
@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parent
-MANUSCRIPT = HERE / 'hughes-hypercube-draft6.tex'
+MANUSCRIPT = HERE / 'hughes-hypercube-draft7.tex'
 LIBRARY = (
     HERE / 'lean' / 'Hypercube' / 'StrongerBounds.lean'
     if (HERE / 'lean' / 'Hypercube' / 'StrongerBounds.lean').is_file()

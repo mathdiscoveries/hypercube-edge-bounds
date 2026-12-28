@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate crisp 300-DPI body figures for hypercube draft5 in the hughes-article palette."""
+"""Generate crisp 300-DPI body figures for hypercube draft7 in the hughes-article palette."""
 
 # Standard Library
 from collections import Counter, deque
