@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Compile and run the standalone Q4 extremal census (crosscheck/census.cpp)."""
+"""Compile and run the standalone Q4 extremal census (crosscheck/census.cpp).
+
+The C++ program enumerates the subgraphs. Its output is kept in census.out:
+
+    python3 run_census.py > census.out
+"""
 
 # Standard Library
 from pathlib import Path

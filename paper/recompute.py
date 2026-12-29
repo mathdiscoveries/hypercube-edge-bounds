@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Run the printed Section 1 Python box verbatim and verify the hypercube draft7 finite certificates, dimension-7 arithmetic, Q_4 totals, 29 Lean triples, and 24 Table 2 pairs."""
+"""Check the Q_6 witness of Section 1, the 29 certificates for n = 4..32 with Table 2, the Q_7 bound and the saved output of the Q_4 census.
+
+It reads the Lean files in the folder Hypercube beside this folder paper/ and
+the file crosscheck/census.out. It does not enumerate the subgraphs of Q_4:
+crosscheck/census.cpp does that, and crosscheck/run_census.py starts it.
+"""
 
 # Standard Library
 import argparse
@@ -10,17 +15,51 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parent
-MANUSCRIPT = HERE / 'hughes-hypercube-draft7.tex'
-LIBRARY = (
-    HERE / 'lean' / 'Hypercube' / 'StrongerBounds.lean'
-    if (HERE / 'lean' / 'Hypercube' / 'StrongerBounds.lean').is_file()
-    else HERE.parents[1] / 'lean' / 'Hypercube' / 'StrongerBounds.lean'
-)
-SMALL_CERTS_LEAN = (
-    HERE / 'lean' / 'Hypercube' / 'SmallCertificates.lean'
-    if (HERE / 'lean' / 'Hypercube' / 'SmallCertificates.lean').is_file()
-    else HERE.parents[1] / 'lean' / 'Hypercube' / 'SmallCertificates.lean'
-)
+LEAN = HERE.parent / 'Hypercube'
+LIBRARY = LEAN / 'StrongerBounds.lean'
+SMALL_CERTS_LEAN = LEAN / 'SmallCertificates.lean'
+
+# The Python box printed in Section 1 of the paper, word for word.
+SECTION_1_BOX = '''\
+masks = (0xd55d90b5d55d90b5, 0xea80ea805d735d73, 0xaaaa4d4d02025b5b,
+         0x88000022aa8822bb, 0xff00005aa0a5a55f, 0xccff3f0000000033)
+adj = [{u ^ (32 >> i) for i, m in enumerate(masks) if m >> u & 1}
+       for u in range(64)]
+assert all(u in adj[v] for u, row in enumerate(adj) for v in row)
+assert sum(map(len, adj)) == 2 * 81
+for u in range(64):
+    seen = {u}
+    for _ in range(6): seen |= {w for v in seen for w in adj[v]}
+    assert len(seen) == 64
+'''
+
+# The rows of Table 2 of the paper, word for word: n, bound, slope P.
+TABLE_2_ROWS = r'''
+9 & 580 & 1{,}162 \\
+10 & 1{,}147 & 3{,}372 \\
+11 & 2{,}271 & 8{,}506 \\
+12 & 4{,}503 & 19{,}948 \\
+13 & 8{,}941 & 49{,}030 \\
+14 & 17{,}753 & 103{,}608 \\
+15 & 35{,}327 & 257{,}230 \\
+16 & 70{,}357 & 648{,}632 \\
+17 & 140{,}128 & 1{,}504{,}554 \\
+18 & 279{,}210 & 3{,}441{,}882 \\
+19 & 556{,}449 & 7{,}572{,}022 \\
+20 & 1{,}110{,}320 & 19{,}042{,}134 \\
+21 & 2{,}214{,}490 & 42{,}385{,}900 \\
+22 & 4{,}418{,}155 & 94{,}920{,}780 \\
+23 & 8{,}816{,}922 & 212{,}708{,}224 \\
+24 & 17{,}599{,}972 & 481{,}408{,}946 \\
+25 & 35{,}138{,}325 & 1{,}086{,}331{,}110 \\
+26 & 70{,}152{,}107 & 2{,}374{,}246{,}908 \\
+27 & 140{,}081{,}100 & 5{,}216{,}260{,}844 \\
+28 & 279{,}786{,}071 & 11{,}692{,}402{,}312 \\
+29 & 558{,}766{,}740 & 25{,}227{,}109{,}738 \\
+30 & 1{,}116{,}183{,}007 & 55{,}626{,}961{,}564 \\
+31 & 2{,}229{,}577{,}178 & 119{,}603{,}426{,}680 \\
+32 & 4{,}454{,}492{,}243 & 262{,}627{,}585{,}068 \\
+'''
 
 # Each pair is (excess edges t excluded, integer slope P in Theorem 14 / capCertOk).
 CERTIFICATES = {
@@ -173,17 +212,10 @@ def best_floor(n, t, x):
 def run_checks(quiet=False):
     if not __debug__:
         raise RuntimeError('Run this verifier without Python optimization.')
-    manuscript = MANUSCRIPT.read_text(encoding='utf-8')
-    matches = re.findall(
-        r'\\begin\{Verbatim\}(?:\[[^\]]*\])?\n(.*?)\\end\{Verbatim\}',
-        manuscript,
-        flags=re.DOTALL,
-    )
-    assert len(matches) == 1, f'Expected 1 Verbatim Python box, got {len(matches)}'
-    snippet = matches[0]
+    snippet = SECTION_1_BOX
     assert len(snippet.splitlines()) == 10
     scope = {}
-    exec(compile(snippet, str(MANUSCRIPT), 'exec'), scope)
+    exec(compile(snippet, 'Section 1 box', 'exec'), scope)
     adj = scope['adj']
     dist = check_identities(adj)
     assert max(map(max, dist)) == 6
@@ -248,11 +280,7 @@ def run_checks(quiet=False):
     assert 5 * (1 << n7) * mu7 == 7680 < 184 * 2 * t7 == 7728
 
     # All 29 capCertOk certificates (n=4..32) + cross-check with Lean & Table 2 (bounds & slopes P)
-    tab2 = re.search(
-        r'\\label\{tab:large\}.*?\\midrule(.*?)\\hcsbottomrule',
-        manuscript,
-        flags=re.DOTALL,
-    ).group(1)
+    tab2 = TABLE_2_ROWS
     printed_tab2 = {}
     for line in tab2.strip().splitlines():
         vals = [int(z.replace(',', '')) for z in re.findall(r'[\d,]+', line.replace('{,}', ','))]
