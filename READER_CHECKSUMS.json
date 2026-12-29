@@ -680,9 +680,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "bcc912f0eacd5fc45c4d1cfcc75ddc7c2c0bb038c37b21088ebd75140056aa94",
+      "source_sha256": "481b2c511c595f4e242d9559d6ecb12893346faccfed692f256c68e030ea51fe",
       "source_lines": 495,
-      "reader_sha256": "ceade6666bf273ae8ec31084357176562029452c7b749a73d63b4d8421cc8375",
+      "reader_sha256": "d347ba6c34dcb528650bc874258640bc27de79fd02ad70712ad3a8bd58e9f109",
       "reader_lines": 479,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     }

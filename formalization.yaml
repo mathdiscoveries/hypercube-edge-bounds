@@ -146,8 +146,8 @@ sources:
       observation that subgraphs built that way have at least that many edges.
       For n >= 1, f_le_construction (Proposition 4) adapts the upper-bound
       construction as quoted in Nenadov, Sawhney, Sudakov and Wagner,
-      published Section 5 immediately after Question 9 (arXiv:1910.09868,
-      Section 4 immediately after Question 4.1), implementing it in Lean with
+      Question 9 and the text immediately after it (published Section 5;
+      Question 4.1 in arXiv:1910.09868), implementing it in Lean with
       an explicit prefix-sum matching; the original 1996 paper was not read.
       It gives the upper bounds f(4) <= 20 in f_four_eq_twenty and f(5) <= 40
       in f_five_bounds. For n >= 1 and a valid spanning subgraph G of Q_n with
