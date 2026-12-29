@@ -240,6 +240,65 @@ sources:
       Section 1.2 (p. 2961, read in full) surveys Graham and Harary (1992) and
       the two-sided bounds of Bouabdallah, Delorme and Djelloul (1995), both
       now verified directly from their full texts.
+  - title: "Note on minimally $k$-rainbow connected graphs"
+    authors:
+      - "Hengzhe Li"
+      - "Xueliang Li"
+      - "Yuefang Sun"
+      - "Yan Zhao"
+    id: "arXiv:1203.3030"
+    type: paper
+    location: "https://arxiv.org/abs/1203.3030"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On the minimum number of edges of two-connected graphs with given diameter"
+    authors:
+      - "A. Jarry"
+      - "A. Laugier"
+    id: "doi:10.1016/j.disc.2011.11.017"
+    type: paper
+    location: "https://doi.org/10.1016/j.disc.2011.11.017"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Edges deletion problem of hypercube graphs for some n"
+    authors:
+      - "Anwar N. Jasim"
+      - "Alaa A. Najim"
+    id: "doi:10.1142/s1793830924500459"
+    type: paper
+    location: "https://doi.org/10.1142/s1793830924500459"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On radially extremal graphs and digraphs, a survey"
+    authors:
+      - "Ferdinand Gliviak"
+    id: "doi:10.21136/mb.2000.125959"
+    type: paper
+    location: "https://doi.org/10.21136/mb.2000.125959"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Increasing distances in graphs"
+    authors:
+      - "Stefan Krause"
+    id: "doi:10.24355/dbbs.084-200605170200-19"
+    type: paper
+    location: "https://doi.org/10.24355/dbbs.084-200605170200-19"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Doctoral dissertation; background prior-work reference surfaced in litsearch."
+  - title: "On extreme biconnected graphs with specified diameter"
+    authors:
+      - "D. L. Belotserkovsky"
+    id: "https://www.mathnet.ru/eng/da1390"
+    type: paper
+    location: "https://www.mathnet.ru/eng/da1390"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch. DOI 10.33048/daio.2025.32.815: printed on the paper, not registered yet."
 
 related_formalizations: []
 
