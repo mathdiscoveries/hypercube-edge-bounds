@@ -3,7 +3,7 @@
   "discipline": "pure-math",
   "target": "Hypercube",
   "spec_module": "Challenge",
-  "sources_sha256": "5765af4fb7820e1878663cf57e0b344ffed7358698d4ae86938e1ef42d5523ec",
+  "sources_sha256": "4692f68da5603de7d4d4ee958bff8cbad4abb0b5f2737f80720ec63c11d5dd2a",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": "Statement fidelity of the 16 compared theorems and 35 definitions of Challenge.lean against the informal claim ledger exact, 0 weaker.",
@@ -440,5 +440,6 @@
       "justification": "For every n ≥ 2 and every valid G on the n-cube, t = |E(G)| − 2^n is the unique solution to |E(G)| = 2^n + t. Summing x_w δ(w) + 2M(w) over all 2^n roots gives 2^n((n − 1)t − (2^n − 2n)) in ℤ. For Q₂ every x_w, M(w) and t vanishes.",
       "blocking": false
     }
-  ]
+  ],
+  "shipped_source_files": 10
 }

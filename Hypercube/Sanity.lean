@@ -101,10 +101,10 @@ end NonVacuityWitnesses
 end HypercubeChallenge
 
 /-!
-The definition tests below live in `namespace Hypercube`, so they test the
-library definitions that `Solution.lean` proves equal (by `rfl`) to the
-`Challenge` definitions; the statement-fidelity gate checks Sanity against
-the library through those bridges.
+The tests below use the library definitions in `namespace Hypercube`.
+`Solution.lean` relates these to the definitions in `HypercubeChallenge`.
+For example, `f_eq` uses `rfl`, while `fastChoose_eq` and `allRange_eq`
+use recursion and `capCertOk_eq` uses auxiliary equalities.
 -/
 
 namespace Hypercube
@@ -248,7 +248,7 @@ theorem sanity_distSum_top (w : CubeVertex 2) :
   simp only [distSum, SimpleGraph.dist_top]
   decide
 
-/-- The average-distance baseline at `n = 2` is `2 * 2 = 4`, so the gap is `3 - 4`. -/
+/-- The Hamming distances from the root in the 2-cube sum to `4`, so the gap here is `3 - 4`. -/
 theorem sanity_distGap_top (w : CubeVertex 2) :
     distGap (⊤ : SimpleGraph (CubeVertex 2)) w = -1 := by
   rw [distGap, sanity_distSum_top]
@@ -264,7 +264,7 @@ theorem sanity_mem_levelSet_top {u v : CubeVertex 2} (h : v ≠ u) :
     u ∈ levelSet (⊤ : SimpleGraph (CubeVertex 2)) v 1 := by
   simp [levelSet, SimpleGraph.dist_top, h]
 
-/-- In the empty graph the two vertices other than `r` and its antipode are blocking. -/
+/-- In the empty graph, `(1,0)` is blocking relative to `(0,0)`. -/
 theorem sanity_isBlockingVertex_bot :
     isBlockingVertex (⊥ : SimpleGraph (CubeVertex 2)) ![false, false] ![true, false] := by
   refine ⟨by decide, by decide, ?_⟩
@@ -330,7 +330,7 @@ theorem sanity_excess_top_ne_degree (u : CubeVertex 2) :
     excess (⊤ : SimpleGraph (CubeVertex 2)) u ≠ 3 := by
   rw [sanity_excess_top]; decide
 
-/-- The distance sum is over the three other vertices, not all four. -/
+/-- All four vertices enter the sum, with the root contributing zero. -/
 theorem sanity_distSum_top_ne (w : CubeVertex 2) :
     distSum (⊤ : SimpleGraph (CubeVertex 2)) w ≠ 4 := by
   rw [sanity_distSum_top]; decide
@@ -476,7 +476,7 @@ theorem sanity_cappedFloorFast_ne : cappedFloorFast 6 (recipeH 6) 0 1 11 ≠ 28 
 /-- The weights at `α = 2`, `x = 1` are all nonnegative. -/
 theorem sanity_weightsNonnegBool : weightsNonnegBool 6 (recipeH 6) 2 1 = true := by decide
 
-/-- At `x = 0` one weight is negative. -/
+/-- At `x = 0` the weights fail the joint nonnegativity test. -/
 theorem sanity_weightsNonnegBool_ne : weightsNonnegBool 6 (recipeH 6) 2 0 ≠ true := by decide
 
 /-- The candidate `α = 2` covers excess `1` at `(t3, P) = (11, 54)`. -/

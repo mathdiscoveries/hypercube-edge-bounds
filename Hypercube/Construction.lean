@@ -285,8 +285,8 @@ theorem y_at_firstMin_sub_one_eq_true {n : ℕ} (y : CubeVertex n) (hy : minPref
   · rw [hval] at hstep; simp at hstep; omega
   · rfl
 
-/-- Canonical downward parent of `y` in the symmetric-chain construction:
-uses `firstMin y - 1` when `minPrefix y < 0`, else flips the first `true` coordinate. -/
+/-- The downward parent flips coordinate `firstMin y - 1` if `minPrefix y < 0`.
+Otherwise it flips the first `true` coordinate if present and fixes the all-false vertex. -/
 def parentVertex {n : ℕ} (y : CubeVertex n) : CubeVertex n :=
   if hy : minPrefix y < 0 then
     flipAt ⟨firstMin y - 1, by

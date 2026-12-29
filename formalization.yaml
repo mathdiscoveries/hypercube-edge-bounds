@@ -4,19 +4,19 @@ version: "v0.4"
 project:
   name: "Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube"
   description: >-
-    For the n-cube Q_n, let f(n) be the minimum number of edges of a spanning
-    subgraph of diameter n. This Lean 4 + Mathlib formalization proves
-    f(n) >= 2^n + ceil((2^n - 2n)/(n - 1)) for n >= 2, a strict improvement
-    over the 1995 lower bound for n >= 4, an asymptotic coefficient 3/2 on the
-    scale 2^n/(n - 1), the upper bound f(n) <= 2^n + C(n, floor(n/2)) - 2,
-    vertex-potential and antipodal conservation laws, a blocking-vertex lower
-    bound, f(4) = 20, 39 <= f(5) <= 40, 76 <= f(6) <= 81, f(7) >= 150,
-    f(8) >= 294, and certified lower bounds for 17 <= n <= 32. Of the companion
-    paper's 14 main results, 13 are compared in Lean in full and 1 in part
-    (Proposition 14: no valid 19-edge subgraph of Q_4; its count of 20-edge
-    graphs is external). Generated and checked by AI systems. No human
-    mathematician has yet refereed the proof. Companion write-up and
-    prior-work search log:
+    For the n-cube Q_n, let f(n) be the minimum edge count of a diameter-n
+    spanning subgraph. This Lean 4 + Mathlib formalization proves
+    f(n) >= 2^n + ceil((2^n - 2n)/(n - 1)) for n >= 2, strict improvement
+    over the 1995 lower bound for n >= 4, liminf (f(n) - 2^n)(n - 1)/2^n >=
+    3/2, f(n) <= 2^n + C(n, floor(n/2)) - 2 for n >= 1, vertex-potential and
+    antipodal conservation laws, a blocking-vertex lower bound, f(4) = 20,
+    39 <= f(5) <= 40, 76 <= f(6) <= 81, f(7) >= 150, f(8) >= 294, and
+    certified lower bounds for 17 <= n <= 32. Of the companion paper's 14 main
+    results, 12 are compared in full, Proposition 10 as the numerical bound
+    f(6) <= 81 (named 81-edge witness verified separately in the library), and
+    Proposition 14 in part (no valid 19-edge subgraph of Q_4; 20-edge count
+    external). Generated and checked by AI systems. No human mathematician has
+    yet refereed the proof. Companion write-up and prior-work search log:
     https://mathdiscoveries.org/results/hypercube-edge-bounds
   authors:
     - "Tyler B. Hughes"
@@ -40,7 +40,9 @@ sources:
     note: >-
       The companion paper. It states and proves in writing every compared
       statement of this package (Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5,
-      Propositions 4, 7, 8, 10, 12, 13, and the 19-edge impossibility half of
+      Propositions 4, 7, 8, 12, 13, the numerical upper bound f(6) <= 81 of
+      Proposition 10 with the named 81-edge witness verified separately in
+      Hypercube/StrongerBounds.lean, and the 19-edge impossibility half of
       Proposition 14), and the Lean work formalizes them; the formalization
       presents no result that the paper does not. The finite certificates
       behind f(6) >= 76 and f(8) >= 294 (Proposition 12), the three-radius
@@ -49,11 +51,10 @@ sources:
       the Lean kernel. Logged searches across the 1992-2024 literature and a
       5-query Google Scholar sweep (2026-11-22) did not turn up a stronger
       lower bound on f(n). Graham and Harary (1992) and Bouabdallah,
-      Delorme and Djelloul (1995) have been read in full; the 1990
-      LRI Orsay report (No. 538), Djelloul's 1993 thesis, and the paywalled
-      full text of Erdős, Hamburger, Pippert and Weakley (1996) remain unread,
-      so no priority is claimed over them. AI systems built and
-      directed by Tyler B. Hughes generated and checked this work. No human
+      Delorme and Djelloul (1995) have been read in full; Greene and Kleitman
+      (1976), the 1990 LRI Orsay report (No. 538), Djelloul's 1993 thesis, and
+      the paywalled full text of Erdős, Hamburger, Pippert and Weakley (1996)
+      remain unread, so no priority is claimed over them. Generated and checked by AI systems. No human
       mathematician has yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/hypercube-edge-bounds.
   - title: "Changing and unchanging the diameter of a hypercube"
@@ -63,7 +64,7 @@ sources:
     id: "https://doi.org/10.1016/0166-218X(92)90137-Y"
     type: paper
     location: "Discrete Applied Mathematics 37/38 (1992), 265-274"
-    relationship: independently-proves
+    relationship: adapts
     note: >-
       Read in full (pp. 265-274). Introduces the
       diameter-preserving edge-deletion problem un^-(Q_n) and defines q_n as
@@ -72,10 +73,12 @@ sources:
       and diameter n (Theorem 1, eqs. (7)-(8)). Section 5 (Theorem 2, eq. (10),
       pp. 272-273) combines Dilworth's and Sperner's theorems (Theorems A and
       B, eq. (9)) to decompose Q_n into C(n, floor(n/2)) chains and prove
-      q_n <= 2^n + C(n, floor(n/2)) - 2, independently proving the upper bound
-      compared here as f_le_construction (Proposition 4) and its instances
+      q_n <= 2^n + C(n, floor(n/2)) - 2. For n >= 1, Proposition 4
+      (f_le_construction) and its small-dimensional upper-bound instances
       f(4) <= 20 (upper half of f_four_eq_twenty) and f(5) <= 40 (upper half
-      of f_five_bounds). Section 5 (p. 273) also derives the minimum-degree
+      of f_five_bounds) adapt this construction as grahamConstruction n in
+      Hypercube/Construction.lean, implementing it with explicit prefix-sum
+      (Greene-Kleitman) matchings between consecutive Hamming layers. Section 5 (p. 273) also derives the minimum-degree
       lower bound from delta(H) >= 2 (eq. (12), printed as q(H) > 2^n),
       Corollary 3 (lim q_n / (n*2^(n-1)) = 0), and Niall Graham's conjecture
       that (10) is exact, which f_six_le_81 refutes at n = 6. Full-text
@@ -126,12 +129,14 @@ sources:
     id: "https://doi.org/10.1002/(SICI)1097-0118(199610)23:2<119::AID-JGT3>3.0.CO;2-W"
     type: paper
     location: "Journal of Graph Theory 23(2) (1996), 119-128"
-    relationship: background
+    relationship: adapts
     note: >-
-      Paywalled (Wiley) and not read; known here from its published review (F.
-      Plastria, Zbl 0857.05027) and from Nenadov, Sawhney, Sudakov and Wagner
-      (2019, Sections 1 and 4) and Charton, Ellenberg, Wagner and Williamson
-      (2024, Section 3.3), which were read there. The review reports bounds
+      Paywalled (Wiley) and original not read; known here from its published
+      review (F. Plastria, Zbl 0857.05027), from Nenadov, Sawhney, Sudakov and
+      Wagner (Electron. J. Combin. 27(3) (2020), P3.3, Section 5 immediately
+      after Question 9; preprint arXiv:1910.09868, Section 4 immediately after
+      Question 4.1), and from Charton, Ellenberg, Wagner and Williamson (2024,
+      Section 3.3), which were read directly. The review reports bounds
       for a different quantity, the fewest edges of a subgraph that keeps
       every distance within 2 of its value in Q_n; it does not mention
       subgraphs of diameter n. Nenadov et al. credit this paper with the
@@ -139,10 +144,16 @@ sources:
       with 2^n + C(n, floor(n/2)) - 2 edges. Charton et al. credit both to
       this paper, Graham-Harary (1992) and BDD (1995) together, along with the
       observation that subgraphs built that way have at least that many edges.
-      The construction is compared here as f_le_construction, giving the upper
-      halves f(4) <= 20 of f_four_eq_twenty and f(5) <= 40 of f_five_bounds,
-      and the observation is the beta_r(G) = 0 case of
-      blocking_lower_bound_valid. That case is not proved in Graham-Harary
+      For n >= 1, f_le_construction (Proposition 4) adapts the upper-bound
+      construction as quoted in Nenadov, Sawhney, Sudakov and Wagner,
+      published Section 5 immediately after Question 9 (arXiv:1910.09868,
+      Section 4 immediately after Question 4.1), implementing it in Lean with
+      an explicit prefix-sum matching; the original 1996 paper was not read.
+      It gives the upper bounds f(4) <= 20 in f_four_eq_twenty and f(5) <= 40
+      in f_five_bounds. For n >= 1 and a valid spanning subgraph G of Q_n with
+      decidable adjacency, blocking_lower_bound_valid extends the joint
+      observation from beta_r(G) = 0 to arbitrary blocking counts at any
+      corner r. The beta_r(G) = 0 case is not proved in Graham-Harary
       (1992) or BDD (1995), both of which were read from start to finish, so
       an earlier proof may be in this paper. No priority is claimed over it.
   - title: "Bounded Degree Spanners of the Hypercube"
@@ -154,13 +165,23 @@ sources:
     id: "https://arxiv.org/abs/1910.09868"
     type: paper
     location: "Electron. J. Combin. 27(3) (2020), P3.3; https://doi.org/10.37236/9074; arXiv:1910.09868"
-    relationship: independently-proves
+    relationship: adapts
     note: >-
-      Section 4 proves an Omega(2^n / n) lower bound on f(n) - 2^n (read in
-      full). The compared theorems independently give a bound of this order:
-      theorem1_f_lower_bound_nat for every n >= 2, and
+      Published Section 5 immediately after Question 9 (arXiv:1910.09868,
+      Section 4 immediately after Question 4.1; read directly) relays the
+      unread Erdős, Hamburger, Pippert and Weakley (1996) construction of a
+      diameter-n spanning subgraph of Q_n with 2^n + C(n, floor(n/2)) - 2
+      edges, which Proposition 4 (f_le_construction) adapts via an explicit
+      prefix-sum matching (giving also f(4) <= 20 in f_four_eq_twenty and
+      f(5) <= 40 in f_five_bounds). Published Section 5, Proposition 10
+      (arXiv:1910.09868, Section 4, Proposition 4.2; read in full) proves the
+      2019 Omega(2^n / n) lower-bound benchmark on f(n) - 2^n; the compared
+      theorems independently give bounds of this order that improve the
+      benchmark for all n >= 4 (theorem1_f_lower_bound_nat for every n >= 2,
+      with strict improvement over the 1995 and 2019 bounds for n >= 4 via
+      not_attained_1995 and Hypercube.bound2019_lt_f, and
       theorem5_asymptotic_three_halves, which raises the coefficient to a lim
-      inf of at least 3/2 on the scale 2^n / (n - 1).
+      inf of at least 3/2 on the scale 2^n / (n - 1)).
   - title: "Étude de certains réseaux d'interconnexion : structure et communications"
     authors:
       - "S. Djelloul"
@@ -186,10 +207,36 @@ sources:
     note: >-
       Section 3.3 and Appendix F (read directly) construct an explicit 81-edge
       diameter-6 spanning subgraph of Q_6 beating g(6) = 82; this package
-      formalizes and kernel-verifies that 81-edge witness to prove the
-      compared theorem f_six_le_81 (Proposition 10). Section 3.3 also
-      introduces the "blocking vertex" terminology used in Proposition 7
-      (blocking_lower_bound_valid).
+      formalizes and kernel-verifies that named 81-edge witness
+      (Hypercube.q6_81, q6_81_valid, q6_81_edgeCount in
+      Hypercube/StrongerBounds.lean) and uses it to prove the compared
+      numerical upper bound f_six_le_81 (f(6) <= 81, Proposition 10). Section
+      3.3 also introduces the "blocking vertex" terminology and reports the
+      mathematical observation (attributed there jointly to Erdős et al. 1996,
+      Graham-Harary 1992, and BDD 1995) that a diameter-n spanning subgraph
+      with no blocking vertices (beta_r(G) = 0) has at least
+      2^n + C(n, floor(n/2)) - 2 edges; for n >= 1, a valid spanning subgraph
+      G of Q_n with decidable adjacency, and any corner r, Proposition 7
+      (blocking_lower_bound_valid) extends this zero-blocking observation to
+      arbitrary blocking counts (2^n + C(n, floor(n/2)) - 2 <= edgeCount G +
+      blockingCount G r).
+  - title: "Strong versions of Sperner's theorem"
+    authors:
+      - "Curtis Greene"
+      - "Daniel J. Kleitman"
+    id: "https://doi.org/10.1016/0097-3165(76)90079-0"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series A 20(1) (1976), 80-88"
+    relationship: adapts
+    note: >-
+      Original 1976 paper was not read; standard reference for the
+      parenthesis-matching / prefix-sum symmetric-chain decomposition of the
+      Boolean lattice. For n >= 1, Hypercube/Construction.lean adapts this
+      prefix-sum matching rule between consecutive Hamming layers (prefixSum,
+      minPrefix, upVertex, parentVertex, with a self-contained Lean proof) to
+      construct grahamConstruction n and prove f_le_construction (Proposition
+      4) and its instances f(4) <= 20 (upper half of f_four_eq_twenty) and
+      f(5) <= 40 (upper half of f_five_bounds). No priority is claimed over it.
   - title: "On the set of divisors of a number"
     authors:
       - "N. G. de Bruijn"
@@ -197,11 +244,15 @@ sources:
       - "D. Kruyswijk"
     type: paper
     location: "Nieuw Archief voor Wiskunde (2) 23 (1951), 191-193"
-    relationship: background
+    relationship: independently-proves
     note: >-
-      Theorem 2 (read in full) gives an alternative (symmetric-chain) route to
-      the layer matchings behind f_le_construction (Proposition 4); the Lean
-      proof uses an explicit prefix-sum matching.
+      The symmetric chains of Theorem 2 (read in full) give matchings between
+      consecutive Hamming layers. Lean independently constructs the matchings
+      needed for f_le_construction (Proposition 4) using prefix sums. For
+      vertices of weight less than n/2, parentVertex_upVertex proves that
+      parentVertex is a left inverse of upVertex. The proof uses this identity
+      in exists_up_neighbor and, after taking complements, in
+      exists_down_neighbor.
   - title: "Removing edges from hypercubes to obtain vertex-symmetric networks with small diameter"
     authors:
       - "D. W. Bass"
@@ -303,16 +354,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: >-
-    All 16 compared statements are proved unconditionally in Lean 4 (zero
-    sorry, zero native_decide). This package's comparison covers 13 of the
-    companion paper's 14 main results in full: Theorems 1, 3, 6, 9 and 11,
-    Corollary 2, Lemma 5, and Propositions 4, 7, 8, 10, 12 and 13. Proposition
-    14 is covered in part: no valid subgraph of Q_4 has 19 edges is compared,
-    while its count of 8,320 labelled 20-edge graphs in 30 classes is by
-    external enumeration only. Conjecture 15 is open and not counted. The
-    registered Palomar entry (version 2, commit
-    ec31658) compares 7 of these 16 theorems.
+  scope: "All 16 compared statements are proved unconditionally in Lean 4 (zero sorry, zero native_decide). Of the companion paper's 14 main results, this package's comparison covers 12 in full (Theorems 1, 3, 6, 9 and 11, Corollary 2, Lemma 5, and Propositions 4, 7, 8, 12 and 13), Proposition 10 as the numerical upper bound f(6) <= 81 (with Charton et al.'s named 81-edge witness Hypercube.q6_81, its validity q6_81_valid, and its edge count q6_81_edgeCount kernel-verified separately in Hypercube/StrongerBounds.lean), and Proposition 14 in part (no valid subgraph of Q_4 has 19 edges is compared, while its count of 8,320 labelled 20-edge graphs in 30 classes is by external enumeration only). Conjecture 15 is open and not counted. The registered Palomar entry (version 2, commit ec31658) compares 7 of these 16 theorems. Hypercube/Verify.lean lists the axioms of 243 declarations; 91 theorems in Hypercube/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -321,20 +363,25 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI system pipeline built and directed by Tyler B. Hughes"
+      framework: "AI system pipeline"
       tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks on Solution.lean and the library). The earlier Palomar release (version 2, commit ec31658) underwent Palomar Comparator verification for that revision; independent Palomar Comparator verification for any revised export runs in the Palomar submission pipeline after submission."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build, Hypercube/Verify.lean axiom checks on the 243 listed library declarations in Hypercube, and direct Solution.lean axiom checks in Hypercube/receipt.json for the three wrapper theorems HypercubeChallenge.f_six_ge_76, HypercubeChallenge.f_eight_ge_294, and HypercubeChallenge.f_seven_ge_150). The earlier Palomar release (version 2, commit ec31658) underwent Palomar Comparator verification for that revision; independent Palomar Comparator verification for any revised export runs in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: >-
-    Proposition 14 is compared in part: no_valid_q4_nineteen_edges covers its
-    19-edge impossibility half; the count of 8,320 labelled 20-edge graphs in
-    30 automorphism classes is by external enumeration only. For Proposition 12
+    For Proposition 10, the compared statement f_six_le_81 asserts the
+    numerical upper bound f(6) <= 81; Charton et al.'s named 81-edge witness
+    Hypercube.q6_81, its validity (q6_81_valid), and its edge count
+    (q6_81_edgeCount) are kernel-verified separately in
+    Hypercube/StrongerBounds.lean outside the compared statements. Proposition
+    14 is compared in part: no_valid_q4_nineteen_edges covers its 19-edge
+    impossibility half; the count of 8,320 labelled 20-edge graphs in 30
+    automorphism classes is by external enumeration only. For Proposition 12
     the certificate bridge and its instances f(6) >= 76 and f(8) >= 294 are
     compared; the printed per-excess floors are not separate Lean statements.
     Conjecture 15 is open and not counted.
@@ -372,17 +419,17 @@ alignment:
       lean: "HypercubeChallenge.sum_psi"
       module: "Challenge"
       status: proved
-      note: "Proves sum_w psi(w) = 2^n * ((n - 1) * t - (2^n - 2n))."
+      note: "For n >= 2 and every valid spanning subgraph G of Q_n with t = |E(G)| - 2^n, proves sum_w psi(w) = 2^n * ((n - 1) * t - (2^n - 2n))."
     - source: "Theorem 6: Antipodal pair conservation"
       lean: "HypercubeChallenge.lemma20_antipodal_identity_div2"
       module: "Challenge"
       status: proved
-      note: "Proves M(w) + M(w-bar) + sum_v x_v * (eta_w(v)/2) = mu."
+      note: "For n >= 2, every valid spanning subgraph G of Q_n and every vertex w, proves M(w) + M(w-bar) + sum_v x_v * (eta_w(v)/2) = mu."
     - source: "Proposition 7: Blocking-vertex lower bound"
       lean: "HypercubeChallenge.blocking_lower_bound_valid"
       module: "Challenge"
       status: proved
-      note: "Proves 2^n + C(n, floor(n/2)) - 2 <= edgeCount G + blockingCount G r."
+      note: "For n >= 1, a valid spanning subgraph G of Q_n with decidable adjacency and any corner r, proves 2^n + C(n, floor(n/2)) - 2 <= edgeCount G + blockingCount G r."
     - source: "Proposition 8: Exact fourth-cube minimum f(4) = 20"
       lean: "HypercubeChallenge.f_four_eq_twenty"
       module: "Challenge"
@@ -393,11 +440,11 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Rules out 38 edges in Q_5 and instantiates the classical upper bound."
-    - source: "Proposition 10: Explicit 81-edge Q_6 witness f(6) <= 81"
+    - source: "Proposition 10 (numerical upper bound): f(6) <= 81"
       lean: "HypercubeChallenge.f_six_le_81"
       module: "Challenge"
       status: proved
-      note: "Kernel-verifies Charton et al.'s 81-edge witness beating g(6) = 82."
+      note: "Compares the numerical upper bound f(6) <= 81, proved using Charton et al.'s named 81-edge witness Hypercube.q6_81; the witness itself, its validity (q6_81_valid), its edge count (q6_81_edgeCount), and f(6) < edgeCount (grahamConstruction 6) = 82 (q6_beats_grahamConstruction) are kernel-verified separately in Hypercube/StrongerBounds.lean."
     - source: "Theorem 11: Certified lower bounds for dimensions 17 through 32"
       lean: "HypercubeChallenge.theorem14_bounds_17_to_32"
       module: "Challenge"

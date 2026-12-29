@@ -30,19 +30,24 @@ Formalizes stronger bounds on `f(n)`:
    `q6_81_blocking_every_corner`)**: proves
    `2^n + C(n, ⌊n/2⌋) - 2 ≤ |E(G)| + β_r(G)` for every corner `r` and every spanning subgraph
    `G ≤ Q n` without isolated vertices.
-3. **Global Thin-Levels Cap (Lemma 4 & Theorem 4) and Local Level Cap at `n = 8`
-   (Lemma 6 & Theorem 6: `f_eight_ge_292`)**: exact detour-gap identities,
-   `ψ(w) ≥ 124` at excess vertices of `Q_8`, and `292 ≤ f 8`.
-4. **Asymptotic Second-Term Progression (`bound2019_lt_f`, `bound1995_second_term_lt_half`,
-   `theorem1_second_term_lower`, `theorem5_asymptotic_three_halves`)**: proves the three-rung
-   asymptotic ladder for `(f(n) - 2^n)(n - 1)/2^n`, raising the limit inferior from `1/2`
-   (1995 / 2019 bounds) and `1` (Theorem 1) to **`3/2`** (Theorem 5).
-5. **Parity-Ball, Half-Step, and Antipodal Cap Theory**: Lemma 7 (parity balls), Lemma 17
-   (even/odd distance excess conservation `t` and
-   `t`), Lemma 18 & 19 (half-step `P_k - P_{k-1} ≤ t + 1` and chain `p_k`), Lemma 20 (exact
-   antipodal pair conservation `M(w) + M(w̄) + (1/2) ∑_v x_v η_w(v) = μ`, yielding `0 ≤ M(w) ≤ μ`),
-   Theorem 13 (antipodal-capped recipe floors), and Theorem 14 (`f(9) ≥ 580`, `f(10) ≥ 1147`, ...,
-   `f(32) ≥ 4,454,492,243` across all `24` dimensions `n = 9..32`).
+3. **Thin levels and the local cap in dimension 8.** For a valid spanning subgraph
+   of `Q_8`, `lemma6_psi_ge_124` gives `ψ(w) ≥ 124` at every vertex `w` with
+   `excess G w ≥ 1`. The theorem `f_eight_ge_292` gives `292 ≤ f 8`.
+4. **Asymptotic lower bound.** For `n ≥ 2`, the quantity `(b - 2^n)(n - 1)/2^n`
+   is below `1/2` for either the 1995 or the 2019 bound `b` and at least
+   `1 - 2n/2^n` for the bound in Theorem 1. For every positive rational `ε`,
+   `theorem5_asymptotic_three_halves` gives `(f(n) - 2^n)(n - 1)/2^n ≥ 3/2 - ε`
+   for all sufficiently large `n`. Thus the limit inferior is at least `3/2`.
+5. **Parity balls, half steps and antipodal caps.** For a connected spanning subgraph
+   of `Q_n` with `n ≥ 1`, each distance parity class about any root has total excess `t`.
+   For a valid spanning subgraph with `n ≥ 2` and any root `w`, Lemma 18 gives
+   `P_k(w) - P_{k-1}(w) ≤ t + 1` for `1 ≤ k ≤ n`, and Lemma 19 gives `p_k ≤ pg_k(w)`
+   for `0 ≤ k ≤ n`. Under the same graph and dimension assumptions, Lemma 20 gives
+   `M(w) + M(w̄) + ∑_v x_v (η_w(v)/2) = μ` and hence `0 ≤ M(w) ≤ μ`.
+   For valid graphs with `n ≥ 4`, Theorem 13 bounds `ψ(w)` from below by the capped
+   floor for a valid recipe and a nonnegative integer multiplier whose weights at
+   `w` are nonnegative for `2 ≤ k ≤ n - 2`. The certificates give lower bounds
+   in all 24 dimensions from `f 9 ≥ 580` through `f 32 ≥ 4454492243`.
 -/
 
 @[expose] public section
@@ -764,7 +769,7 @@ theorem psi_nonneg {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   have h2 := weightedExtra_nonneg hc w
   linarith
 
-/-- Global conservation identity:
+/-- For every valid spanning subgraph of `Q n` with `n ≥ 2`, the global conservation law is
 `∑_w ψ(w) = 2^n ((n - 1) t - (2^n - 2n))`. -/
 theorem sum_psi {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     (hn : 2 ≤ n) (hV : IsValidSpanningSubgraph n G) :
@@ -1455,7 +1460,8 @@ private theorem arith_prog_sum_sq_lower {A s : ℤ} (j0 : ℕ) (hA : 0 ≤ A) (h
       have hj_nn : 0 ≤ (j0 : ℤ) := Nat.cast_nonneg j0
       nlinarith
 
-/-- Quadratic lower bound on `2 s Δ(n, s)` at cut index `j0` (`2 * j0 < n`). -/
+/-- Quadratic lower bound on `2 s Δ(n, s)` for `s ≥ 1`, `2 * j0 < n`
+and `A = 2^n - 2 B(n,j0) - (n - 1 - 2 j0)s ≥ 0`. -/
 theorem ballCapDelta_lower_of_j0 {n s j0 : ℕ} (hs : 1 ≤ s) (hj : 2 * j0 < n)
     (hA : 0 ≤ (2 : ℤ) ^ n - 2 * (hammingBallSize n j0 : ℤ) -
       ((n - 1 - 2 * j0 : ℕ) : ℤ) * (s : ℤ)) :
@@ -1928,8 +1934,9 @@ theorem parityGap_nonneg {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   have h := lemma7_parityBall_le hG hc w k
   omega
 
-/-- **Lemma 7 (Equality at Top Radii `n - 1` and `n`)**:
-For `n ≥ 1` and `k ∈ {n - 1, n}`, `P_k(w) = Bp(n, k) = 2^(n-1)`, so `pg_k(w) = 0`. -/
+/-- **Lemma 7 (Equality at Top Radii)**
+For a spanning subgraph of `Q n` of diameter `n ≥ 1` and `k ∈ {n - 1, n}`,
+`P_k(w) = Bp(n, k) = 2^(n-1)` and `pg_k(w) = 0`. -/
 theorem lemma7_parityBall_eq_top {n : ℕ} (hn : 1 ≤ n) {G : SimpleGraph (CubeVertex n)}
     (hG : G ≤ Q n) (hD : G.ediam = (n : ℕ∞)) (w : CubeVertex n) {k : ℕ}
     (hk : k = n - 1 ∨ k = n) :
@@ -2016,8 +2023,8 @@ theorem ballGap_eq_parityGap_add {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   push_cast
   ring
 
-/-- Parity-gap decomposition of `δ(w)`:
-`δ(w) = 2 (n - 2 - x_w) + 2 ∑_{k=2}^{n-2} pg_k(w)` for `n ≥ 3`. -/
+/-- For a spanning subgraph of `Q n` of diameter `n ≥ 3`, the parity gaps give
+`δ(w) = 2 (n - 2 - x_w) + 2 ∑_{k=2}^{n-2} pg_k(w)`. -/
 theorem distGap_eq_sum_parityGap {n : ℕ} (hn : 3 ≤ n) {G : SimpleGraph (CubeVertex n)}
     (hG : G ≤ Q n) (hD : G.ediam = (n : ℕ∞)) (w : CubeVertex n) :
     distGap G w =
@@ -2278,8 +2285,9 @@ theorem hammingParityBall_sub {n : ℕ} (hn : 1 ≤ n) :
     push_cast
     linarith
 
-/-- **Lemma 18 (Parity-Gap Half-Step)**:
-For `n ≥ 2` and `1 ≤ k ≤ n`, `pg_k(w) - pg_{k-1}(w) ≥ C(n - 1, k) - (t + 1)`. -/
+/-- **Lemma 18 (Parity-Gap Half-Step)**
+For every valid spanning subgraph of `Q n` with `n ≥ 2` and `1 ≤ k ≤ n`,
+`pg_k(w) - pg_{k-1}(w) ≥ C(n - 1, k) - (t + 1)`. -/
 theorem lemma18_parityGap_step {n : ℕ} (hn : 2 ≤ n) {G : SimpleGraph (CubeVertex n)}
     (hV : IsValidSpanningSubgraph n G) (w : CubeVertex n) {k : ℕ} (hk1 : 1 ≤ k) (hkn : k ≤ n) :
     ((n - 1).choose k : ℤ) - (edgeExcess G + 1) ≤ parityGap G w k - parityGap G w (k - 1) := by
@@ -2336,7 +2344,8 @@ theorem halfStepChain_antitone_t (n : ℕ) (x : ℤ) {t1 t2 : ℤ} (ht : t1 ≤ 
       simp only [halfStepChain]
       exact max_le_max le_rfl (by linarith)
 
-/-- `μ = (n - 1) t - (2^n - 2n)`: mean value of `ψ` across the `2^n` vertices. -/
+/-- `μ = (n - 1) t - (2^n - 2n)`. For valid spanning subgraphs of `Q n` with
+`n ≥ 2`, `sum_psi` identifies this value with the mean of `ψ` over all vertices. -/
 def meanPsi (n : ℕ) (G : SimpleGraph (CubeVertex n)) : ℤ :=
   ((n : ℤ) - 1) * edgeExcess G - ((2 : ℤ) ^ n - 2 * (n : ℤ))
 
@@ -2463,7 +2472,8 @@ def IsValidRecipe (n : ℕ) (κ : ℕ → ℕ) : Prop :=
 def recipeCount (n : ℕ) (κ : ℕ → ℕ) (k : ℕ) : ℤ :=
   ((rSetPos n).filter fun m => κ m = k).card
 
-/-- `K / 2`: constant term of `M(w)` under recipe `κ` at excess `x`. -/
+/-- `K / 2` is the constant term in the recipe lower bound for `M(w)` at excess `x`.
+The bound applies to valid spanning subgraphs with `n ≥ 4` and a valid recipe `κ`. -/
 def recipeHalfK (n : ℕ) (κ : ℕ → ℕ) (x : ℤ) : ℤ :=
   (if n % 2 = 0 then x else 0) +
     (∑ m ∈ rSetPos n, ((fastChoose n (κ m) : ℤ) - 2)) +

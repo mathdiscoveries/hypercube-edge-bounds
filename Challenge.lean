@@ -23,11 +23,13 @@ This challenge compares all 13 Lean-proved main results of the companion paper
 and 13) together with the Lean 19-edge impossibility half of Proposition 14:
 1. Universal lower bound `2^n + ⌈(2^n - 2n) / (n - 1)⌉ ≤ f n` for `n ≥ 2` (Theorem 1).
 2. Strict improvement over the 1995 bound for `n ≥ 4` (Corollary 2).
-3. Asymptotic `3 / 2` bound for `((f n - 2^n) * (n - 1)) / 2^n` (Theorem 3).
+3. The limit inferior of `((f n - 2^n) * (n - 1)) / 2^n` is at least `3 / 2` (Theorem 3).
 4. Symmetric-chain upper bound `f n ≤ 2^n + C(n, ⌊n/2⌋) - 2` for `n ≥ 1` (Proposition 4).
-5. Global vertex-potential conservation `∑_w ψ(w) = 2^n μ` (Lemma 5).
-6. Antipodal pair conservation `M(w) + M(w̄) + ∑_v x_v (η_w(v)/2) = μ` (Theorem 6).
-7. Blocking-vertex converse `2^n + C(n, ⌊n/2⌋) - 2 ≤ |E(G)| + β_r(G)` (Proposition 7).
+5. For `n ≥ 2` and valid `G`, `∑_w ψ(w) = 2^n μ` (Lemma 5, global vertex-potential conservation).
+6. For `n ≥ 2`, valid `G` and every vertex `w`,
+   `M(w) + M(w̄) + ∑_v x_v (η_w(v)/2) = μ` (Theorem 6, antipodal pair conservation).
+7. For `n ≥ 1`, valid `G` with decidable adjacency and any corner `r`,
+   `2^n + C(n, ⌊n/2⌋) - 2 ≤ |E(G)| + β_r(G)` (Proposition 7, blocking-vertex converse).
 8. Small-dimension bounds `f 4 = 20`, `39 ≤ f 5 ≤ 40`, `f 6 ≤ 81` (Propositions 8, 10; Theorem 9).
 9. Antipodal-cap certificate bridge `capCertOk n t3 P = true → 2^n + t3 + 1 ≤ f n`,
    instances `f 6 ≥ 76`, `f 8 ≥ 294`, three-radius `f 7 ≥ 150`, and `17 ≤ n ≤ 32`

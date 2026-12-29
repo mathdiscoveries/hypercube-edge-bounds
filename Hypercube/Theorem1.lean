@@ -14,12 +14,15 @@ import Mathlib.Tactic.Ring
 # Theorem 1: General Lower Bound, Strict Improvement over the 1995 Lower Bound & Refutation of Bass–Sudborough Table 1
 
 Proves:
-- `level_growth_bound`: `|S_k(v)| ≤ 2 + Y_{k-1}(v)` for `k ≥ 1`.
-- `local_excess_ineq`: `2^(n-1) - n ≤ L(v)` (`L_n`).
+- `level_growth_bound` gives `|S_k(v)| ≤ 2 + Y_{k-1}(v)` for every vertex `v`
+  of a valid spanning subgraph of `Q n` and every `k ≥ 1`.
+- `local_excess_ineq` gives `2^(n-1) - n ≤ L(v)` for every vertex `v`
+  of a valid spanning subgraph of `Q n` with `n ≥ 2`.
 - `hamming_ball_sum_identity`: `∑_{m ∈ R_n} B(n, m) = (n - 1) * 2^(n - 2)` for `n ≥ 2`.
 - `theorem1_lower_bound`: for `n ≥ 2` and any valid spanning subgraph `G` of `Q n`,
   `(n - 1) * (|E(G)| - 2^n) ≥ 2^n - 2n`, and in ceiling forms (both `ℕ` and `ℤ`/`ℚ`).
-- `theorem1_f_lower_bound` / `theorem1_f_lower_bound_nat`: `2^n + ⌈(2^n - 2n)/(n - 1)⌉ ≤ f n`.
+- For `n ≥ 2`, `theorem1_f_lower_bound` and `theorem1_f_lower_bound_nat`
+  give `2^n + ⌈(2^n - 2n)/(n - 1)⌉ ≤ f n` in rational and natural number forms.
 - `theorem1_beats_1995`: for every `n ≥ 4`, Theorem 1 strictly exceeds the 1995 lower bound
   `2^n - 1 + ⌈(2^n - 1)/(2n - 1)⌉`.
 - `bass_sudborough_table_refuted`: explicit refutation of Bass–Sudborough (2003) Table 1
@@ -68,7 +71,7 @@ theorem four_mul_le_two_pow {m : ℕ} (hm : 4 ≤ m) : 4 * m ≤ 2 ^ m := by
     rw [pow_succ]
     omega
 
-/-- Step 4 (BFS level growth bound): `|S_k(v)| ≤ 2 + Y_{k-1}(v)` for `k ≥ 1`. -/
+/-- Step 4 controls the growth of successive BFS levels in a valid spanning subgraph. -/
 theorem level_growth_bound {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     (hV : IsValidSpanningSubgraph n G) (v : CubeVertex n) {k : ℕ} (hk : 1 ≤ k) :
     ((levelSet G v k).card : ℤ) ≤ 2 + ballExcess G v (k - 1) := by
@@ -80,7 +83,7 @@ theorem level_growth_bound {n : ℕ} {G : SimpleGraph (CubeVertex n)}
   have h2 : 0 ≤ extraParents G v k := extraParents_nonneg hc v hk
   linarith
 
-/-- Step 5 (Local excess inequality `L_n`): `2^(n - 1) - n ≤ L(v)` for every vertex `v`. -/
+/-- Step 5 yields the local excess inequality `L_n` used in the global count. -/
 theorem local_excess_ineq {n : ℕ} {G : SimpleGraph (CubeVertex n)}
     (hn : 2 ≤ n) (hV : IsValidSpanningSubgraph n G) (v : CubeVertex n) :
     (2 : ℤ) ^ (n - 1) - (n : ℤ) ≤ lSum G v := by
