@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 104,
+      "line": 107,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.antipodalDetour",
       "snippet": "(G.dist v w : ℤ) + (G.dist v (antipode w) : ℤ) - (n : ℤ)",
@@ -17,7 +17,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 117,
+      "line": 120,
       "kind": "junk_value_api",
       "declaration": "HypercubeChallenge.blockingCount",
       "api": ".ncard",
@@ -33,7 +33,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 230,
+      "line": 233,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.blocking_lower_bound_valid",
       "snippet": "2 ^ n + n.choose (n / 2) - 2 ≤ edgeCount G + blockingCount G r",
@@ -48,7 +48,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 230,
+      "line": 233,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.blocking_lower_bound_valid",
       "snippet": "2 ^ n + n.choose (n / 2) - 2 ≤ edgeCount G + blockingCount G r",
@@ -62,7 +62,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 94,
+      "line": 97,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.bound1995",
       "snippet": "(2 : ℤ) ^ n - 1 + ⌈((2 : ℚ) ^ n - 1) / (2 * (n : ℚ) - 1)⌉",
@@ -77,7 +77,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 94,
+      "line": 97,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.bound1995",
       "snippet": "(2 : ℤ) ^ n - 1 + ⌈((2 : ℚ) ^ n - 1) / (2 * (n : ℚ) - 1)⌉",
@@ -88,7 +88,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 176,
+      "line": 179,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.candidateOk",
       "snippet": "decide (x * P ≤ ((n : ℤ) - 2) * cappedFloorFast n κ α x t3) &&",
@@ -99,7 +99,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 192,
+      "line": 195,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.capCertOk",
       "snippet": "decide (2 * P < ((n : ℤ) - 2) * (2 : ℤ) ^ n * ((n : ℤ) - 1)) &&",
@@ -113,7 +113,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 162,
+      "line": 165,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.cappedFloorFast",
       "snippet": "2 * x * ((n : ℤ) - 2 - x) + α * recipeHalfKFast n κ x -",
@@ -127,7 +127,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 88,
+      "line": 91,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.distGap",
       "snippet": "distSum G w - (n : ℤ) * 2 ^ (n - 1)",
@@ -141,7 +141,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 91,
+      "line": 94,
       "kind": "junk_value_api",
       "declaration": "HypercubeChallenge.edgeExcess",
       "api": ".ncard",
@@ -157,7 +157,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 91,
+      "line": 94,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.edgeExcess",
       "snippet": "(G.edgeSet.ncard : ℤ) - 2 ^ n",
@@ -168,7 +168,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 70,
+      "line": 73,
       "kind": "junk_value_api",
       "declaration": "HypercubeChallenge.excess",
       "api": ".ncard",
@@ -184,7 +184,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 70,
+      "line": 73,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.excess",
       "snippet": "((G.neighborSet u).ncard : ℤ) - 2",
@@ -195,7 +195,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 78,
+      "line": 81,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.extraParents",
       "snippet": "∑ u ∈ levelSet G v k, ((parentCount G v k u : ℤ) - 1)",
@@ -206,7 +206,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 59,
+      "line": 62,
       "kind": "junk_value_api",
       "declaration": "HypercubeChallenge.f",
       "api": "sInf",
@@ -222,7 +222,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 211,
+      "line": 214,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.f_le_construction",
       "snippet": "f n ≤ 2 ^ n + n.choose (n / 2) - 2",
@@ -237,7 +237,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 211,
+      "line": 214,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.f_le_construction",
       "snippet": "f n ≤ 2 ^ n + n.choose (n / 2) - 2",
@@ -251,7 +251,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 121,
+      "line": 124,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.fastChoose",
       "snippet": "| k + 1 => fastChoose n k * (n - k) / (k + 1)",
@@ -262,7 +262,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 121,
+      "line": 124,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.fastChoose",
       "snippet": "| k + 1 => fastChoose n k * (n - k) / (k + 1)",
@@ -273,7 +273,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 223,
+      "line": 226,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.lemma20_antipodal_identity_div2",
       "snippet": "∑ v : CubeVertex n, excess G v * (antipodalDetour G w v / 2) =",
@@ -288,7 +288,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 100,
+      "line": 103,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.meanPsi",
       "snippet": "((n : ℤ) - 1) * edgeExcess G - ((2 : ℤ) ^ n - 2 * (n : ℤ))",
@@ -299,7 +299,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 255,
+      "line": 258,
       "kind": "junk_value_api",
       "declaration": "HypercubeChallenge.no_valid_q4_nineteen_edges",
       "api": ".ncard",
@@ -315,7 +315,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 74,
+      "line": 77,
       "kind": "junk_value_api",
       "declaration": "HypercubeChallenge.parentCount",
       "api": ".ncard",
@@ -345,7 +345,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 146,
+      "line": 149,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.recipeCountFast",
       "snippet": "sumFilterRange (fun m => decide ((m % 2 = n % 2 ∧ 1 ≤ m) ∧ κ m = k)) (fun _ => 1) (n - 1)",
@@ -359,7 +359,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 125,
+      "line": 128,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.recipeF",
       "snippet": "if m ≤ 1 then 2 else (m - 1) / 2 + 3",
@@ -388,7 +388,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 125,
+      "line": 128,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.recipeF",
       "snippet": "if m ≤ 1 then 2 else (m - 1) / 2 + 3",
@@ -402,7 +402,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 130,
+      "line": 133,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.recipeH",
       "snippet": "let top := (n + 1) / 2",
@@ -431,7 +431,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 134,
+      "line": 137,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.recipeH",
       "snippet": "let m0 := if (top - 1) % 2 = n % 2 then top - 1 else top",
@@ -459,7 +459,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 151,
+      "line": 154,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.recipeHalfKFast",
       "snippet": "(fun m => (fastChoose n (κ m) : ℤ) - 2) (n - 1) +",
@@ -473,7 +473,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 158,
+      "line": 161,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.sumWeightedChainAux",
       "snippet": "let pCur := max 0 (pPrev + (fastChoose (n - 1) k : ℤ) - (t + 1))",
@@ -484,7 +484,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 217,
+      "line": 220,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.sum_psi",
       "snippet": "(2 : ℤ) ^ n * (((n : ℤ) - 1) * edgeExcess G - ((2 : ℤ) ^ n - 2 * (n : ℤ)))",
@@ -495,7 +495,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 198,
+      "line": 201,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.theorem1_f_lower_bound_nat",
       "snippet": "2 ^ n + (2 ^ n - 2 * n + (n - 2)) / (n - 1) ≤ f n",
@@ -510,7 +510,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 198,
+      "line": 201,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.theorem1_f_lower_bound_nat",
       "snippet": "2 ^ n + (2 ^ n - 2 * n + (n - 2)) / (n - 1) ≤ f n",
@@ -524,7 +524,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 207,
+      "line": 210,
       "kind": "division_operator",
       "declaration": "HypercubeChallenge.theorem5_asymptotic_three_halves",
       "snippet": "((3 : ℚ) / 2 - ε) * (2 : ℚ) ^ n ≤ ((f n : ℚ) - (2 : ℚ) ^ n) * ((n : ℚ) - 1)",
@@ -539,7 +539,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 207,
+      "line": 210,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.theorem5_asymptotic_three_halves",
       "snippet": "((3 : ℚ) / 2 - ε) * (2 : ℚ) ^ n ≤ ((f n : ℚ) - (2 : ℚ) ^ n) * ((n : ℚ) - 1)",
@@ -550,7 +550,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 82,
+      "line": 85,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.weightedExtra",
       "snippet": "∑ j ∈ Finset.Ico 2 n, ((n : ℤ) - j) * extraParents G v j",
@@ -561,7 +561,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 171,
+      "line": 174,
       "kind": "nat_truncating_sub",
       "declaration": "HypercubeChallenge.weightsNonnegBool",
       "snippet": "decide (0 ≤ 2 * x + α * (recipeCountFast n κ (k + 2) - recipeCountFast n κ k))",

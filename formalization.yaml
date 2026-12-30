@@ -140,15 +140,17 @@ sources:
       for a different quantity, the fewest edges of a subgraph that keeps
       every distance within 2 of its value in Q_n; it does not mention
       subgraphs of diameter n. Nenadov et al. credit this paper with the
-      question of the fewest edges at diameter n and with the construction
-      with 2^n + C(n, floor(n/2)) - 2 edges. Charton et al. credit both to
-      this paper, Graham-Harary (1992) and BDD (1995) together, along with the
-      observation that subgraphs built that way have at least that many edges.
-      For n >= 1, f_le_construction (Proposition 4) adapts the upper-bound
-      construction as quoted in Nenadov, Sawhney, Sudakov and Wagner,
-      Question 9 and the text immediately after it (published Section 5;
-      Question 4.1 in arXiv:1910.09868), implementing it in Lean with
-      an explicit prefix-sum matching; the original 1996 paper was not read.
+      question of the fewest edges at diameter n and with the observation that
+      there is a diameter-n spanning subgraph of Q_n with
+      2^n + C(n, floor(n/2)) - 2 edges. Charton et al. credit both to this
+      paper, Graham-Harary (1992) and BDD (1995) together, along with the
+      observation that a diameter-n spanning subgraph with no blocking vertices
+      has at least that many edges. For n >= 1, f_le_construction
+      (Proposition 4) proves this upper-bound result as quoted in Nenadov,
+      Sawhney, Sudakov and Wagner, text immediately after Question 9 of
+      published Section 5 (arXiv:1910.09868, Section 4 immediately after
+      Question 4.1), with the package's own explicit prefix-sum construction
+      (grahamConstruction n); the original 1996 paper was not read.
       It gives the upper bounds f(4) <= 20 in f_four_eq_twenty and f(5) <= 40
       in f_five_bounds. For n >= 1 and a valid spanning subgraph G of Q_n with
       decidable adjacency, blocking_lower_bound_valid extends the joint
@@ -169,11 +171,14 @@ sources:
     note: >-
       Published Section 5 immediately after Question 9 (arXiv:1910.09868,
       Section 4 immediately after Question 4.1; read directly) relays the
-      unread Erdős, Hamburger, Pippert and Weakley (1996) construction of a
-      diameter-n spanning subgraph of Q_n with 2^n + C(n, floor(n/2)) - 2
-      edges, which Proposition 4 (f_le_construction) adapts via an explicit
-      prefix-sum matching (giving also f(4) <= 20 in f_four_eq_twenty and
-      f(5) <= 40 in f_five_bounds). Published Section 5, Proposition 10
+      unread Erdős, Hamburger, Pippert and Weakley (1996) upper-bound result
+      (the existence of a diameter-n spanning subgraph of Q_n with
+      2^n + C(n, floor(n/2)) - 2 edges, not a construction), which
+      Proposition 4 (f_le_construction) proves for n >= 1 using the package's
+      own explicit prefix-sum construction (grahamConstruction n, whose
+      implementation is described under the Graham-Harary and Greene-Kleitman
+      sources; giving also f(4) <= 20 in f_four_eq_twenty and f(5) <= 40 in
+      f_five_bounds). Published Section 5, Proposition 10
       (arXiv:1910.09868, Section 4, Proposition 4.2; read in full) proves the
       2019 Omega(2^n / n) lower-bound benchmark on f(n) - 2^n; the compared
       theorems independently give bounds of this order that improve the

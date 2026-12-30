@@ -18,9 +18,12 @@ public import Mathlib.Data.Rat.Defs
 For the `n`-dimensional hypercube `Q n`, let `f n` be the minimum number of
 edges in a spanning subgraph `G ≤ Q n` preserving diameter `n`.
 
-This challenge compares all 13 Lean-proved main results of the companion paper
-(Theorems 1, 3, 6, 9, 11, Corollary 2, Lemma 5, Propositions 4, 7, 8, 10, 12,
-and 13) together with the Lean 19-edge impossibility half of Proposition 14:
+In this challenge, 12 companion results are compared in full (Theorems 1, 3, 6,
+9, 11, Corollary 2, Lemma 5, Propositions 4, 7, 8, 12 and 13); Proposition 10 is
+compared as `f 6 ≤ 81`, and the named witness (`Hypercube.q6_81`) with its
+properties (`q6_81_valid`, `q6_81_edgeCount`) is verified separately in
+`Hypercube/StrongerBounds.lean`; Proposition 14 is compared for the
+impossibility of 19 edges only:
 1. Universal lower bound `2^n + ⌈(2^n - 2n) / (n - 1)⌉ ≤ f n` for `n ≥ 2` (Theorem 1).
 2. Strict improvement over the 1995 bound for `n ≥ 4` (Corollary 2).
 3. The limit inferior of `((f n - 2^n) * (n - 1)) / 2^n` is at least `3 / 2` (Theorem 3).
@@ -30,7 +33,7 @@ and 13) together with the Lean 19-edge impossibility half of Proposition 14:
    `M(w) + M(w̄) + ∑_v x_v (η_w(v)/2) = μ` (Theorem 6, antipodal pair conservation).
 7. For `n ≥ 1`, valid `G` with decidable adjacency and any corner `r`,
    `2^n + C(n, ⌊n/2⌋) - 2 ≤ |E(G)| + β_r(G)` (Proposition 7, blocking-vertex converse).
-8. Small-dimension bounds `f 4 = 20`, `39 ≤ f 5 ≤ 40`, `f 6 ≤ 81` (Propositions 8, 10; Theorem 9).
+8. Small-dimension bounds `f 4 = 20`, `39 ≤ f 5 ≤ 40`, `f 6 ≤ 81` (Proposition 8; Theorem 9; numerical bound of Proposition 10).
 9. Antipodal-cap certificate bridge `capCertOk n t3 P = true → 2^n + t3 + 1 ≤ f n`,
    instances `f 6 ≥ 76`, `f 8 ≥ 294`, three-radius `f 7 ≥ 150`, and `17 ≤ n ≤ 32`
    (Theorem 11; Propositions 12, 13).

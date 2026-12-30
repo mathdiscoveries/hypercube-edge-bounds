@@ -664,26 +664,26 @@
     },
     {
       "path": "Hypercube/receipt.json",
-      "source_sha256": "6754d1864ad3a8b1a1ff0f0879311f6b02dbee7feafd9174804e01aa2f3ad119",
-      "source_lines": 4663,
-      "reader_sha256": "19dadf9101a4a901da3e50d5b9232b4a680ec8e90e52f02c79f236a92514e36e",
+      "source_sha256": "9c77d58896eb4d198a573d99268a225a22964794235ee6b78fb66733a3ec4da8",
+      "source_lines": 4659,
+      "reader_sha256": "5b62d3072f85edc4ea5573a36d044be3cbdb2f1f28a307544c86f20f00e45494",
       "reader_lines": 4414,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "f64b617c712bc3e8c2c6a87b503df4326f43fe2cbfefc23893cef01f61d634a7",
+      "source_sha256": "4fb48ff7c2b0d01ae23260435d94e70d78412b273ed2b8459efc85efcf961fae",
       "source_lines": 45,
-      "reader_sha256": "97c02c90e8f9c2494d4eadbb72340587dd589fbed5d6d38a2db82697b77998c8",
+      "reader_sha256": "9d459b4f0d6ab8991a99ce478ad67a50d73c23bfa092b3d8d1670ee3c9774522",
       "reader_lines": 47,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "481b2c511c595f4e242d9559d6ecb12893346faccfed692f256c68e030ea51fe",
-      "source_lines": 495,
-      "reader_sha256": "d347ba6c34dcb528650bc874258640bc27de79fd02ad70712ad3a8bd58e9f109",
-      "reader_lines": 479,
+      "source_sha256": "97ed63c6688d170d1dd45f522b84f4d5527dbd9eaf88f2395b9ed94009909077",
+      "source_lines": 500,
+      "reader_sha256": "0539dd2be4299c718daa0c1bbdc56d5549b191d39e80ca4685e21788338a4678",
+      "reader_lines": 484,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     }
   ]
