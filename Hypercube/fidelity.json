@@ -3,7 +3,7 @@
   "discipline": "pure-math",
   "target": "Hypercube",
   "spec_module": "Challenge",
-  "sources_sha256": "4692f68da5603de7d4d4ee958bff8cbad4abb0b5f2737f80720ec63c11d5dd2a",
+  "sources_sha256": "a82ecc6bd4145a16fcb0bb62bd9741d51a34d0e85f0bf22d72a8aef25b7f779a",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": "Statement fidelity of the 16 compared theorems and 35 definitions of Challenge.lean against the informal claim ledger exact, 0 weaker.",

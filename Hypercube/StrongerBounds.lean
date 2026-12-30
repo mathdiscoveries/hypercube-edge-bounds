@@ -2472,7 +2472,9 @@ def IsValidRecipe (n : ℕ) (κ : ℕ → ℕ) : Prop :=
 def recipeCount (n : ℕ) (κ : ℕ → ℕ) (k : ℕ) : ℤ :=
   ((rSetPos n).filter fun m => κ m = k).card
 
-/-- `K / 2` is the constant term in the recipe lower bound for `M(w)` at excess `x`.
+/-- The definition `recipeHalfK` is the constant `K` of §4 in Draft 8 of the companion paper,
+called `K/2` in the local notation. It is the constant term in the recipe lower bound for
+`M(w)` at excess `x`.
 The bound applies to valid spanning subgraphs with `n ≥ 4` and a valid recipe `κ`. -/
 def recipeHalfK (n : ℕ) (κ : ℕ → ℕ) (x : ℤ) : ℤ :=
   (if n % 2 = 0 then x else 0) +
@@ -2483,7 +2485,8 @@ def recipeHalfK (n : ℕ) (κ : ℕ → ℕ) (x : ℤ) : ℤ :=
 /-- **Lower Bound on `M(w)` from Any Valid Recipe `κ`**:
 For `n ≥ 4`, every valid spanning subgraph `G` of `Q_n`, every vertex `w`, and any valid
 recipe `κ`,
-`K/2 + ∑_{k=2}^{n-2} (u_{k+2} - u_k) pg_k(w) ≤ M(w)`. -/
+`recipeHalfK n κ x + ∑_{k=2}^{n-2} (u_{k+2} - u_k) pg_k(w) ≤ M(w)`, where `x` is the excess
+of `w` and `recipeHalfK` is `K` in Draft 8. -/
 theorem recipe_weightedExtra_lower_bound {n : ℕ} (hn : 4 ≤ n)
     {G : SimpleGraph (CubeVertex n)} (hV : IsValidSpanningSubgraph n G)
     (w : CubeVertex n) (κ : ℕ → ℕ) (hκ : IsValidRecipe n κ) :

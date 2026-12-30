@@ -2,6 +2,13 @@ cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the Zenodo DOI below. AI systems generated and checked this work. No human mathematician has yet refereed the proof."
 title: "Hypercube Diameter-Preserving Subgraphs: f(4)=20 & ~2x Lower Bound"
+abstract: >-
+  Here f(n) is the minimum number of edges in a diameter-n spanning
+  subgraph of the n-dimensional hypercube Q_n. The "~2x" in the title
+  compares lower bounds on the excess f(n) - 2^n, not on f(n) itself: on
+  the scale 2^n/(n - 1), the leading coefficient of the lower bound on
+  this excess rises from 1/2 for the 1995 bound to 1 in Theorem 1, and to
+  3/2 in the asymptotic Theorem 3.
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

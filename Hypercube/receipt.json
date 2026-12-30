@@ -595,7 +595,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "Hypercube/Sanity.lean",
   "source_files": 10,
-  "sources_sha256": "4692f68da5603de7d4d4ee958bff8cbad4abb0b5f2737f80720ec63c11d5dd2a",
+  "sources_sha256": "a82ecc6bd4145a16fcb0bb62bd9741d51a34d0e85f0bf22d72a8aef25b7f779a",
   "per_file_sha256": {
     "Hypercube.lean": "6d4b6f491e7926335b7dbdcda9631029ae44dce04eda58930688c96db24bf35b",
     "Hypercube/Construction.lean": "be4c9eb97c5486ba4c82cb833359c879820cdff115221bdc0ad11ec649019d05",
@@ -604,7 +604,7 @@
     "Hypercube/Seven.lean": "a0677ad2b8cf5b20e5d7fb05a8d2b5a0f6452960b551e1f3a11bef186e8be316",
     "Hypercube/SmallCertificates.lean": "dc915e12ff152853b209662fe1b022fd081d2f825c1d6d5c25aee628bf7b83a2",
     "Hypercube/SmallDims.lean": "17336017e4dd62a82c4a20e17c84fc5c6537c50278940b12800b113d55693b2d",
-    "Hypercube/StrongerBounds.lean": "0ed20d594d546fb78e7bb40afc1f5b4c0743b2d3f3c0ed2d098ba4e7e18ecfd5",
+    "Hypercube/StrongerBounds.lean": "5be09d7bcd94e45784c5e11d0796026d563a90353ff5d3eeef9b8834ddb7ab16",
     "Hypercube/Theorem1.lean": "e0ef0dee2794c439b9ace245743c4e258a12eda7ee9b32c3a470bb512609fb1a",
     "Hypercube/Verify.lean": "d7d362c450806427de3de87a4544794cb2ede07d182722e786607e6624d848ab"
   },
@@ -616,7 +616,7 @@
     "Hypercube/Seven.lean": "a0677ad2b8cf5b20e5d7fb05a8d2b5a0f6452960b551e1f3a11bef186e8be316",
     "Hypercube/SmallCertificates.lean": "dc915e12ff152853b209662fe1b022fd081d2f825c1d6d5c25aee628bf7b83a2",
     "Hypercube/SmallDims.lean": "17336017e4dd62a82c4a20e17c84fc5c6537c50278940b12800b113d55693b2d",
-    "Hypercube/StrongerBounds.lean": "0ed20d594d546fb78e7bb40afc1f5b4c0743b2d3f3c0ed2d098ba4e7e18ecfd5",
+    "Hypercube/StrongerBounds.lean": "5be09d7bcd94e45784c5e11d0796026d563a90353ff5d3eeef9b8834ddb7ab16",
     "Hypercube/Theorem1.lean": "e0ef0dee2794c439b9ace245743c4e258a12eda7ee9b32c3a470bb512609fb1a",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "c3b396d9dfe2dc7438894a958d38945cacc8aee4b9827fff08f285c752d58eee"
