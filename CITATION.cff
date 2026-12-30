@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the Zenodo DOI below. AI systems generated and checked this work. No human mathematician has yet refereed the proof."
-title: "Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube"
+title: "Hypercube Diameter-Preserving Subgraphs: f(4)=20 & ~2x Lower Bound"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube"
+  name: "Hypercube Diameter-Preserving Subgraphs: f(4)=20 & ~2x Lower Bound"
   description: >-
     For the n-cube Q_n, let f(n) be the minimum edge count of a diameter-n
     spanning subgraph. This Lean 4 + Mathlib formalization proves
@@ -29,7 +29,7 @@ classification:
   msc2020: ["05C35", "05C12"]
 
 sources:
-  - title: "How Few Edges Preserve a Hypercube's Diameter? Exact Conservation Laws and Kernel-Checked Bounds"
+  - title: "Hypercube Diameter-Preserving Subgraphs: f(4)=20 & ~2x Lower Bound"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24673299"

@@ -1,4 +1,4 @@
-# Lower Bounds on Diameter-Preserving Spanning Subgraphs of the Hypercube
+# Hypercube Diameter-Preserving Subgraphs: f(4)=20 & ~2x Lower Bound
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24490749.svg)](https://doi.org/10.5281/zenodo.24490749)
 
